@@ -75,6 +75,9 @@ public class PlaylistType {
         public int movieid = -1;
         public int musicvideoid = -1;
         public int songid = -1;
+        // Only used with directory
+        public String media = null;
+        public boolean recursive = false;
 
         /**
          * Constructors
@@ -93,6 +96,12 @@ public class PlaylistType {
             }
             if (directory != null) {
                 node.put("directory", directory);
+                if (media != null) {
+                    node.put("media", media);
+                }
+                if (recursive) {
+                    node.put("recursive", true);
+                }
             }
             if (episodeid != -1) {
                 node.put("episodeid", episodeid);
