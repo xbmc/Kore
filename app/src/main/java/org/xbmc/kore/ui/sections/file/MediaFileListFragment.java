@@ -405,6 +405,33 @@ public class MediaFileListFragment extends AbstractListFragment {
     }
 
     /**
+     * Queues all media in the given directory and its sub-directories on the active playlist,
+     * and starts it if nothing is playing
+     * @param directory Directory to queue
+     */
+    private void queueDirectory(final String directory) {
+        final HostConnection connection = hostManager.getConnection();
+        PlaylistType.Item item = new PlaylistType.Item();
+        item.directory = directory;
+        item.media = mediaType;
+        item.recursive = true;
+        Playlist.Add action = new Playlist.Add(getPlaylistId(mediaType), item);
+        action.execute(connection, new ApiCallback<String>() {
+            @Override
+            public void onSuccess(String result ) {
+                if (isResumed()) UIUtils.showSnackbar(getView(), R.string.item_added_to_playlist);
+                startPlaylistIfNoActivePlayers(connection, getPlaylistId(mediaType), callbackHandler);
+            }
+
+            @Override
+            public void onError(int errorCode, String description) {
+                if (!isResumed()) return;
+                UIUtils.showSnackbar(getView(), String.format(getString(R.string.error_queue_media_file), description));
+            }
+        }, callbackHandler);
+    }
+
+    /**
      * Starts a playlist if no active players are playing
      * @param connection Host connection
      * @param playlistId PlaylistId to start
@@ -512,6 +539,23 @@ public class MediaFileListFragment extends AbstractListFragment {
             }
         };
 
+        private final View.OnLongClickListener itemLongClickListener = new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                final FileLocation loc = (FileLocation) v.getTag();
+                // Only directories, and not the ".." parent entry
+                if (loc == null || !loc.isDirectory || loc.file == null || "..".equals(loc.title)) return false;
+                final PopupMenu popupMenu = new PopupMenu(requireContext(), v);
+                popupMenu.getMenu().add(R.string.queue_file);
+                popupMenu.setOnMenuItemClickListener(item -> {
+                    queueDirectory(loc.file);
+                    return true;
+                });
+                popupMenu.show();
+                return true;
+            }
+        };
+
         MediaFileListAdapter(Context context, int resource) {
             super();
             this.ctx = context;
@@ -557,7 +601,8 @@ public class MediaFileListFragment extends AbstractListFragment {
         public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             View view = LayoutInflater.from(ctx)
                                       .inflate(resource, parent, false);
-            return new ViewHolder(view, getContext(), hostManager, artWidth, artHeight, itemMenuClickListener);
+            return new ViewHolder(view, getContext(), hostManager, artWidth, artHeight, itemMenuClickListener,
+                                  itemLongClickListener);
         }
 
         @Override
@@ -597,7 +642,7 @@ public class MediaFileListFragment extends AbstractListFragment {
         Context context;
 
         ViewHolder(View itemView, Context context, HostManager hostManager, int artWidth, int artHeight,
-                   View.OnClickListener itemMenuClickListener) {
+                   View.OnClickListener itemMenuClickListener, View.OnLongClickListener itemLongClickListener) {
             super(itemView);
             this.context = context;
             this.hostManager = hostManager;
@@ -609,9 +654,11 @@ public class MediaFileListFragment extends AbstractListFragment {
             contextMenu = itemView.findViewById(R.id.list_context_menu);
             sizeDuration = itemView.findViewById(R.id.other_info);
             contextMenu.setOnClickListener(itemMenuClickListener);
+            itemView.setOnLongClickListener(itemLongClickListener);
         }
 
         public void bindView(FileLocation fileLocation, int position) {
+            itemView.setTag(fileLocation);
             title.setText(UIUtils.applyMarkup(context, fileLocation.title));
             if (TextUtils.isEmpty(fileLocation.details) && TextUtils.isEmpty(fileLocation.sizeDuration)) {
                 title.setSingleLine(false);
