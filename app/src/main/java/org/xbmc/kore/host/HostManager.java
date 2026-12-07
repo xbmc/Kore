@@ -243,7 +243,7 @@ public class HostManager {
                 long cacheSize = NetUtils.calculateDiskCacheSize(cacheDir);
                 OkHttpClient picassoClient = new OkHttpClient.Builder()
                         .connectTimeout(getConnection().getConnectTimeout(), TimeUnit.MILLISECONDS)
-                        .authenticator(getConnection().getOkHttpAuthenticator())
+                        .addInterceptor(getConnection().getOkHttpAuthInterceptor())
                         .cache(new Cache(cacheDir, cacheSize))
                         .build();
 
