@@ -50,8 +50,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
-import okhttp3.Authenticator;
 import okhttp3.Credentials;
+import okhttp3.Interceptor;
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -524,23 +524,27 @@ public class HostConnection {
         if (httpClient == null) {
             httpClient = new OkHttpClient.Builder()
                     .connectTimeout(connectTimeout, TimeUnit.MILLISECONDS)
-                    .authenticator(getOkHttpAuthenticator())
+                    .addInterceptor(getOkHttpAuthInterceptor())
                     .build();
         }
         return httpClient;
     }
 
-    public Authenticator getOkHttpAuthenticator() {
-        return (route, response) -> {
-            if (TextUtils.isEmpty(hostInfo.getUsername()) ||
-                    (response.request().header("Authorization") != null)) {
-                return null; // Give up, we've already attempted to authenticate.
+    /**
+     * Interceptor that sends the Basic auth credentials preemptively, on the first request,
+     * instead of waiting for a 401 challenge.
+     */
+    public Interceptor getOkHttpAuthInterceptor() {
+        return chain -> {
+            Request request = chain.request();
+            if (!TextUtils.isEmpty(hostInfo.getUsername()) &&
+                request.header("Authorization") == null) {
+                request = request.newBuilder()
+                                 .header("Authorization",
+                                         Credentials.basic(hostInfo.getUsername(), hostInfo.getPassword()))
+                                 .build();
             }
-
-            String credential = Credentials.basic(hostInfo.getUsername(), hostInfo.getPassword());
-            return response.request().newBuilder()
-                    .header("Authorization", credential)
-                    .build();
+            return chain.proceed(request);
         };
     }
 
