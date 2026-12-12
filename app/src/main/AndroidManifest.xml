@@ -200,6 +200,7 @@
         <activity android:name=".ui.sections.video.AllCastActivity" />
         <activity android:name=".ui.sections.favourites.FavouritesActivity" />
         <activity android:name=".ui.sections.weather.WeatherActivity" />
+        <activity android:name=".ui.sections.musicvideos.MusicVideosActivity" />
 
         <!-- Providers -->
         <provider

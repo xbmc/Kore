@@ -91,6 +91,7 @@
         <item>@string/movies</item>
         <item>@string/tv_shows</item>
         <item>@string/music</item>
+        <item>@string/section_music_videos</item>
         <item>@string/pvr</item>
         <item>@string/pictures</item>
         <item>@string/videos</item>
@@ -105,6 +106,7 @@
         <item>1</item>
         <item>2</item>
         <item>3</item>
+        <item>10</item>
         <item>4</item>
         <item>5</item>
         <item>6</item>
@@ -118,6 +120,7 @@
         <item>@string/movies</item>
         <item>@string/tv_shows</item>
         <item>@string/music</item>
+        <item>@string/section_music_videos</item>
         <item>@string/pvr</item>
         <item>@string/favourites</item>
         <item>@string/files</item>
@@ -131,6 +134,7 @@
         <item>2</item>
         <item>3</item>
         <item>4</item>
+        <item>12</item>
         <item>5</item>
         <item>9</item>
         <item>6</item>

@@ -147,7 +147,9 @@ public class RemoteFragment extends Fragment
                               new HashSet<>(Arrays.asList(getResources().getStringArray(R.array.default_values_remote_bar_items))));
         ImageButton[] buttons = {
                 binding.home, binding.movies, binding.tvShows, binding.music, binding.pvr, binding.pictures,
-                binding.videos, binding.addons, binding.weather, binding.system
+                binding.videos, binding.addons, binding.weather, binding.system,
+                // Index 10, see entry_values_remote_bar_items
+                binding.sectionMusicVideos
         };
 
         GUI.ActivateWindow[] buttonActions = {
@@ -160,7 +162,9 @@ public class RemoteFragment extends Fragment
                 new GUI.ActivateWindow(GUI.ActivateWindow.VIDEOS, GUI.ActivateWindow.PARAM_ROOT),
                 new GUI.ActivateWindow(GUI.ActivateWindow.ADDONBROWSER),
                 new GUI.ActivateWindow(GUI.ActivateWindow.WEATHER),
-                new GUI.ActivateWindow(GUI.ActivateWindow.SETTINGS)
+                new GUI.ActivateWindow(GUI.ActivateWindow.SETTINGS),
+                // Kodi's music videos, by category, like Kodi's home menu opens them
+                new GUI.ActivateWindow(GUI.ActivateWindow.VIDEOS, "videodb://musicvideos/")
         };
         for (int i = 0; i < buttons.length; i++) {
             if (buttons[i] != null) {

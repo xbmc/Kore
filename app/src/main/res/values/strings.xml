@@ -677,6 +677,10 @@
     <string name="weather_error">Couldn\'t get the weather from Kodi: %1$s</string>
 
     <!-- Music videos -->
+    <string name="section_music_videos">Music videos</string>
+    <string name="mv_all">All</string>
+    <string name="mv_years">Years</string>
+    <string name="mv_tags">Tags</string>
     <string name="library_scan_not_here">This isn\'t a folder on a disk, there\'s nothing to scan here</string>
 
     <!-- Library updates -->
