@@ -226,4 +226,34 @@
         <item>manual</item>
         <item>off</item>
     </string-array>
+    <string-array name="start_screen_entries">
+        <item>@string/remote</item>
+        <item>@string/now_playing</item>
+        <item>@string/playlist</item>
+        <item>@string/files</item>
+        <item>@string/movies</item>
+        <item>@string/tv_shows</item>
+        <item>@string/music</item>
+        <item>@string/section_music_videos</item>
+        <item>@string/playlists</item>
+        <item>@string/pvr</item>
+        <item>@string/favourites</item>
+        <item>@string/addons</item>
+        <item>@string/weather</item>
+    </string-array>
+    <string-array name="start_screen_values" translatable="false">
+        <item>remote</item>
+        <item>now_playing</item>
+        <item>playlist</item>
+        <item>files</item>
+        <item>movies</item>
+        <item>tvshows</item>
+        <item>music</item>
+        <item>music_videos</item>
+        <item>playlists</item>
+        <item>pvr</item>
+        <item>favourites</item>
+        <item>addons</item>
+        <item>weather</item>
+    </string-array>
 </resources>

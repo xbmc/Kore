@@ -600,6 +600,9 @@
     <string name="folder_cache_cleared">Folder cache cleared</string>
     <string name="folder_refresh_failed">Couldn\'t refresh the folder, showing the saved list</string>
 
+    <!-- Start screen -->
+    <string name="pref_start_screen_title">Start screen</string>
+
     <!-- Kodi library -->
     <string name="action_library">Kodi library</string>
     <string name="library_scan_folder">Update library from this folder</string>

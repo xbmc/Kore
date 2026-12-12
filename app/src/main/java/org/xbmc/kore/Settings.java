@@ -274,7 +274,7 @@ public class Settings {
         }
     }
 
-    // Files section
+    // Files section and start screen
 
     /** When to ask before a tap on a file in the Files section replaces the playlist */
     public static final String KEY_PREF_CONFIRM_FILE_PLAY = "pref_ask_before_replace";
@@ -369,6 +369,26 @@ public class Settings {
     public static String getFolderCache(Context context) {
         return PreferenceManager.getDefaultSharedPreferences(context)
                                 .getString(KEY_PREF_FOLDER_CACHE, FOLDER_CACHE_BACKGROUND);
+    }
+
+    /** What the app opens with when started from the launcher */
+    public static final String KEY_PREF_START_SCREEN = "pref_start_screen";
+    public static final String START_REMOTE = "remote";
+    public static final String START_NOW_PLAYING = "now_playing";
+    public static final String START_PLAYLIST = "playlist";
+    public static final String START_FILES = "files";
+    public static final String START_MOVIES = "movies";
+    public static final String START_TVSHOWS = "tvshows";
+    public static final String START_MUSIC = "music";
+    public static final String START_PVR = "pvr";
+    public static final String START_FAVOURITES = "favourites";
+    public static final String START_ADDONS = "addons";
+    public static final String START_WEATHER = "weather";
+    public static final String START_MUSIC_VIDEOS = "music_videos";
+    public static final String START_PLAYLISTS = "playlists";
+
+    public static String getStartScreen(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getString(KEY_PREF_START_SCREEN, START_REMOTE);
     }
 
     public static String getConfirmFilePlay(Context context) {

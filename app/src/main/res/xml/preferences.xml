@@ -197,6 +197,15 @@
 
     <PreferenceCategory android:title="@string/application">
         <ListPreference
+            android:key="pref_start_screen"
+            android:title="@string/pref_start_screen_title"
+            android:entries="@array/start_screen_entries"
+            android:entryValues="@array/start_screen_values"
+            android:defaultValue="remote"
+            app:useSimpleSummaryProvider="true"
+            app:singleLineTitle="false"/>
+
+        <ListPreference
             android:key="pref_language"
             android:title="@string/language"
             app:singleLineTitle="false"/>

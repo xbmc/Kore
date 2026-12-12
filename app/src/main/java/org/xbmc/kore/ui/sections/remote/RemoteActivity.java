@@ -146,9 +146,11 @@ public class RemoteActivity
                 .addTab(PlaylistFragment.class, null, R.string.playlist, PLAYLIST_FRAGMENT_ID);
 
         binding.pager.setAdapter(tabsAdapter);
-        // The page asked for (EXTRA_START_PAGE), the remote pad otherwise
-        int startPage = getIntent().getIntExtra(EXTRA_START_PAGE, -1);
-        binding.pager.setCurrentItem(startPage >= 0 ? startPage : PAGE_REMOTE, false);
+        // The page asked for, or the start screen setting
+        binding.pager.setCurrentItem(StartScreen.remotePage(this, savedInstanceState,
+                                                            getIntent().getIntExtra(EXTRA_START_PAGE, -1),
+                                                            PAGE_NOW_PLAYING, PAGE_REMOTE, PAGE_PLAYLIST),
+                                     false);
         binding.pager.setOffscreenPageLimit(2);
         binding.pager.registerOnPageChangeCallback(defaultOnPageChangeCallback);
         binding.pagerIndicator.setViewPager(binding.pager);
@@ -157,6 +159,9 @@ public class RemoteActivity
 
         // Periodic Check of Kodi version
         hostManager.checkAndUpdateKodiVersion();
+
+        // Start screen setting (Files, Movies...), opened on top of the remote
+        StartScreen.openSection(this, savedInstanceState);
     }
 
     @Override
