@@ -26,25 +26,45 @@
     android:paddingEnd="@dimen/large_padding">
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/text_to_send_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/text_to_send"
+        app:counterEnabled="true"
         app:endIconMode="clear_text">
 
+        <!-- The input type is set from what Kodi asks for (text, password, number, IP, date, time) -->
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/text_to_send"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:imeOptions="actionSend"
-            android:autofillHints=""/>
+            android:importantForAutofill="no"
+            android:saveEnabled="false"/>
 
     </com.google.android.material.textfield.TextInputLayout>
 
-    <CheckBox
-        android:id="@+id/finish_after_send"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/finish_after_send"
-        android:checked="true"/>
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <CheckBox
+            android:id="@+id/finish_after_send"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/finish_after_send"
+            android:checked="true"/>
+
+        <!-- Paste from the clipboard (API keys, URLs) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/paste"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/send_text_paste"/>
+    </LinearLayout>
 
 </LinearLayout>

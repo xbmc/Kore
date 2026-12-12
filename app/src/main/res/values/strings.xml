@@ -498,4 +498,13 @@
     <string name="preferred_youtube_addon_invidious" translatable="false">Invidious</string>
     <string name="preferred_youtube_addon_piped" translatable="false">Piped</string>
 
+    <!-- Send text dialog -->
+    <string name="send_text_paste">Paste</string>
+    <plurals name="send_text_sent">
+        <item quantity="one">Sent %1$d character, Kodi answered: %2$s</item>
+        <item quantity="other">Sent %1$d characters, Kodi answered: %2$s</item>
+    </plurals>
+    <string name="send_text_error">Kodi didn\'t take the text: %1$s</string>
+    <string name="send_text_kodi_closed">Kodi closed its keyboard, so this one closed too. Nothing was sent.</string>
+    <string name="send_text_timeout">The add-on couldn\'t wait any longer, so the keyboard on Kodi was closed</string>
 </resources>
