@@ -18,6 +18,8 @@ package org.xbmc.kore.ui.sections.remote;
 import android.annotation.SuppressLint;
 import android.content.res.Resources;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
 import android.view.LayoutInflater;
@@ -39,6 +41,7 @@ import org.xbmc.kore.jsonrpc.type.ListType;
 import org.xbmc.kore.jsonrpc.type.PlayerType;
 import org.xbmc.kore.jsonrpc.type.VideoType;
 import org.xbmc.kore.ui.sections.video.AllCastActivity;
+import org.xbmc.kore.utils.LibraryText;
 import org.xbmc.kore.utils.LogUtils;
 import org.xbmc.kore.utils.UIUtils;
 import org.xbmc.kore.utils.Utils;
@@ -49,7 +52,8 @@ import java.util.ArrayList;
  * Now playing view
  */
 public class NowPlayingFragment extends Fragment
-        implements HostConnectionObserver.PlayerEventsObserver {
+        implements HostConnectionObserver.PlayerEventsObserver,
+                   HostConnectionObserver.ApplicationEventsObserver {
     private static final String TAG = LogUtils.makeLogTag(NowPlayingFragment.class);
 
     /**
@@ -73,11 +77,33 @@ public class NowPlayingFragment extends Fragment
 
     private FragmentNowPlayingBinding binding;
 
+    /**
+     * Technical details card, refreshed every few seconds while this page is visible
+     */
+    private static final int TECH_DETAILS_REFRESH_MS = 2000;
+    private final Handler techDetailsHandler = new Handler(Looper.getMainLooper());
+    private TechDetails techDetails;
+    private boolean techDetailsRunning = false;
+    private final Runnable techDetailsRefresh = new Runnable() {
+        @Override
+        public void run() {
+            if (!techDetailsRunning || binding == null) return;
+            // Offscreen ViewPager pages are only started, not resumed: don't poll Kodi for a page nobody sees
+            if (isResumed()) {
+                techDetails.load(hostManager.getConnection(), techDetailsHandler, sections -> {
+                    if (binding != null && techDetailsRunning) binding.techDetails.setSections(sections);
+                });
+            }
+            techDetailsHandler.postDelayed(this, TECH_DETAILS_REFRESH_MS);
+        }
+    };
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         hostManager = HostManager.getInstance(requireContext());
         hostConnectionObserver = hostManager.getHostConnectionObserver();
+        techDetails = new TechDetails(requireContext());
     }
 
     @Override
@@ -97,19 +123,31 @@ public class NowPlayingFragment extends Fragment
 
         binding.includeInfoPanel.infoPanel.setVisibility(View.VISIBLE);
         binding.mediaPanel.setVisibility(View.GONE);
+
+        // Volume bar and the other media actions, like on the remote page and the now playing panel
+        binding.nowPlayingActionsBar.completeSetup(requireContext(), getParentFragmentManager());
     }
 
     @Override
     public void onStart() {
         super.onStart();
         hostConnectionObserver.registerPlayerObserver(this);
+        // Volume changes, for the volume bar
+        hostConnectionObserver.registerApplicationObserver(this);
     }
 
     @Override
     public void onStop() {
         stopNowPlayingInfo();
         hostConnectionObserver.unregisterPlayerObserver(this);
+        hostConnectionObserver.unregisterApplicationObserver(this);
         super.onStop();
+    }
+
+    /** HostConnectionObserver.ApplicationEventsObserver, keeps the volume bar up to date */
+    @Override
+    public void onApplicationVolumeChanged(int volume, boolean muted) {
+        if (binding != null) binding.nowPlayingActionsBar.setVolumeState(volume, muted);
     }
 
     @Override
@@ -120,7 +158,17 @@ public class NowPlayingFragment extends Fragment
     }
 
     @Override
-    public void onPlayerPropertyChanged(Player.NotificationsData notificationsData) { }
+    public void onPlayerPropertyChanged(Player.NotificationsData notificationsData) {
+        // Repeat/shuffle buttons of the media actions bar (it ignores this until it knows the player)
+        if (binding == null || !mediaActionsBarReady || notificationsData == null || notificationsData.property == null)
+            return;
+        binding.nowPlayingActionsBar.setRepeatShuffleState(notificationsData.property.repeatMode,
+                                                         notificationsData.property.shuffled,
+                                                         notificationsData.property.partymode);
+    }
+
+    /** Whether the media actions bar got a playback state (it needs the player type first) */
+    private boolean mediaActionsBarReady = false;
 
     /**
      * HostConnectionObserver.PlayerEventsObserver interface callbacks
@@ -231,8 +279,8 @@ public class NowPlayingFragment extends Fragment
                 break;
             case ListType.ItemsAll.TYPE_MUSIC_VIDEO:
                 title = getItemResult.title;
-                underTitle = Utils.listStringConcat(getItemResult.artist, ", ")
-                             + " | " + getItemResult.album;
+                underTitle = LibraryText.joinNonEmpty(" | ", Utils.listStringConcat(getItemResult.artist, ", "),
+                                                     getItemResult.album);
                 art = getItemResult.fanart;
                 poster = getItemResult.thumbnail;
 
@@ -280,6 +328,8 @@ public class NowPlayingFragment extends Fragment
                                               getPropertiesResult.time.toSeconds(),
                                               getPropertiesResult.totaltime.toSeconds());
         binding.mediaPlaybackBar.setPlaybackState(getActivePlayerResult, speed);
+        binding.nowPlayingActionsBar.setPlaybackState(getActivePlayerResult, getPropertiesResult);
+        mediaActionsBarReady = true;
 
         if (!TextUtils.isEmpty(year) || !TextUtils.isEmpty(genreSeason)) {
             binding.year.setVisibility(View.VISIBLE);
@@ -348,6 +398,12 @@ public class NowPlayingFragment extends Fragment
         } else {
             binding.castList.setVisibility(View.GONE);
         }
+
+        // Start refreshing the technical details
+        if (!techDetailsRunning) {
+            techDetailsRunning = true;
+            techDetailsHandler.post(techDetailsRefresh);
+        }
     }
 
     /**
@@ -356,6 +412,9 @@ public class NowPlayingFragment extends Fragment
     private void stopNowPlayingInfo() {
         // Just stop the seek bar handler callbacks
         binding.progressInfo.stopUpdating();
+        techDetailsRunning = false;
+        techDetailsHandler.removeCallbacks(techDetailsRefresh);
+        binding.techDetails.setVisibility(View.GONE);
     }
 
     private int shortAnimationDuration = -1;

@@ -578,7 +578,8 @@ public class ListType {
         public final String filetype;
         public final String lastmodified;
         public final String mimetype;
-        public final int size;
+        // Long, files bigger than 2 GB overflowed an int
+        public final long size;
 
         public ItemFile(JsonNode node) {
             super(node);
@@ -586,7 +587,7 @@ public class ListType {
             filetype = JsonUtils.stringFromJsonNode(node, FILETYPE, null);
             lastmodified = JsonUtils.stringFromJsonNode(node, LASTMODIFIED, null);
             mimetype = JsonUtils.stringFromJsonNode(node, MIMETYPE, null);
-            size = JsonUtils.intFromJsonNode(node, SIZE, 0);
+            size = JsonUtils.longFromJsonNode(node, SIZE, 0);
         }
     }
 

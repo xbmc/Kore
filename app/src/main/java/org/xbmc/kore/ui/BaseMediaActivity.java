@@ -49,6 +49,7 @@ import org.xbmc.kore.service.MediaSessionService;
 import org.xbmc.kore.ui.generic.NavigationDrawerFragment;
 import org.xbmc.kore.ui.generic.VolumeControllerDialogFragmentListener;
 import org.xbmc.kore.ui.sections.remote.RemoteActivity;
+import org.xbmc.kore.utils.LibraryText;
 import org.xbmc.kore.utils.LogUtils;
 import org.xbmc.kore.utils.UIUtils;
 import org.xbmc.kore.utils.Utils;
@@ -184,9 +185,9 @@ public abstract class BaseMediaActivity
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         boolean handled = VolumeControllerDialogFragmentListener.handleVolumeKeyEvent(this, event);
-        if (handled) {
-            new VolumeControllerDialogFragmentListener()
-                    .show(getSupportFragmentManager(), VolumeControllerDialogFragmentListener.class.getName());
+        // Only on key down, and only one popup (key up used to open a second one)
+        if (handled && event.getAction() == KeyEvent.ACTION_DOWN) {
+            VolumeControllerDialogFragmentListener.showIfNotShown(getSupportFragmentManager());
         }
         return handled || super.dispatchKeyEvent(event);
     }
@@ -407,13 +408,13 @@ public abstract class BaseMediaActivity
                 break;
             case ListType.ItemsAll.TYPE_SONG:
                 title = getItemResult.title;
-                details = getItemResult.displayartist + " | " + getItemResult.album;
+                details = LibraryText.joinNonEmpty(" | ", getItemResult.displayartist, getItemResult.album);
                 poster = TextUtils.isEmpty(getItemResult.thumbnail) ? getItemResult.fanart
                                                                     : getItemResult.thumbnail;
                 break;
             case ListType.ItemsAll.TYPE_MUSIC_VIDEO:
                 title = getItemResult.title;
-                details = Utils.listStringConcat(getItemResult.artist, ", ") + " | " + getItemResult.album;
+                details = LibraryText.joinNonEmpty(" | ", Utils.listStringConcat(getItemResult.artist, ", "), getItemResult.album);
                 poster = TextUtils.isEmpty(getItemResult.thumbnail) ? getItemResult.fanart
                                                                     : getItemResult.thumbnail;
                 break;

@@ -53,15 +53,33 @@
         app:layout_constraintStart_toStartOf="@id/title"
         app:layout_constraintTop_toBottomOf="@+id/title" />
 
+    <!-- Other_info + date form a packed chain. The size/duration always shows in full,
+         the date fills what's left, right aligned -->
     <TextView
         android:id="@+id/other_info"
         style="@style/Widget.Kore.TextView.MediaList.Info"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        app:layout_constrainedWidth="true"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/list_context_menu"
+        app:layout_constraintEnd_toStartOf="@id/date"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintHorizontal_chainStyle="packed"
         app:layout_constraintStart_toStartOf="@id/title"
         app:layout_constraintTop_toBottomOf="@+id/details" />
+
+    <TextView
+        android:id="@+id/date"
+        style="@style/Widget.Kore.TextView.MediaList.Info"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:gravity="end"
+        android:textAlignment="viewEnd"
+        android:visibility="gone"
+        app:layout_constraintBaseline_toBaselineOf="@id/other_info"
+        app:layout_constraintEnd_toStartOf="@id/list_context_menu"
+        app:layout_constraintStart_toEndOf="@id/other_info" />
 
     <ImageView
         android:id="@+id/list_context_menu"

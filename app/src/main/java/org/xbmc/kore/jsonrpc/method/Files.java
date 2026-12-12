@@ -23,6 +23,7 @@ import org.xbmc.kore.jsonrpc.ApiMethod;
 import org.xbmc.kore.jsonrpc.type.FilesType;
 import org.xbmc.kore.jsonrpc.type.ItemType;
 import org.xbmc.kore.jsonrpc.type.ListType;
+import org.xbmc.kore.utils.JsonUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -159,4 +160,66 @@ public class Files {
             return result;
         }
     }
- }
+
+    /** Result of {@link GetFileDetails} */
+    public static final class FileDetails {
+        public final long size;
+        public final String mimetype;
+        public final String lastmodified;
+
+        FileDetails(JsonNode node) {
+            size = JsonUtils.longFromJsonNode(node, "size", 0);
+            mimetype = JsonUtils.stringFromJsonNode(node, "mimetype", null);
+            lastmodified = JsonUtils.stringFromJsonNode(node, "lastmodified", null);
+        }
+    }
+
+    /**
+     * Files.GetFileDetails: size, mime type and modification date of a file
+     */
+    public static final class GetFileDetails extends ApiMethod<FileDetails> {
+        public static final String METHOD_NAME = "Files.GetFileDetails";
+
+        public GetFileDetails(String file) {
+            super();
+            addParameterToRequest("file", file);
+            addParameterToRequest("properties", new String[] {"size", "mimetype", "lastmodified"});
+        }
+
+        @Override
+        public String getMethodName() { return METHOD_NAME; }
+
+        @Override
+        public FileDetails resultFromJson(ObjectNode jsonObject) throws ApiException {
+            JsonNode result = jsonObject.get(RESULT_NODE);
+            JsonNode details = result == null ? null : result.get("filedetails");
+            return new FileDetails(details);
+        }
+    }
+
+    /**
+     * Files.GetFileDetails with library info and stream details (codecs, resolution, languages).
+     * Kodi only knows stream details for library items and files that were played before.
+     */
+    public static final class GetFileDetailsFull extends ApiMethod<JsonNode> {
+        public static final String METHOD_NAME = "Files.GetFileDetails";
+
+        public GetFileDetailsFull(String file, String media) {
+            super();
+            addParameterToRequest("file", file);
+            if (media != null) addParameterToRequest("media", media);
+            addParameterToRequest("properties", new String[] {
+                    "title", "artist", "album", "duration", "runtime", "streamdetails",
+                    "size", "mimetype", "lastmodified"});
+        }
+
+        @Override
+        public String getMethodName() { return METHOD_NAME; }
+
+        @Override
+        public JsonNode resultFromJson(ObjectNode jsonObject) throws ApiException {
+            JsonNode result = jsonObject.get(RESULT_NODE);
+            return result == null ? null : result.get("filedetails");
+        }
+    }
+}

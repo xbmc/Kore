@@ -8,7 +8,6 @@ import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
-import android.widget.PopupMenu;
 import android.widget.Toast;
 
 import androidx.fragment.app.FragmentManager;
@@ -90,7 +89,8 @@ public class MediaActionsBar extends LinearLayout {
             binding.partyMode.setVisibility(View.VISIBLE);
             binding.audiostreams.setVisibility(View.GONE);
             binding.subtitles.setVisibility(View.GONE);
-            binding.overflow.setVisibility(View.GONE);
+            // The menu holds Queue / File details / Favourites now, so music needs it too
+            binding.overflow.setVisibility(View.VISIBLE);
         }
     }
 
@@ -259,19 +259,12 @@ public class MediaActionsBar extends LinearLayout {
             new Player.SetPartymode(activePlayerId)
                     .execute(connection, forceRefreshCallback, callbackHandler);
         });
-        binding.overflow.setOnClickListener(v -> {
-            PopupMenu popup = new PopupMenu(context, binding.overflow);
-            popup.inflate(R.menu.actions_overflow_video);
-            popup.setOnMenuItemClickListener(item -> {
-                if (item.getItemId() == R.id.repeat) {
-                    onRepeatClicked(connection, forceRefreshCallback, callbackHandler);
-                } else if (item.getItemId() == R.id.shuffle) {
-                    onShuffleClicked(connection, forceRefreshCallback, callbackHandler);
-                }
-                return true;
-            });
-            popup.show();
-        });
+        // Queue, File details, Favourites (+ Repeat/Shuffle for videos), see MediaActionsMenu
+        binding.overflow.setOnClickListener(v -> MediaActionsMenu.show(
+                v.getContext(), binding.overflow,
+                PlayerType.GetActivePlayersReturnType.VIDEO.equals(activePlayerType),
+                () -> onRepeatClicked(connection, forceRefreshCallback, callbackHandler),
+                () -> onShuffleClicked(connection, forceRefreshCallback, callbackHandler)));
     }
 
     private void onRepeatClicked(HostConnection connection, ApiCallback<String> forceRefreshCallback, Handler callbackHandler) {

@@ -67,6 +67,13 @@ public class JsonUtils {
         return value.asInt();
     }
 
+    public static long longFromJsonNode(JsonNode node, String key, long defaultValue) {
+        if (node == null) return defaultValue;
+        JsonNode value = node.get(key);
+        if (value == null) return defaultValue;
+        return value.asLong();
+    }
+
     public static boolean booleanFromJsonNode(JsonNode node, String key) {
         return booleanFromJsonNode(node, key, false);
     }

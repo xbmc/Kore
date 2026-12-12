@@ -16,10 +16,13 @@
 
 package org.xbmc.kore.ui.widgets;
 
-
+import android.app.ActivityOptions;
 import android.content.Context;
+import android.content.Intent;
 import android.util.AttributeSet;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -30,12 +33,14 @@ import androidx.fragment.app.FragmentManager;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 
+import org.xbmc.kore.R;
 import org.xbmc.kore.databinding.NowPlayingPanelBinding;
 import org.xbmc.kore.host.HostConnection;
 import org.xbmc.kore.host.HostManager;
 import org.xbmc.kore.jsonrpc.method.Application;
 import org.xbmc.kore.jsonrpc.method.Player;
 import org.xbmc.kore.jsonrpc.type.PlayerType;
+import org.xbmc.kore.ui.sections.remote.RemoteActivity;
 import org.xbmc.kore.utils.UIUtils;
 
 /**
@@ -81,6 +86,65 @@ public class NowPlayingPanel extends LinearLayout {
             else if (bottomSheetBehavior.getState() == BottomSheetBehavior.STATE_EXPANDED)
                 bottomSheetBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
         });
+        // The poster opens the full Now playing screen (playlist is the next tab there)
+        binding.poster.setOnClickListener(v -> openNowPlaying());
+        swipeThreshold = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 56, getResources().getDisplayMetrics());
+    }
+
+    /** The full Now playing screen, sliding up from the panel */
+    private void openNowPlaying() {
+        Context context = getContext();
+        Intent intent = new Intent(context, RemoteActivity.class)
+                .putExtra(RemoteActivity.EXTRA_START_PAGE, RemoteActivity.PAGE_NOW_PLAYING);
+        context.startActivity(intent, ActivityOptions.makeCustomAnimation(context, R.anim.slide_up_in,
+                                                                          R.anim.stay).toBundle());
+        // Back from there finds the panel small again
+        postDelayed(() -> {
+            if (bottomSheetBehavior != null && bottomSheetBehavior.getState() == BottomSheetBehavior.STATE_EXPANDED)
+                bottomSheetBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
+        }, 400);
+    }
+
+    // Swiping up on the opened panel opens the full Now playing screen. The bottom sheet doesn't take
+    // upward drags once it's fully open (it can't move further), so the panel sees them; a child that claims the
+    // gesture (the volume or seek slider) turns this off for that gesture
+    private float swipeThreshold;
+    private float downX, downY;
+    private boolean swipeBlocked, swipeFired;
+
+    @Override
+    public void requestDisallowInterceptTouchEvent(boolean disallowIntercept) {
+        if (disallowIntercept) swipeBlocked = true;
+        super.requestDisallowInterceptTouchEvent(disallowIntercept);
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        switch (ev.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                downX = ev.getRawX();
+                downY = ev.getRawY();
+                swipeBlocked = false;
+                swipeFired = false;
+                break;
+            case MotionEvent.ACTION_MOVE:
+                if (!swipeFired && !swipeBlocked && getPanelState() == BottomSheetBehavior.STATE_EXPANDED) {
+                    float dy = ev.getRawY() - downY, dx = ev.getRawX() - downX;
+                    if (dy < -swipeThreshold && -dy > 1.5f * Math.abs(dx)) {
+                        swipeFired = true;
+                        // Whatever was pressed doesn't get a click out of this
+                        MotionEvent cancel = MotionEvent.obtain(ev);
+                        cancel.setAction(MotionEvent.ACTION_CANCEL);
+                        super.dispatchTouchEvent(cancel);
+                        cancel.recycle();
+                        openNowPlaying();
+                        return true;
+                    }
+                }
+                break;
+        }
+        if (swipeFired) return true;
+        return super.dispatchTouchEvent(ev);
     }
 
     public int getPanelState() {

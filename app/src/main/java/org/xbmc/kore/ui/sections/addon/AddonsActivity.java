@@ -17,6 +17,8 @@ package org.xbmc.kore.ui.sections.addon;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.view.MenuItem;
 import android.widget.ImageView;
@@ -34,6 +36,7 @@ import org.xbmc.kore.ui.BaseMediaActivity;
 import org.xbmc.kore.ui.generic.SendTextDialogFragment;
 import org.xbmc.kore.ui.sections.remote.RemoteActivity;
 import org.xbmc.kore.utils.LogUtils;
+import org.xbmc.kore.utils.UIUtils;
 
 import java.util.concurrent.TimeUnit;
 
@@ -141,22 +144,35 @@ public class AddonsActivity extends BaseMediaActivity
 
     @Override
     public void onInputRequested(String title, String type, String value) {
+        // The dialog starts with Kodi's value and fits the kind of input
         final SendTextDialogFragment dialog =
-                SendTextDialogFragment.newInstance(title);
-        dialog.show(getSupportFragmentManager(), null);
+                SendTextDialogFragment.newInstance(title, type, value);
+        if (!dialog.showReplacing(getSupportFragmentManager())) return;
         dialogShown = true;
         Thread t = new Thread(() -> {
             try {
                 TimeUnit.MILLISECONDS.sleep(HostConnection.TCP_READ_TIMEOUT - 2000);
-                if (dialogShown) {
+                if (dialogShown && dialog.isAdded()) {
+                    dialogShown = false;
                     dialog.dismissAllowingStateLoss();
                     sendTextInput(DUMMY_INPUT, true, true);
+                    runOnUiThread(() -> UIUtils.showSnackbar(findViewById(android.R.id.content),
+                                                             R.string.send_text_timeout));
                 }
             } catch (InterruptedException e) {
                 // ignore
             }
         });
         t.start();
+    }
+
+    @Override
+    public void onInputFinished() {
+        // Kodi's keyboard closed (on the TV, or after our text), close ours if it's still open
+        if (SendTextDialogFragment.dismissIfShown(getSupportFragmentManager())) {
+            dialogShown = false;
+            UIUtils.showSnackbar(findViewById(android.R.id.content), R.string.send_text_kodi_closed);
+        }
     }
 
     /**
@@ -185,6 +201,10 @@ public class AddonsActivity extends BaseMediaActivity
         httpHostConnection.setProtocol(HostConnection.PROTOCOL_HTTP);
 
         Input.SendText action = new Input.SendText(text, done);
-        action.execute(httpHostConnection, null, null);
+        // Show what Kodi answered (not for the dummy that just closes Kodi's keyboard)
+        action.execute(httpHostConnection,
+                       isDummy ? null : SendTextDialogFragment.reportResult(findViewById(android.R.id.content),
+                                                                            text.length()),
+                       isDummy ? null : new Handler(Looper.getMainLooper()));
     }
 }

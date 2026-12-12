@@ -1,29 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<RelativeLayout
+<!-- Bigger volume popup with a title (ids unchanged) -->
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingTop="@dimen/default_padding"
-    android:paddingBottom="@dimen/default_padding"
-    android:paddingStart="@dimen/small_padding"
-    android:paddingEnd="@dimen/small_padding"
-    android:background="?attr/colorSurface"
-    android:minWidth="200dp">
+    android:background="@drawable/background_round"
+    android:backgroundTint="?attr/colorSurface"
+    android:minWidth="300dp"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="20dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="20dp">
 
-    <org.xbmc.kore.ui.widgets.HighlightButton
-        android:id="@+id/vcd_volume_mute"
-        style="@style/Widget.Kore.Button.Borderless"
-        android:layout_width="@dimen/default_icon_size"
-        android:layout_height="@dimen/default_icon_size"
-        android:contentDescription="@string/volume_mute"
-        android:src="@drawable/ic_round_volume_off_24"/>
-
-    <org.xbmc.kore.ui.widgets.VolumeLevelIndicator
-        android:id="@+id/vcd_volume_level_indicator"
-        android:layout_width="fill_parent"
+    <TextView
+        android:id="@+id/volume_title"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_toEndOf="@id/vcd_volume_mute"
-        android:orientation="vertical">
-    </org.xbmc.kore.ui.widgets.VolumeLevelIndicator>
-</RelativeLayout>
+        android:text="@string/volume"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+        android:textColor="?attr/colorOnSurface" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <org.xbmc.kore.ui.widgets.HighlightButton
+            android:id="@+id/vcd_volume_mute"
+            style="@style/Widget.Kore.Button.Borderless"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/volume_mute"
+            android:src="@drawable/ic_round_volume_off_24" />
+
+        <org.xbmc.kore.ui.widgets.VolumeLevelIndicator
+            android:id="@+id/vcd_volume_level_indicator"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical" />
+    </LinearLayout>
+</LinearLayout>

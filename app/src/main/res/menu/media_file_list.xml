@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Extra toolbar actions for the Files section -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_filter"
+        android:icon="@drawable/ic_round_search_24"
+        android:orderInCategory="5"
+        android:title="@string/action_filter"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
+        app:iconTint="?attr/colorOnSurfaceVariant"
+        app:showAsAction="ifRoom|collapseActionView" />
+
+    <item
+        android:id="@+id/action_play_folder"
+        android:icon="@drawable/ic_round_play_arrow_24"
+        android:orderInCategory="10"
+        android:title="@string/action_play_folder"
+        app:iconTint="?attr/colorOnSurfaceVariant"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_sort"
+        android:orderInCategory="20"
+        android:title="@string/action_sort"
+        app:showAsAction="never">
+        <menu>
+            <group
+                android:id="@+id/group_sort"
+                android:checkableBehavior="single">
+                <item android:id="@+id/sort_file" android:title="@string/sort_file" />
+                <item android:id="@+id/sort_title" android:title="@string/sort_title" />
+                <item android:id="@+id/sort_artist" android:title="@string/sort_artist" />
+                <item android:id="@+id/sort_date" android:title="@string/sort_date" />
+                <item android:id="@+id/sort_size" android:title="@string/sort_size" />
+            </group>
+            <group
+                android:id="@+id/group_sort_order"
+                android:checkableBehavior="all">
+                <item android:id="@+id/sort_descending" android:title="@string/sort_descending" />
+            </group>
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_list_style"
+        android:orderInCategory="21"
+        android:title="@string/action_list_style"
+        app:showAsAction="never">
+        <menu>
+            <group
+                android:id="@+id/group_list_style"
+                android:checkableBehavior="single">
+                <item android:id="@+id/style_title_artist" android:title="@string/style_title_artist" />
+                <item android:id="@+id/style_artist_title" android:title="@string/style_artist_title" />
+                <item android:id="@+id/style_filename" android:title="@string/style_filename" />
+            </group>
+        </menu>
+    </item>
+    <!-- Make Kodi and the phone fetch this folder's pictures again -->
+    <item
+        android:id="@+id/action_refresh_pictures"
+        android:orderInCategory="21"
+        android:title="@string/action_refresh_pictures"
+        app:showAsAction="never" />
+
+    <!-- Kodi library update/clean -->
+    <item
+        android:id="@+id/action_library"
+        android:orderInCategory="22"
+        android:title="@string/action_library"
+        app:showAsAction="never">
+        <menu>
+            <item android:id="@+id/library_scan_folder" android:title="@string/library_scan_folder" />
+            <item android:id="@+id/library_scan_all" android:title="@string/library_scan_all" />
+            <item android:id="@+id/library_clean" android:title="@string/library_clean" />
+        </menu>
+    </item>
+</menu>

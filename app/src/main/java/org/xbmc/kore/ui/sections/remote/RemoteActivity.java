@@ -18,6 +18,8 @@ package org.xbmc.kore.ui.sections.remote;
 import android.content.Intent;
 import android.graphics.Point;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.Menu;
@@ -64,6 +66,12 @@ public class RemoteActivity
                    NowPlayingFragment.NowPlayingListener,
                    SendTextDialogFragment.SendTextDialogListener {
     private static final String TAG = LogUtils.makeLogTag(RemoteActivity.class);
+
+    /** Intent extra with the page to open on (PAGE_ constants), the remote pad by default */
+    public static final String EXTRA_START_PAGE = "start_page";
+    public static final int PAGE_NOW_PLAYING = 0;
+    public static final int PAGE_REMOTE = 1;
+    public static final int PAGE_PLAYLIST = 2;
 
     private static final int NOWPLAYING_FRAGMENT_ID = 1;
     private static final int REMOTE_FRAGMENT_ID = 2;
@@ -138,7 +146,11 @@ public class RemoteActivity
                 .addTab(PlaylistFragment.class, null, R.string.playlist, PLAYLIST_FRAGMENT_ID);
 
         binding.pager.setAdapter(tabsAdapter);
-        binding.pager.setCurrentItem(1, false);
+        // The page asked for, or the start screen setting
+        binding.pager.setCurrentItem(StartScreen.remotePage(this, savedInstanceState,
+                                                            getIntent().getIntExtra(EXTRA_START_PAGE, -1),
+                                                            PAGE_NOW_PLAYING, PAGE_REMOTE, PAGE_PLAYLIST),
+                                     false);
         binding.pager.setOffscreenPageLimit(2);
         binding.pager.registerOnPageChangeCallback(defaultOnPageChangeCallback);
         binding.pagerIndicator.setViewPager(binding.pager);
@@ -147,6 +159,9 @@ public class RemoteActivity
 
         // Periodic Check of Kodi version
         hostManager.checkAndUpdateKodiVersion();
+
+        // Start screen setting (Files, Movies...), opened on top of the remote
+        StartScreen.openSection(this, savedInstanceState);
     }
 
     @Override
@@ -233,7 +248,8 @@ public class RemoteActivity
         } else if (itemId == R.id.send_text) {
             SendTextDialogFragment dialog =
                     SendTextDialogFragment.newInstance(getString(R.string.send_text));
-            dialog.show(getSupportFragmentManager(), null);
+            // Tagged, so it closes when Kodi's keyboard closes
+            dialog.showReplacing(getSupportFragmentManager());
             return true;
         } else if (itemId == R.id.toggle_fullscreen) {
             GUI.SetFullscreen actionSetFullscreen = new GUI.SetFullscreen();
@@ -270,11 +286,11 @@ public class RemoteActivity
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
             handled = VolumeControllerDialogFragmentListener.handleVolumeKeyEvent(this, event);
 
-            // Show volume change dialog if the event was handled and we are not in
-            // first page, which already contains a volume control
-            if (handled && (binding.pager.getCurrentItem() != 0)) {
-                new VolumeControllerDialogFragmentListener()
-                        .show(getSupportFragmentManager(), VolumeControllerDialogFragmentListener.class.getName());
+            // Show volume change dialog if the event was handled.
+            // On every page. This used to skip the Now playing page, which used to have a volume bar but
+            // doesn't anymore, so the volume changed there without any sign of it. And don't stack popups
+            if (handled) {
+                VolumeControllerDialogFragmentListener.showIfNotShown(getSupportFragmentManager());
             }
         }
         return handled || super.dispatchKeyEvent(event);
@@ -285,7 +301,10 @@ public class RemoteActivity
      */
     public void onSendTextFinished(String text, boolean done) {
         Input.SendText action = new Input.SendText(text, done);
-        action.execute(hostManager.getConnection(), null, null);
+        // Show what Kodi answered
+        action.execute(hostManager.getConnection(),
+                       SendTextDialogFragment.reportResult(findViewById(android.R.id.content), text.length()),
+                       new Handler(Looper.getMainLooper()));
     }
 
     public void onSendTextCancel() {
@@ -417,12 +436,28 @@ public class RemoteActivity
     }
 
     public void onInputRequested(String title, String type, String value) {
+        // The dialog starts with Kodi's value and fits the kind of input
         SendTextDialogFragment dialog =
-                SendTextDialogFragment.newInstance(title);
-        dialog.show(getSupportFragmentManager(), null);
+                SendTextDialogFragment.newInstance(title, type, value);
+        dialog.showReplacing(getSupportFragmentManager());
+    }
+
+    @Override
+    public void onInputFinished() {
+        // Kodi's keyboard closed (on the TV, or after our text), close ours if it's still open
+        if (SendTextDialogFragment.dismissIfShown(getSupportFragmentManager())) {
+            UIUtils.showSnackbar(findViewById(android.R.id.content), R.string.send_text_kodi_closed);
+        }
     }
 
     public void onObserverStopObserving() {}
+
+    /**
+     * Switch to one of the PAGE_ pages
+     */
+    public void showPage(int page) {
+        binding.pager.setCurrentItem(page);
+    }
 
     /**
      * Now playing fragment listener

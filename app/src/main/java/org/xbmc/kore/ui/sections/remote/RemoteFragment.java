@@ -46,6 +46,7 @@ import org.xbmc.kore.jsonrpc.method.Input;
 import org.xbmc.kore.jsonrpc.type.ListType;
 import org.xbmc.kore.jsonrpc.type.PlayerType;
 import org.xbmc.kore.ui.widgets.ControlPad;
+import org.xbmc.kore.utils.LibraryText;
 import org.xbmc.kore.utils.LogUtils;
 import org.xbmc.kore.utils.UIUtils;
 import org.xbmc.kore.utils.Utils;
@@ -146,7 +147,9 @@ public class RemoteFragment extends Fragment
                               new HashSet<>(Arrays.asList(getResources().getStringArray(R.array.default_values_remote_bar_items))));
         ImageButton[] buttons = {
                 binding.home, binding.movies, binding.tvShows, binding.music, binding.pvr, binding.pictures,
-                binding.videos, binding.addons, binding.weather, binding.system
+                binding.videos, binding.addons, binding.weather, binding.system,
+                // Index 10, see entry_values_remote_bar_items
+                binding.sectionMusicVideos
         };
 
         GUI.ActivateWindow[] buttonActions = {
@@ -159,7 +162,9 @@ public class RemoteFragment extends Fragment
                 new GUI.ActivateWindow(GUI.ActivateWindow.VIDEOS, GUI.ActivateWindow.PARAM_ROOT),
                 new GUI.ActivateWindow(GUI.ActivateWindow.ADDONBROWSER),
                 new GUI.ActivateWindow(GUI.ActivateWindow.WEATHER),
-                new GUI.ActivateWindow(GUI.ActivateWindow.SETTINGS)
+                new GUI.ActivateWindow(GUI.ActivateWindow.SETTINGS),
+                // Kodi's music videos, by category, like Kodi's home menu opens them
+                new GUI.ActivateWindow(GUI.ActivateWindow.VIDEOS, "videodb://musicvideos/")
         };
         for (int i = 0; i < buttons.length; i++) {
             if (buttons[i] != null) {
@@ -320,7 +325,7 @@ public class RemoteFragment extends Fragment
                 break;
             case ListType.ItemsAll.TYPE_MUSIC_VIDEO:
                 title = getItemResult.title;
-                underTitle = Utils.listStringConcat(getItemResult.artist, ", ") + " | " + getItemResult.album;
+                underTitle = LibraryText.joinNonEmpty(" | ", Utils.listStringConcat(getItemResult.artist, ", "), getItemResult.album);
                 thumbnailUrl = getItemResult.thumbnail;
                 break;
             case ListType.ItemsAll.TYPE_CHANNEL:

@@ -56,6 +56,7 @@ import org.xbmc.kore.jsonrpc.type.PlayerType;
 import org.xbmc.kore.jsonrpc.type.PlaylistType;
 import org.xbmc.kore.ui.viewgroups.DynamicListView;
 import org.xbmc.kore.ui.widgets.PlaylistsBar;
+import org.xbmc.kore.utils.LibraryText;
 import org.xbmc.kore.utils.LogUtils;
 import org.xbmc.kore.utils.UIUtils;
 import org.xbmc.kore.utils.Utils;
@@ -365,10 +366,10 @@ public class PlaylistFragment extends Fragment
     public void onPlaylistsAvailable(ArrayList<GetPlaylist.GetPlaylistResult> playlists) {
         updatePlaylists(playlists);
 
-        if ((playerState == PLAYER_STATE.PLAYING) &&
-            (hostManager.getConnection().getProtocol() == HostConnection.PROTOCOL_TCP))
-            // if item is currently playing displaying is already handled by onPlayerPlay callback
-            return;
+        // This used to return here when playing over TCP, assuming onPlayerPlay would display the
+        // playlist. But the playlists usually arrive *after* onPlayerPlay (e.g. when this page is opened while
+        // something plays, or when an item is queued while it's open), so the page kept showing "Queue empty".
+        // Always display, and highlight what's playing.
 
         // BUG: When playing movies playlist stops, audio tab gets selected when it contains a playlist.
         // We might want a separate var to check if something has already played and turn off automatic
@@ -377,6 +378,15 @@ public class PlaylistFragment extends Fragment
             binding.playlistsBar.selectTab(playlists.get(0).type);
         }
         displayPlaylist();
+
+        if (lastGetActivePlayerResult != null &&
+            (playerState == PLAYER_STATE.PLAYING || playerState == PLAYER_STATE.PAUSED)) {
+            PlaylistHolder playlistHolder = this.playlists.get(lastGetActivePlayerResult.type);
+            if (playlistHolder != null && playlistHolder.getPlaylistResult != null &&
+                playlistHolder.getPlaylistResult.id == lastGetActivePlayerResult.playerid) {
+                highlightCurrentlyPlayingItem();
+            }
+        }
     }
 
     @Override
@@ -675,7 +685,7 @@ public class PlaylistFragment extends Fragment
                     break;
                 case ListType.ItemsAll.TYPE_MUSIC_VIDEO:
                     title = TextUtils.isEmpty(item.title)? item.label : item.title;
-                    details = Utils.listStringConcat(item.artist, ", ") + " | " + item.album;
+                    details = LibraryText.joinNonEmpty(" | ", Utils.listStringConcat(item.artist, ", "), item.album);
                     artUrl = item.thumbnail;
                     duration = item.runtime;
                     break;

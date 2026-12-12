@@ -498,4 +498,325 @@
     <string name="preferred_youtube_addon_invidious" translatable="false">Invidious</string>
     <string name="preferred_youtube_addon_piped" translatable="false">Piped</string>
 
+    <string name="action_add_to_queue">Add to queue</string>
+    <string name="action_play_next">Play next</string>
+    <string name="action_play_now_replace">Play now (replaces playlist)</string>
+    <string name="action_queue_all">Add all to queue</string>
+    <string name="action_play_all_replace">Play all now (replaces playlist)</string>
+    <string name="close">Close</string>
+    <string name="now_playing_with_title">Now playing: %1$s</string>
+    <string name="playlist_no_items">Playlist is empty</string>
+    <string name="action_play_folder">Play all in folder</string>
+    <string name="no_files_in_folder">No playable files in this folder</string>
+    <string name="added_to_queue">Added to queue</string>
+    <string name="will_play_next">Will play next</string>
+    <string name="pref_category_files">Files</string>
+    <string name="pref_confirm_file_play">Ask before replacing the playlist</string>
+    <string name="confirm_always">Always</string>
+    <string name="confirm_when_playing">Only while something is playing</string>
+    <string name="confirm_never">Never (play right away)</string>
+    <string name="pref_file_previews_title">Previews for files</string>
+    <string name="previews_frame">Frame from the video</string>
+    <string name="previews_artwork">Kodi artwork, frame only when missing</string>
+    <string name="previews_off">Off</string>
+    <string name="pref_show_virtual_sources_title">Show Database, Playlists and UPnP folders</string>
+    <string name="virtual_database">- Database</string>
+    <string name="virtual_playlists">- Playlists</string>
+    <string name="virtual_upnp" translatable="false">- UPnP</string>
+    <string name="pref_show_file_date_title">Show file modification date</string>
+    <string name="tech_title">Technical details</string>
+    <string name="tech_file">File</string>
+    <string name="tech_video">Video</string>
+    <string name="tech_audio">Audio</string>
+    <string name="tech_subtitles">Subtitles</string>
+    <string name="tech_name">Name</string>
+    <string name="tech_folder">Folder</string>
+    <string name="tech_size">Size</string>
+    <string name="tech_format">Format</string>
+    <string name="tech_codec">Codec</string>
+    <string name="tech_resolution">Resolution</string>
+    <string name="tech_aspect">Aspect ratio</string>
+    <string name="tech_fps">Frame rate</string>
+    <string name="tech_bitrate">Bitrate</string>
+    <string name="tech_bitrate_live">Bitrate (live)</string>
+    <string name="tech_decoder">Decoder</string>
+    <string name="tech_hw">hardware</string>
+    <string name="tech_sw">software</string>
+    <string name="tech_pixfmt">Pixel format</string>
+    <string name="tech_deint">Deinterlacing</string>
+    <string name="tech_scan">Scan type</string>
+    <string name="tech_3d">3D mode</string>
+    <string name="tech_channels">Channels</string>
+    <string name="tech_layout">Channel layout</string>
+    <string name="tech_samplerate">Sample rate</string>
+    <string name="tech_bitdepth">Bit depth</string>
+    <string name="tech_language">Language</string>
+    <string name="tech_tracks">Audio tracks</string>
+    <string name="tech_shown">Shown</string>
+    <string name="tech_yes">yes</string>
+    <string name="tech_no">no</string>
+    <string name="tech_hdr" translatable="false">HDR</string>
+    <string name="menu_file_details">File details</string>
+    <string name="menu_add_favourite">Add to favourites</string>
+    <string name="menu_remove_favourite">Remove from favourites</string>
+    <string name="favourite_added">Added to favourites</string>
+    <string name="favourite_removed">Removed from favourites</string>
+    <string name="favourite_failed">Couldn\'t change favourites</string>
+    <string name="volume">Volume</string>
+    <string name="file_details_no_streams">Kodi has no stream details for this file yet. They appear once it\'s in the library or has been played.</string>
+    <string name="tech_title_row">Title</string>
+    <string name="tech_artist">Artist</string>
+    <string name="tech_album">Album</string>
+    <string name="tech_duration">Duration</string>
+    <string name="tech_info">Info</string>
+    <string name="tech_modified">Modified</string>
+    <string name="tech_track">Track %1$d</string>
+    <string name="action_filter">Filter</string>
+    <string name="filter_hint">Filter this folder…</string>
+    <string name="action_sort">Sort by</string>
+    <string name="sort_file">File name</string>
+    <string name="sort_title">Title</string>
+    <string name="sort_artist">Artist</string>
+    <string name="sort_date">Date modified</string>
+    <string name="sort_size">Size</string>
+    <string name="sort_descending">Descending</string>
+    <string name="action_list_style">List style</string>
+    <string name="style_title_artist">Title, then artist</string>
+    <string name="style_artist_title">Artist, then title</string>
+    <string name="style_filename">File name only</string>
+    <string name="pref_show_letter_index_title">A–Z strip for quick scrolling</string>
+    <string name="pref_show_letter_index_summary">On the right of long lists sorted by name, title or artist</string>
+    <string name="pref_show_filter_title">Filter button in the toolbar</string>
+    <string name="pref_category_files_video">Files: video</string>
+    <string name="pref_category_files_music">Files: music</string>
+    <string name="pref_category_files_pictures">Files: pictures</string>
+    <string name="pref_folders_among_files_title">Folders among files</string>
+    <string name="pref_folders_among_files_summary">Sorted, filtered and A–Z indexed together with the files instead of listed on top</string>
+    <string name="pref_folder_cache_title">Folder cache</string>
+    <string name="folder_cache_background">Show saved list, refresh in the background</string>
+    <string name="folder_cache_manual">Show saved list, refresh only when pulled down</string>
+    <string name="folder_cache_off">Off (always ask Kodi)</string>
+    <string name="pref_clear_folder_cache_title">Clear folder cache</string>
+    <string name="folder_cache_cleared">Folder cache cleared</string>
+    <string name="folder_refresh_failed">Couldn\'t refresh the folder, showing the saved list</string>
+
+    <!-- Start screen -->
+    <string name="pref_start_screen_title">Start screen</string>
+
+    <!-- Kodi library -->
+    <string name="action_library">Kodi library</string>
+    <string name="library_scan_folder">Update library from this folder</string>
+    <string name="library_scan_this_folder">Update library from this folder</string>
+    <string name="library_scan_all">Update the whole library</string>
+    <string name="library_clean">Clean library…</string>
+    <string name="library_clean_video">Clean video library</string>
+    <string name="library_clean_music">Clean music library</string>
+    <string name="library_clean_confirm">Kodi removes the library entries of files it can\'t find anymore. If a network share or a drive is offline right now, everything on it is removed too.</string>
+    <string name="library_clean_action">Clean</string>
+    <string name="library_scan_started">Kodi is updating the library (only new or changed files are read). I\'ll say when it\'s done.</string>
+    <string name="library_scan_folder_started">Kodi is updating the library from this folder (only new or changed files are read). I\'ll say when it\'s done.</string>
+    <string name="library_clean_started">Kodi is cleaning the library</string>
+    <string name="library_open_folder_first">Open a folder first</string>
+    <string name="library_error">Kodi said no: %1$s</string>
+
+    <!-- Library editing -->
+    <string name="menu_library_edit">Edit in Kodi library</string>
+    <string name="edit_dialog_title">Edit in Kodi library</string>
+    <string name="edit_not_in_library">This file isn\'t in Kodi\'s library. Update the library from its folder first (the source needs a content type set in Kodi).</string>
+    <string name="edit_title">Title</string>
+    <string name="edit_original_title">Original title</string>
+    <string name="edit_year">Year</string>
+    <string name="edit_genre">Genre</string>
+    <string name="edit_tagline">Tagline</string>
+    <string name="edit_plot">Plot</string>
+    <string name="edit_artist">Artist</string>
+    <string name="edit_album">Album</string>
+    <string name="edit_season">Season</string>
+    <string name="edit_episode">Episode</string>
+    <string name="edit_first_aired">First aired</string>
+    <string name="edit_track">Track</string>
+    <string name="edit_comment">Comment</string>
+    <string name="edit_list_hint">Separate several with \" / \"</string>
+    <string name="edit_artwork">Artwork</string>
+    <string name="edit_note">Kodi keeps these changes until the item is refreshed from its scraper or .nfo file.</string>
+    <string name="edit_save">Save</string>
+    <string name="edit_saved">Saved in Kodi\'s library</string>
+    <string name="art_poster">Poster</string>
+    <string name="art_fanart">Fanart (background)</string>
+    <string name="art_thumb">Thumbnail</string>
+    <string name="art_clearlogo">Logo</string>
+    <string name="art_banner">Banner</string>
+    <string name="art_landscape">Landscape</string>
+    <string name="art_suggestions">Kodi\'s suggestions</string>
+    <string name="art_no_suggestions">Kodi has no other artwork for this</string>
+    <string name="image_from_kodi">Picture from Kodi\'s files</string>
+    <string name="image_from_phone">Picture from this phone</string>
+    <string name="image_url">Picture address (URL)</string>
+    <string name="image_url_hint">https://…</string>
+    <string name="image_remove">Remove</string>
+    <string name="image_sources">Sources</string>
+
+    <!-- Folder images -->
+    <string name="menu_folder_image">Folder picture…</string>
+    <string name="menu_folder_image_remove">Remove folder picture</string>
+    <string name="folder_image_failed">Couldn\'t use that picture</string>
+
+    <!-- Weather -->
+    <string name="weather_hourly">Hourly</string>
+    <string name="weather_daily">Daily</string>
+    <string name="weather_feels_like">Feels like %1$s</string>
+    <string name="weather_humidity">Humidity</string>
+    <string name="weather_wind">Wind</string>
+    <string name="weather_precipitation">Precipitation</string>
+    <string name="weather_cloudiness">Clouds</string>
+    <string name="weather_pressure">Pressure</string>
+    <string name="weather_dew_point">Dew point</string>
+    <string name="weather_uv_index">UV index</string>
+    <string name="weather_sunrise">Sunrise</string>
+    <string name="weather_sunset">Sunset</string>
+    <string name="weather_provider">Source: %1$s</string>
+    <string name="weather_updated">Updated: %1$s</string>
+    <string name="weather_fetching">Asking Kodi for the weather…</string>
+    <string name="weather_error">Couldn\'t get the weather from Kodi: %1$s</string>
+
+    <!-- Music videos -->
+    <string name="section_music_videos">Music videos</string>
+    <string name="mv_all">All</string>
+    <string name="mv_years">Years</string>
+    <string name="mv_tags">Tags</string>
+    <string name="library_scan_not_here">This isn\'t a folder on a disk, there\'s nothing to scan here</string>
+
+    <!-- Library updates -->
+    <string name="library_scan_finished">Kodi finished updating the library</string>
+    <string name="library_clean_finished">Kodi finished cleaning the library</string>
+    <string name="library_busy_video">Kodi is still updating the video library</string>
+    <string name="library_busy_music">Kodi is still updating the music library</string>
+    <string name="library_busy_message">Asking for another update now would stop the one that\'s running: that\'s how Kodi\'s update command works. Looking things up online can take a while.</string>
+    <string name="library_busy_keep">Let it finish</string>
+    <string name="library_busy_stop">Stop it</string>
+    <string name="library_stopped">Kodi stopped the update</string>
+    <string name="library_busy_wait">Kodi is updating or cleaning the library right now. Try again when it\'s done.</string>
+
+    <!-- Playlists -->
+    <string name="playlists">Playlists</string>
+    <string name="playlists_empty">No playlists yet. Tap + to create one, or use “Add to playlist…” in a video’s ⋮ menu.</string>
+    <string name="playlist_new">New playlist</string>
+    <string name="playlist_name">Playlist name</string>
+    <string name="playlist_exists">There’s already a playlist with that name</string>
+    <string name="playlist_created">Playlist created. Add videos with “Add to playlist…” in their ⋮ menu.</string>
+    <string name="playlist_empty_hint">This playlist is empty. Add videos with “Add to playlist…” in their ⋮ menu.</string>
+    <string name="playlist_empty_short">Empty</string>
+    <string name="playlist_kodi_video">Kodi playlist (video) · read-only</string>
+    <string name="playlist_kodi_music">Kodi playlist (music) · read-only</string>
+    <string name="playlist_rename">Rename</string>
+    <string name="playlist_picture">Playlist picture…</string>
+    <string name="playlist_picture_remove">Remove playlist picture</string>
+    <string name="playlist_delete">Delete</string>
+    <string name="playlist_delete_title">Delete playlist “%1$s”?</string>
+    <string name="playlist_delete_message">The videos stay in your library, only the playlist goes.</string>
+    <string name="playlist_choose_title">Playlists for “%1$s”</string>
+    <string name="playlist_added">Added to %1$s</string>
+    <string name="playlist_removed">Removed from %1$s</string>
+    <string name="playlist_saved">Playlists saved</string>
+    <string name="playlist_error">Couldn’t get the playlists from Kodi</string>
+    <string name="playlist_unsupported">Kodi can only put music videos and films on playlists</string>
+    <string name="playlist_not_in_library_title">Not in Kodi’s library yet</string>
+    <string name="playlist_not_in_library">Playlists can only hold videos from Kodi’s library. Add this one now? Kodi updates the library from its folder.</string>
+    <string name="menu_add_to_playlist">Add to playlist…</string>
+    <string name="menu_remove_from_playlist">Remove from this playlist</string>
+    <string name="menu_add_to_library">Add to Kodi library</string>
+    <string name="library_added">Added to Kodi’s library</string>
+    <string name="library_not_added_title">Kodi didn’t add it</string>
+    <string name="library_not_added">For videos, Kodi only adds files from sources that have a content type. On the TV: Videos → Files, hold the source, choose “Set content” and pick Music videos or Movies. Then try again.</string>
+
+    <!-- Pictures -->
+    <string name="previews_own">The video’s own picture, otherwise a frame</string>
+    <string name="action_refresh_pictures">Refresh pictures</string>
+    <string name="pictures_refreshed_phone">Pictures will be fetched from Kodi again</string>
+    <string name="pref_clear_picture_cache_title">Clear pictures saved on this phone</string>
+    <string name="pref_clear_picture_cache_summary">When a picture changed on Kodi but the old one still shows. For one folder, Kodi’s copies too: Files → ⋮ → Refresh pictures.</string>
+
+    <!-- Picture in lists -->
+    <string name="menu_list_picture">Picture in lists…</string>
+    <string name="list_picture_title">Picture for “%1$s”</string>
+    <string name="list_picture_default">As in Settings (previews)</string>
+    <string name="list_picture_frame">Frame from the video</string>
+    <string name="list_picture_cover">Cover inside the file</string>
+    <string name="list_picture_file">Picture file: %1$s</string>
+    <string name="list_picture_library">Kodi library: %1$s</string>
+    <string name="list_picture_picked">Picked earlier</string>
+    <string name="list_picture_other">Another picture from Kodi’s files…</string>
+    <string name="list_picture_current">In use</string>
+    <plurals name="playlist_items">
+        <item quantity="one">%d item in playlist</item>
+        <item quantity="other">%d items in playlist</item>
+    </plurals>
+    <plurals name="folder_files">
+        <item quantity="one">%d file in this folder</item>
+        <item quantity="other">%d files in this folder</item>
+    </plurals>
+    <plurals name="music_video_count">
+        <item quantity="one">%d music video</item>
+        <item quantity="other">%d music videos</item>
+    </plurals>
+    <plurals name="movie_count">
+        <item quantity="one">%d film</item>
+        <item quantity="other">%d films</item>
+    </plurals>
+    <plurals name="pictures_refreshed">
+        <item quantity="one">Refreshed %d picture</item>
+        <item quantity="other">Refreshed %d pictures</item>
+    </plurals>
+
+    <!-- Send text dialog -->
+    <string name="send_text_paste">Paste</string>
+    <plurals name="send_text_sent">
+        <item quantity="one">Sent %1$d character, Kodi answered: %2$s</item>
+        <item quantity="other">Sent %1$d characters, Kodi answered: %2$s</item>
+    </plurals>
+    <string name="send_text_error">Kodi didn\'t take the text: %1$s</string>
+    <string name="send_text_kodi_closed">Kodi closed its keyboard, so this one closed too. Nothing was sent.</string>
+    <string name="send_text_timeout">The add-on couldn\'t wait any longer, so the keyboard on Kodi was closed</string>
+
+    <!-- Weather provider and location -->
+    <string name="weather_provider_menu">Weather provider…</string>
+    <string name="weather_location_menu">Weather location…</string>
+    <string name="weather_provider_title">Weather provider</string>
+    <string name="weather_provider_in_use">In use</string>
+    <string name="weather_provider_disabled">Disabled on Kodi, will be enabled when chosen</string>
+    <string name="weather_provider_more">Get more</string>
+    <string name="weather_location_button">Location</string>
+    <string name="weather_providers_error">Couldn\'t ask Kodi about weather add-ons: %1$s</string>
+    <string name="weather_none_installed_title">No weather add-on on Kodi</string>
+    <string name="weather_none_installed">Kodi has no weather add-on installed. The app can\'t install one, Kodi doesn\'t allow that from outside.\n\nOpen Kodi\'s add-on browser at the weather add-ons on the TV and install one there. Then come back here to choose it.</string>
+    <string name="weather_open_on_tv">Open on TV</string>
+    <string name="weather_window_shown">Kodi now shows: %1$s</string>
+    <string name="weather_window_opened">Kodi opened it</string>
+    <string name="weather_window_error">Kodi didn\'t open it: %1$s</string>
+    <string name="weather_enable_error">Kodi couldn\'t enable %1$s: %2$s</string>
+    <string name="weather_provider_same">%1$s is already in use</string>
+    <string name="weather_provider_set">Kodi now uses %1$s for the weather. Waiting for its first forecast…</string>
+    <string name="weather_provider_refused">Kodi didn\'t switch to %1$s (it answered %2$s)</string>
+    <string name="weather_provider_error">Kodi didn\'t switch to %1$s: %2$s</string>
+    <string name="weather_fetched">%1$s answered: %2$s</string>
+    <string name="weather_not_fetched">Nothing new from %1$s yet. If it needs setting up (location, account), that\'s in its settings on Kodi: Settings → Services → Weather → Settings.</string>
+    <string name="weather_location_title">Weather location</string>
+    <string name="weather_location_n">Location %1$d</string>
+    <string name="weather_locations_error">Couldn\'t ask Kodi about the locations: %1$s</string>
+    <string name="weather_no_locations">The weather add-on (%1$s) hasn\'t listed any locations. They\'re set in the add-on\'s own settings on Kodi (Settings → Services → Weather → Settings), which the app can\'t reach.</string>
+    <string name="weather_location_same">%1$s is already the location</string>
+    <string name="weather_location_on_tv">Kodi %1$d changes the weather location only on its own Weather screen and ignores the setting when an app changes it. Open the Weather screen on the TV?</string>
+    <string name="weather_location_saved">Kodi saved %1$s as the location, asking it to fetch the weather again…</string>
+    <string name="weather_location_refused">Kodi didn\'t take %1$s as the location (it answered %2$s)</string>
+    <string name="weather_location_error">Kodi didn\'t take the location: %1$s</string>
+    <string name="weather_location_shown">Kodi now shows: %1$s</string>
+    <string name="weather_location_later">Kodi saved %1$s, but hasn\'t fetched it yet. It will at its next weather update.</string>
+    <string name="weather_reapply_error">Kodi saved the location, but switching the weather add-on (%1$s) back on failed: %2$s. Choose the provider again.</string>
+
+    <!-- Weather status card -->
+    <string name="weather_status_no_provider_title">No weather provider</string>
+    <string name="weather_status_no_provider">Kodi has no weather add-on chosen</string>
+    <string name="weather_status_not_fetched">Chosen, but Kodi hasn\'t got any weather from it. It may need setting up on Kodi.</string>
+    <string name="weather_status_fix">Fix</string>
+    <string name="weather_status_change">Change</string>
 </resources>
