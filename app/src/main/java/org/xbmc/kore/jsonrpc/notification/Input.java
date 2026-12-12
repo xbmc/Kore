@@ -47,4 +47,18 @@ public class Input {
 
         public String getNotificationName() { return NOTIFICATION_NAME; }
     }
+
+    /**
+     * Input.OnInputFinished
+     * Kodi's input dialog closed (input given, or the dialog was closed on the TV). No data.
+     */
+    public static class OnInputFinished extends ApiNotification {
+        public static final String  NOTIFICATION_NAME = "Input.OnInputFinished";
+
+        public OnInputFinished(ObjectNode node) {
+            super(node);
+        }
+
+        public String getNotificationName() { return NOTIFICATION_NAME; }
+    }
 }

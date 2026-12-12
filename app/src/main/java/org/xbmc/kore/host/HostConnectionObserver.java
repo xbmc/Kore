@@ -151,6 +151,11 @@ public class HostConnectionObserver
         void onInputRequested(String title, String type, String value);
 
         /**
+         * Notifies that Kodi's input dialog closed (input given, or closed on the TV)
+         */
+        default void onInputFinished() {}
+
+        /**
          * Notifies the observer that it this is stopping
          */
         void onObserverStopObserving();
@@ -597,6 +602,15 @@ public class HostConnectionObserver
         List<PlayerEventsObserver> allObservers = new ArrayList<>(playerEventsObservers);
         for (final PlayerEventsObserver observer : allObservers) {
             observer.onInputRequested(notification.title, notification.type, notification.value);
+        }
+    }
+
+    @Override
+    public void onInputFinished(Input.OnInputFinished notification) {
+        // Copy list to prevent ConcurrentModificationExceptions
+        List<PlayerEventsObserver> allObservers = new ArrayList<>(playerEventsObservers);
+        for (final PlayerEventsObserver observer : allObservers) {
+            observer.onInputFinished();
         }
     }
 
