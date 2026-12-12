@@ -498,6 +498,26 @@
     <string name="preferred_youtube_addon_invidious" translatable="false">Invidious</string>
     <string name="preferred_youtube_addon_piped" translatable="false">Piped</string>
 
+    <string name="close">Close</string>
+
+    <!-- Weather -->
+    <string name="weather_hourly">Hourly</string>
+    <string name="weather_daily">Daily</string>
+    <string name="weather_feels_like">Feels like %1$s</string>
+    <string name="weather_humidity">Humidity</string>
+    <string name="weather_wind">Wind</string>
+    <string name="weather_precipitation">Precipitation</string>
+    <string name="weather_cloudiness">Clouds</string>
+    <string name="weather_pressure">Pressure</string>
+    <string name="weather_dew_point">Dew point</string>
+    <string name="weather_uv_index">UV index</string>
+    <string name="weather_sunrise">Sunrise</string>
+    <string name="weather_sunset">Sunset</string>
+    <string name="weather_provider">Source: %1$s</string>
+    <string name="weather_updated">Updated: %1$s</string>
+    <string name="weather_fetching">Asking Kodi for the weather…</string>
+    <string name="weather_error">Couldn\'t get the weather from Kodi: %1$s</string>
+
     <!-- Send text dialog -->
     <string name="send_text_paste">Paste</string>
     <plurals name="send_text_sent">
@@ -507,4 +527,46 @@
     <string name="send_text_error">Kodi didn\'t take the text: %1$s</string>
     <string name="send_text_kodi_closed">Kodi closed its keyboard, so this one closed too. Nothing was sent.</string>
     <string name="send_text_timeout">The add-on couldn\'t wait any longer, so the keyboard on Kodi was closed</string>
+
+    <!-- Weather provider and location -->
+    <string name="weather_provider_menu">Weather provider…</string>
+    <string name="weather_location_menu">Weather location…</string>
+    <string name="weather_provider_title">Weather provider</string>
+    <string name="weather_provider_in_use">In use</string>
+    <string name="weather_provider_disabled">Disabled on Kodi, will be enabled when chosen</string>
+    <string name="weather_provider_more">Get more</string>
+    <string name="weather_location_button">Location</string>
+    <string name="weather_providers_error">Couldn\'t ask Kodi about weather add-ons: %1$s</string>
+    <string name="weather_none_installed_title">No weather add-on on Kodi</string>
+    <string name="weather_none_installed">Kodi has no weather add-on installed. The app can\'t install one, Kodi doesn\'t allow that from outside.\n\nOpen Kodi\'s add-on browser at the weather add-ons on the TV and install one there. Then come back here to choose it.</string>
+    <string name="weather_open_on_tv">Open on TV</string>
+    <string name="weather_window_shown">Kodi now shows: %1$s</string>
+    <string name="weather_window_opened">Kodi opened it</string>
+    <string name="weather_window_error">Kodi didn\'t open it: %1$s</string>
+    <string name="weather_enable_error">Kodi couldn\'t enable %1$s: %2$s</string>
+    <string name="weather_provider_same">%1$s is already in use</string>
+    <string name="weather_provider_set">Kodi now uses %1$s for the weather. Waiting for its first forecast…</string>
+    <string name="weather_provider_refused">Kodi didn\'t switch to %1$s (it answered %2$s)</string>
+    <string name="weather_provider_error">Kodi didn\'t switch to %1$s: %2$s</string>
+    <string name="weather_fetched">%1$s answered: %2$s</string>
+    <string name="weather_not_fetched">Nothing new from %1$s yet. If it needs setting up (location, account), that\'s in its settings on Kodi: Settings → Services → Weather → Settings.</string>
+    <string name="weather_location_title">Weather location</string>
+    <string name="weather_location_n">Location %1$d</string>
+    <string name="weather_locations_error">Couldn\'t ask Kodi about the locations: %1$s</string>
+    <string name="weather_no_locations">The weather add-on (%1$s) hasn\'t listed any locations. They\'re set in the add-on\'s own settings on Kodi (Settings → Services → Weather → Settings), which the app can\'t reach.</string>
+    <string name="weather_location_same">%1$s is already the location</string>
+    <string name="weather_location_on_tv">Kodi %1$d changes the weather location only on its own Weather screen and ignores the setting when an app changes it. Open the Weather screen on the TV?</string>
+    <string name="weather_location_saved">Kodi saved %1$s as the location, asking it to fetch the weather again…</string>
+    <string name="weather_location_refused">Kodi didn\'t take %1$s as the location (it answered %2$s)</string>
+    <string name="weather_location_error">Kodi didn\'t take the location: %1$s</string>
+    <string name="weather_location_shown">Kodi now shows: %1$s</string>
+    <string name="weather_location_later">Kodi saved %1$s, but hasn\'t fetched it yet. It will at its next weather update.</string>
+    <string name="weather_reapply_error">Kodi saved the location, but switching the weather add-on (%1$s) back on failed: %2$s. Choose the provider again.</string>
+
+    <!-- Weather status card -->
+    <string name="weather_status_no_provider_title">No weather provider</string>
+    <string name="weather_status_no_provider">Kodi has no weather add-on chosen</string>
+    <string name="weather_status_not_fetched">Chosen, but Kodi hasn\'t got any weather from it. It may need setting up on Kodi.</string>
+    <string name="weather_status_fix">Fix</string>
+    <string name="weather_status_change">Change</string>
 </resources>
