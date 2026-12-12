@@ -20,6 +20,10 @@
         android:title="@string/queue_file"
         android:orderInCategory="1"
         app:showAsAction="never" />
+    <item android:id="@+id/action_play_next_item"
+        android:title="@string/action_play_next"
+        android:orderInCategory="1"
+        app:showAsAction="never" />
     <item android:id="@+id/action_play_item"
         android:title="@string/play_file"
         android:orderInCategory="2"

@@ -72,4 +72,29 @@ public class Favourites {
             return new ApiList<>(result, limits);
         }
     }
+
+    /**
+     * Favourites.AddFavourite for a media file. Note that Kodi toggles: if the item is already a favourite,
+     * this removes it
+     */
+    public static final class AddFavourite extends ApiMethod<String> {
+        public static final String METHOD_NAME = "Favourites.AddFavourite";
+
+        public AddFavourite(String title, String path, String thumbnail) {
+            super();
+            addParameterToRequest("title", title);
+            addParameterToRequest("type", "media");
+            addParameterToRequest("path", path);
+            if (thumbnail != null && !thumbnail.isEmpty()) addParameterToRequest("thumbnail", thumbnail);
+        }
+
+        @Override
+        public String getMethodName() { return METHOD_NAME; }
+
+        @Override
+        public String resultFromJson(ObjectNode jsonObject) throws ApiException {
+            JsonNode result = jsonObject.get(RESULT_NODE);
+            return result == null ? "" : result.asText("");
+        }
+    }
 }

@@ -41,8 +41,10 @@ import org.xbmc.kore.R;
 import org.xbmc.kore.Settings;
 import org.xbmc.kore.host.HostManager;
 import org.xbmc.kore.service.MediaSessionService;
+import org.xbmc.kore.ui.sections.file.FolderCache;
 import org.xbmc.kore.ui.sections.remote.RemoteActivity;
 import org.xbmc.kore.utils.LogUtils;
+import org.xbmc.kore.utils.PictureRefresh;
 import org.xbmc.kore.utils.UIUtils;
 import org.xbmc.kore.utils.Utils;
 
@@ -223,6 +225,24 @@ public class SettingsFragment extends PreferenceFragmentCompat
         ListPreference preferredYouTubeAddonPref = findPreference(Settings.KEY_PREF_YOUTUBE_ADDON_ID);
         if (preferredYouTubeAddonPref != null) {
             preferredYouTubeAddonPref.setSummary(preferredYouTubeAddonPref.getEntry());
+        }
+
+        // Clear the Files folder cache
+        Preference clearFolderCache = findPreference(Settings.KEY_PREF_CLEAR_FOLDER_CACHE);
+        if (clearFolderCache != null) {
+            clearFolderCache.setOnPreferenceClickListener(preference -> {
+                FolderCache.clear(context);
+                android.widget.Toast.makeText(context, R.string.folder_cache_cleared, android.widget.Toast.LENGTH_SHORT).show();
+                return true;
+            });
+        }
+
+        Preference clearPictures = findPreference("pref_clear_picture_cache");
+        if (clearPictures != null) {
+            clearPictures.setOnPreferenceClickListener(preference -> {
+                PictureRefresh.refresh(context, null, () -> { });
+                return true;
+            });
         }
 
         // About preference

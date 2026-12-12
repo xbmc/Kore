@@ -54,6 +54,7 @@ import androidx.preference.PreferenceManager;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.elevation.SurfaceColors;
 import com.google.android.material.snackbar.Snackbar;
+import com.squareup.picasso.Picasso;
 
 import org.xbmc.kore.R;
 import org.xbmc.kore.Settings;
@@ -194,6 +195,10 @@ public class UIUtils {
 
         CharacterDrawable avatarDrawable = getCharacterAvatar(context, stringAvatar);
         if (TextUtils.isEmpty(imageUrl)) {
+            // In a list, this view may have been showing another item a moment ago, with its picture
+            // still downloading. Drop that download, or it lands here later and covers the letter
+            Picasso picasso = hostManager.getPicasso();
+            if (picasso != null) picasso.cancelRequest(imageView);
             imageView.setImageDrawable(avatarDrawable);
             return;
         }

@@ -70,6 +70,25 @@ public class VolumeControllerDialogFragmentListener extends AppCompatDialogFragm
         }
     };
 
+    /**
+     * Shows the popup unless it's already open, so a key press doesn't stack a second one
+     */
+    public static void showIfNotShown(FragmentManager manager) {
+        String tag = VolumeControllerDialogFragmentListener.class.getName();
+        if (manager.isStateSaved() || manager.findFragmentByTag(tag) != null) return;
+        new VolumeControllerDialogFragmentListener().show(manager, tag);
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        // The layout draws its own rounded background
+        Dialog dialog = getDialog();
+        if (dialog != null && dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+    }
+
     @Override
     public void onResume() {
         super.onResume();

@@ -187,4 +187,37 @@
         <item>plugin.video.invidious</item>
         <item>plugin.video.piped</item>
     </string-array>
+
+    <string-array name="confirm_file_play_entries">
+        <item>@string/confirm_always</item>
+        <item>@string/confirm_when_playing</item>
+        <item>@string/confirm_never</item>
+    </string-array>
+    <string-array name="confirm_file_play_values" translatable="false">
+        <item>always</item>
+        <item>when_playing</item>
+        <item>never</item>
+    </string-array>
+    <string-array name="file_previews_entries">
+        <item>@string/previews_own</item>
+        <item>@string/previews_frame</item>
+        <item>@string/previews_artwork</item>
+        <item>@string/previews_off</item>
+    </string-array>
+    <string-array name="file_previews_values" translatable="false">
+        <item>own</item>
+        <item>frame</item>
+        <item>artwork</item>
+        <item>off</item>
+    </string-array>
+    <string-array name="folder_cache_entries">
+        <item>@string/folder_cache_background</item>
+        <item>@string/folder_cache_manual</item>
+        <item>@string/folder_cache_off</item>
+    </string-array>
+    <string-array name="folder_cache_values" translatable="false">
+        <item>background</item>
+        <item>manual</item>
+        <item>off</item>
+    </string-array>
 </resources>

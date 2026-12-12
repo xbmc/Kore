@@ -55,6 +55,127 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory android:title="@string/pref_category_files">
+        <ListPreference
+            android:key="pref_ask_before_replace"
+            android:title="@string/pref_confirm_file_play"
+            android:entries="@array/confirm_file_play_entries"
+            android:entryValues="@array/confirm_file_play_values"
+            android:defaultValue="when_playing"
+            app:useSimpleSummaryProvider="true"
+            app:singleLineTitle="false"/>
+
+        <ListPreference
+            android:key="pref_file_previews"
+            android:title="@string/pref_file_previews_title"
+            android:entries="@array/file_previews_entries"
+            android:entryValues="@array/file_previews_values"
+            android:defaultValue="own"
+            app:useSimpleSummaryProvider="true"
+            app:singleLineTitle="false"/>
+
+        <ListPreference
+            android:key="pref_folder_cache"
+            android:title="@string/pref_folder_cache_title"
+            android:entries="@array/folder_cache_entries"
+            android:entryValues="@array/folder_cache_values"
+            android:defaultValue="background"
+            app:useSimpleSummaryProvider="true"
+            app:singleLineTitle="false"/>
+
+        <Preference
+            android:key="pref_clear_folder_cache"
+            android:title="@string/pref_clear_folder_cache_title"
+            app:singleLineTitle="false"/>
+
+        <Preference
+            android:key="pref_clear_picture_cache"
+            android:title="@string/pref_clear_picture_cache_title"
+            android:summary="@string/pref_clear_picture_cache_summary"
+            app:singleLineTitle="false"/>
+
+        <SwitchPreferenceCompat
+            android:key="pref_show_virtual_sources"
+            android:title="@string/pref_show_virtual_sources_title"
+            android:defaultValue="true"
+            app:singleLineTitle="false"/>
+
+        <SwitchPreferenceCompat
+            android:key="pref_show_file_date"
+            android:title="@string/pref_show_file_date_title"
+            android:defaultValue="true"
+            app:singleLineTitle="false"/>
+    </PreferenceCategory>
+
+    <!-- Per Files tab -->
+    <PreferenceCategory android:title="@string/pref_category_files_video">
+        <SwitchPreferenceCompat
+            android:key="pref_show_letter_index_video"
+            android:title="@string/pref_show_letter_index_title"
+            android:summary="@string/pref_show_letter_index_summary"
+            android:defaultValue="true"
+            app:singleLineTitle="false"/>
+
+        <SwitchPreferenceCompat
+            android:key="pref_show_filter_video"
+            android:title="@string/pref_show_filter_title"
+            android:defaultValue="true"
+            app:singleLineTitle="false"/>
+
+        <SwitchPreferenceCompat
+            android:key="pref_folders_among_files_video"
+            android:title="@string/pref_folders_among_files_title"
+            android:summary="@string/pref_folders_among_files_summary"
+            android:defaultValue="false"
+            app:singleLineTitle="false"/>
+    </PreferenceCategory>
+
+    <!-- Per Files tab -->
+    <PreferenceCategory android:title="@string/pref_category_files_music">
+        <SwitchPreferenceCompat
+            android:key="pref_show_letter_index_music"
+            android:title="@string/pref_show_letter_index_title"
+            android:summary="@string/pref_show_letter_index_summary"
+            android:defaultValue="true"
+            app:singleLineTitle="false"/>
+
+        <SwitchPreferenceCompat
+            android:key="pref_show_filter_music"
+            android:title="@string/pref_show_filter_title"
+            android:defaultValue="true"
+            app:singleLineTitle="false"/>
+
+        <SwitchPreferenceCompat
+            android:key="pref_folders_among_files_music"
+            android:title="@string/pref_folders_among_files_title"
+            android:summary="@string/pref_folders_among_files_summary"
+            android:defaultValue="false"
+            app:singleLineTitle="false"/>
+    </PreferenceCategory>
+
+    <!-- Per Files tab -->
+    <PreferenceCategory android:title="@string/pref_category_files_pictures">
+        <SwitchPreferenceCompat
+            android:key="pref_show_letter_index_pictures"
+            android:title="@string/pref_show_letter_index_title"
+            android:summary="@string/pref_show_letter_index_summary"
+            android:defaultValue="true"
+            app:singleLineTitle="false"/>
+
+        <SwitchPreferenceCompat
+            android:key="pref_show_filter_pictures"
+            android:title="@string/pref_show_filter_title"
+            android:defaultValue="true"
+            app:singleLineTitle="false"/>
+
+        <SwitchPreferenceCompat
+            android:key="pref_folders_among_files_pictures"
+            android:title="@string/pref_folders_among_files_title"
+            android:summary="@string/pref_folders_among_files_summary"
+            android:defaultValue="false"
+            app:singleLineTitle="false"/>
+    </PreferenceCategory>
+
     <PreferenceCategory android:title="@string/theme">
         <ListPreference
             android:key="pref_theme_color"

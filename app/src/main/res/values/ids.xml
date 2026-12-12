@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu item ids -->
+<resources>
+    <item name="action_file_details" type="id" />
+    <item name="action_favourite" type="id" />
+    <item name="action_library_edit" type="id" />
+    <item name="action_folder_image" type="id" />
+    <item name="action_folder_image_remove" type="id" />
+    <item name="action_folder_scan" type="id" />
+    <item name="action_folder_queue" type="id" />
+    <item name="action_add_to_tag_playlist" type="id" />
+    <item name="action_remove_from_playlist" type="id" />
+    <item name="action_add_to_library" type="id" />
+    <item name="action_list_picture" type="id" />
+</resources>

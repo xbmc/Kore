@@ -84,6 +84,9 @@ public class HostManager {
      * Picasso to download images from current XBMC
      */
     private Picasso currentPicasso = null;
+    // Kept so the pictures can be cleared (see clearPictureCaches)
+    private com.squareup.picasso.LruCache picassoMemoryCache = null;
+    private Cache picassoDiskCache = null;
 
     /**
      * Current connection observer
@@ -241,20 +244,39 @@ public class HostManager {
                 // Create the okHttpCliente, with default timeout, authentication and cache
                 File cacheDir = NetUtils.createDefaultCacheDir(context);
                 long cacheSize = NetUtils.calculateDiskCacheSize(cacheDir);
+                picassoDiskCache = new Cache(cacheDir, cacheSize);
+                picassoMemoryCache = new com.squareup.picasso.LruCache(context);
                 OkHttpClient picassoClient = new OkHttpClient.Builder()
                         .connectTimeout(getConnection().getConnectTimeout(), TimeUnit.MILLISECONDS)
                         .authenticator(getConnection().getOkHttpAuthenticator())
-                        .cache(new Cache(cacheDir, cacheSize))
+                        .cache(picassoDiskCache)
                         .build();
 
                 currentPicasso = new Picasso.Builder(context)
                         .downloader(new OkHttp3Downloader(picassoClient))
+                        .memoryCache(picassoMemoryCache)
 //                        .indicatorsEnabled(BuildConfig.DEBUG)
                         .build();
             }
         }
 
         return currentPicasso;
+    }
+
+    /**
+     * Forgets the pictures kept on the phone (in memory and on disk), so they're fetched from Kodi again,
+     * e.g. after a picture file on Kodi was replaced by one with the same name
+     */
+    public void clearPictureCaches(final Runnable done) {
+        if (picassoMemoryCache != null) picassoMemoryCache.clear();
+        final Cache disk = picassoDiskCache;
+        final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
+        new Thread(() -> {
+            try {
+                if (disk != null) disk.evictAll();
+            } catch (Exception ignored) { }
+            if (done != null) main.post(done);
+        }, "clear-pictures").start();
     }
 
     /**

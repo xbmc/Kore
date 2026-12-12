@@ -127,6 +127,16 @@
                     app:layout_constraintTop_toBottomOf="@id/progress_info"
                     app:view_mode="full" />
 
+                <!-- Volume, mute, audio/subtitles and ⋮, like the now playing panel and the remote -->
+                <org.xbmc.kore.ui.widgets.MediaActionsBar
+                    android:id="@+id/now_playing_actions_bar"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/buttonbar_height"
+                    android:orientation="horizontal"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/media_playback_bar" />
+
                 <TextView
                     android:id="@+id/rating"
                     style="@style/Widget.Kore.TextView.MediaRating"
@@ -136,7 +146,7 @@
                     android:paddingTop="@dimen/default_padding"
                     android:paddingBottom="@dimen/default_padding"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/media_playback_bar"/>
+                    app:layout_constraintTop_toBottomOf="@id/now_playing_actions_bar"/>
 
                 <TextView
                     android:id="@+id/rating_votes"
@@ -188,6 +198,15 @@
                     android:paddingLeft="@dimen/default_padding"
                     android:paddingRight="@dimen/default_padding" />
             </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Technical details of what's playing (codecs, resolution, bitrates, decoders...) -->
+            <org.xbmc.kore.ui.sections.remote.TechDetailsView
+                android:id="@+id/tech_details"
+                style="@style/Widget.Kore.InfoPanel.Remote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/default_padding"
+                android:visibility="gone" />
 
             <GridLayout
                 android:id="@+id/cast_list"

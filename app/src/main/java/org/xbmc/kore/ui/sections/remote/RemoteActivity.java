@@ -67,6 +67,12 @@ public class RemoteActivity
                    SendTextDialogFragment.SendTextDialogListener {
     private static final String TAG = LogUtils.makeLogTag(RemoteActivity.class);
 
+    /** Intent extra with the page to open on (PAGE_ constants), the remote pad by default */
+    public static final String EXTRA_START_PAGE = "start_page";
+    public static final int PAGE_NOW_PLAYING = 0;
+    public static final int PAGE_REMOTE = 1;
+    public static final int PAGE_PLAYLIST = 2;
+
     private static final int NOWPLAYING_FRAGMENT_ID = 1;
     private static final int REMOTE_FRAGMENT_ID = 2;
     private static final int PLAYLIST_FRAGMENT_ID = 3;
@@ -140,7 +146,9 @@ public class RemoteActivity
                 .addTab(PlaylistFragment.class, null, R.string.playlist, PLAYLIST_FRAGMENT_ID);
 
         binding.pager.setAdapter(tabsAdapter);
-        binding.pager.setCurrentItem(1, false);
+        // The page asked for (EXTRA_START_PAGE), the remote pad otherwise
+        int startPage = getIntent().getIntExtra(EXTRA_START_PAGE, -1);
+        binding.pager.setCurrentItem(startPage >= 0 ? startPage : PAGE_REMOTE, false);
         binding.pager.setOffscreenPageLimit(2);
         binding.pager.registerOnPageChangeCallback(defaultOnPageChangeCallback);
         binding.pagerIndicator.setViewPager(binding.pager);
@@ -273,11 +281,11 @@ public class RemoteActivity
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
             handled = VolumeControllerDialogFragmentListener.handleVolumeKeyEvent(this, event);
 
-            // Show volume change dialog if the event was handled and we are not in
-            // first page, which already contains a volume control
-            if (handled && (binding.pager.getCurrentItem() != 0)) {
-                new VolumeControllerDialogFragmentListener()
-                        .show(getSupportFragmentManager(), VolumeControllerDialogFragmentListener.class.getName());
+            // Show volume change dialog if the event was handled.
+            // On every page. This used to skip the Now playing page, which used to have a volume bar but
+            // doesn't anymore, so the volume changed there without any sign of it. And don't stack popups
+            if (handled) {
+                VolumeControllerDialogFragmentListener.showIfNotShown(getSupportFragmentManager());
             }
         }
         return handled || super.dispatchKeyEvent(event);
@@ -438,6 +446,13 @@ public class RemoteActivity
     }
 
     public void onObserverStopObserving() {}
+
+    /**
+     * Switch to one of the PAGE_ pages
+     */
+    public void showPage(int page) {
+        binding.pager.setCurrentItem(page);
+    }
 
     /**
      * Now playing fragment listener

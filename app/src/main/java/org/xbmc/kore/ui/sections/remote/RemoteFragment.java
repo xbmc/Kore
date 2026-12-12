@@ -46,6 +46,7 @@ import org.xbmc.kore.jsonrpc.method.Input;
 import org.xbmc.kore.jsonrpc.type.ListType;
 import org.xbmc.kore.jsonrpc.type.PlayerType;
 import org.xbmc.kore.ui.widgets.ControlPad;
+import org.xbmc.kore.utils.LibraryText;
 import org.xbmc.kore.utils.LogUtils;
 import org.xbmc.kore.utils.UIUtils;
 import org.xbmc.kore.utils.Utils;
@@ -320,7 +321,7 @@ public class RemoteFragment extends Fragment
                 break;
             case ListType.ItemsAll.TYPE_MUSIC_VIDEO:
                 title = getItemResult.title;
-                underTitle = Utils.listStringConcat(getItemResult.artist, ", ") + " | " + getItemResult.album;
+                underTitle = LibraryText.joinNonEmpty(" | ", Utils.listStringConcat(getItemResult.artist, ", "), getItemResult.album);
                 thumbnailUrl = getItemResult.thumbnail;
                 break;
             case ListType.ItemsAll.TYPE_CHANNEL:
