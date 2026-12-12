@@ -201,6 +201,8 @@
         <activity android:name=".ui.sections.favourites.FavouritesActivity" />
         <activity android:name=".ui.sections.weather.WeatherActivity" />
         <activity android:name=".ui.sections.musicvideos.MusicVideosActivity" />
+        <activity android:name=".ui.sections.playlists.PlaylistsActivity" />
+        <activity android:name=".ui.sections.playlists.PlaylistActivity" />
 
         <!-- Providers -->
         <provider

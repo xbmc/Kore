@@ -54,6 +54,8 @@ import org.xbmc.kore.ui.sections.file.FileActivity;
 import org.xbmc.kore.ui.sections.hosts.HostManagerActivity;
 import org.xbmc.kore.ui.sections.localfile.LocalFileActivity;
 import org.xbmc.kore.ui.sections.musicvideos.MusicVideosActivity;
+import org.xbmc.kore.ui.sections.playlists.PlaylistActivity;
+import org.xbmc.kore.ui.sections.playlists.PlaylistsActivity;
 import org.xbmc.kore.ui.sections.remote.RemoteActivity;
 import org.xbmc.kore.ui.sections.settings.SettingsActivity;
 import org.xbmc.kore.ui.sections.video.MoviesActivity;
@@ -93,7 +95,8 @@ public class NavigationDrawerFragment extends Fragment {
             ACTIVITY_FAVOURITES = 9,
             ACTIVITY_LOCAL_FILES = 10,
             ACTIVITY_WEATHER = 11,
-            ACTIVITY_MUSIC_VIDEOS = 12;
+            ACTIVITY_MUSIC_VIDEOS = 12,
+            ACTIVITY_PLAYLISTS = 13;
 
 
     // The current selected item id (based on the activity)
@@ -169,6 +172,9 @@ public class NavigationDrawerFragment extends Fragment {
         if (shownItems.contains(String.valueOf(ACTIVITY_MUSIC_VIDEOS)))
             items.add(new DrawerItem(DrawerItem.TYPE_NORMAL_ITEM, ACTIVITY_MUSIC_VIDEOS,
                                      getString(R.string.section_music_videos), R.drawable.ic_music_video_24));
+        if (shownItems.contains(String.valueOf(ACTIVITY_PLAYLISTS)))
+            items.add(new DrawerItem(DrawerItem.TYPE_NORMAL_ITEM, ACTIVITY_PLAYLISTS,
+                                     getString(R.string.playlists), R.drawable.ic_playlist_24));
         if (shownItems.contains(String.valueOf(ACTIVITY_PVR)))
             items.add(new DrawerItem(DrawerItem.TYPE_NORMAL_ITEM, ACTIVITY_PVR,
                                      getString(R.string.pvr), R.drawable.ic_round_dvr_24));
@@ -343,6 +349,8 @@ public class NavigationDrawerFragment extends Fragment {
             return ACTIVITY_WEATHER;
         else if (activity instanceof MusicVideosActivity)
             return ACTIVITY_MUSIC_VIDEOS;
+        else if (activity instanceof PlaylistsActivity || activity instanceof PlaylistActivity)
+            return ACTIVITY_PLAYLISTS;
 
         return -1;
     }
@@ -352,7 +360,7 @@ public class NavigationDrawerFragment extends Fragment {
      */
     private static final SparseArray<Class> activityItemIdMap;
     static {
-        activityItemIdMap = new SparseArray<>(13);
+        activityItemIdMap = new SparseArray<>(14);
         activityItemIdMap.put(ACTIVITY_HOSTS, HostManagerActivity.class);
         activityItemIdMap.put(ACTIVITY_REMOTE, RemoteActivity.class);
         activityItemIdMap.put(ACTIVITY_MOVIES, MoviesActivity.class);
@@ -366,6 +374,7 @@ public class NavigationDrawerFragment extends Fragment {
         activityItemIdMap.put(ACTIVITY_SETTINGS, SettingsActivity.class);
         activityItemIdMap.put(ACTIVITY_WEATHER, WeatherActivity.class);
         activityItemIdMap.put(ACTIVITY_MUSIC_VIDEOS, MusicVideosActivity.class);
+        activityItemIdMap.put(ACTIVITY_PLAYLISTS, PlaylistsActivity.class);
 
     }
     private void selectItem(DrawerItem item, int position) {

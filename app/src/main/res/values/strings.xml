@@ -695,8 +695,22 @@
     <string name="library_busy_wait">Kodi is updating or cleaning the library right now. Try again when it\'s done.</string>
 
     <!-- Playlists -->
+    <string name="playlists">Playlists</string>
+    <string name="playlists_empty">No playlists yet. Tap + to create one, or use “Add to playlist…” in a video’s ⋮ menu.</string>
     <string name="playlist_new">New playlist</string>
     <string name="playlist_name">Playlist name</string>
+    <string name="playlist_exists">There’s already a playlist with that name</string>
+    <string name="playlist_created">Playlist created. Add videos with “Add to playlist…” in their ⋮ menu.</string>
+    <string name="playlist_empty_hint">This playlist is empty. Add videos with “Add to playlist…” in their ⋮ menu.</string>
+    <string name="playlist_empty_short">Empty</string>
+    <string name="playlist_kodi_video">Kodi playlist (video) · read-only</string>
+    <string name="playlist_kodi_music">Kodi playlist (music) · read-only</string>
+    <string name="playlist_rename">Rename</string>
+    <string name="playlist_picture">Playlist picture…</string>
+    <string name="playlist_picture_remove">Remove playlist picture</string>
+    <string name="playlist_delete">Delete</string>
+    <string name="playlist_delete_title">Delete playlist “%1$s”?</string>
+    <string name="playlist_delete_message">The videos stay in your library, only the playlist goes.</string>
     <string name="playlist_choose_title">Playlists for “%1$s”</string>
     <string name="playlist_added">Added to %1$s</string>
     <string name="playlist_removed">Removed from %1$s</string>
@@ -737,6 +751,14 @@
     <plurals name="folder_files">
         <item quantity="one">%d file in this folder</item>
         <item quantity="other">%d files in this folder</item>
+    </plurals>
+    <plurals name="music_video_count">
+        <item quantity="one">%d music video</item>
+        <item quantity="other">%d music videos</item>
+    </plurals>
+    <plurals name="movie_count">
+        <item quantity="one">%d film</item>
+        <item quantity="other">%d films</item>
     </plurals>
     <plurals name="pictures_refreshed">
         <item quantity="one">Refreshed %d picture</item>
