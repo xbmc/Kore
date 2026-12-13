@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Rounded tonal (colorSurfaceContainerLow) container with a bounded ripple.
+    Used by Widget.Kore.ListItem.Container. For other fills use a MaterialCardView with Widget.Kore.Card.*.
+-->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/kore_corner_medium" />
+            <solid android:color="?attr/colorSurfaceContainerLow" />
+        </shape>
+    </item>
+</ripple>

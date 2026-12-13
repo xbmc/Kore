@@ -31,7 +31,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/top_app_bar_layout"
-            style="@style/Widget.Kore.Toolbar">
+            style="@style/Widget.Kore.AppBarLayout">
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/default_toolbar"
                 android:layout_width="match_parent"
@@ -55,7 +55,7 @@
             android:layout_gravity="bottom|end"
             android:visibility="gone"
             android:contentDescription="@string/play"
-            app:layout_behavior=".ui.behaviors.HideOnVerticalScrollBehavior"
+            app:layout_behavior="org.xbmc.kore.ui.behaviors.HideOnVerticalScrollBehavior"
             app:layout_dodgeInsetEdges="bottom"
             app:fabSize="normal"
             app:useCompatPadding="true"

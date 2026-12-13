@@ -15,7 +15,6 @@
  */
 package org.xbmc.kore.ui.sections.hosts;
 
-import android.app.ProgressDialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
@@ -28,7 +27,11 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import org.xbmc.kore.R;
 import org.xbmc.kore.databinding.FragmentAddHostManualConfigurationBinding;
@@ -83,7 +86,7 @@ public class HostFragmentManualConfiguration extends Fragment {
 
     public static String CANCEL_BUTTON_LABEL_ARG = PREFIX + ".cancel_button_label";
     private HostManualConfigurationListener listener;
-    private ProgressDialog progressDialog;
+    private AlertDialog progressDialog;
 
     private FragmentAddHostManualConfigurationBinding binding;
 
@@ -152,8 +155,6 @@ public class HostFragmentManualConfiguration extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        progressDialog = new ProgressDialog(requireContext());
-
         // Next button
         binding.includeWizardButtonBar.next.setText(R.string.test_connection);
         binding.includeWizardButtonBar.next.setOnClickListener(v -> testConnection());
@@ -187,6 +188,10 @@ public class HostFragmentManualConfiguration extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
+    }
+
+    private void dismissProgressDialog() {
+        if (progressDialog != null) progressDialog.dismiss();
     }
 
     private static boolean isValidPort(int port) {
@@ -325,10 +330,17 @@ public class HostFragmentManualConfiguration extends Fragment {
         checkedHostInfo.setWolPort(kodiWolPort);
         checkedHostInfo.setShowAsDirectShareTarget(binding.kodiDirectShare.isChecked());
 
-        progressDialog.setTitle(String.format(getResources().getString(R.string.wizard_connecting_to_xbmc_title), kodiName));
-        progressDialog.setMessage(getResources().getString(R.string.wizard_connecting_to_xbmc_message));
-        progressDialog.setCancelable(false);
-        progressDialog.setIndeterminate(true);
+        LinearProgressIndicator progressIndicator = new LinearProgressIndicator(requireContext());
+        progressIndicator.setIndeterminate(true);
+        int padding = getResources().getDimensionPixelSize(R.dimen.kore_spacing_xl);
+        progressIndicator.setPadding(padding, padding / 2, padding, 0);
+        dismissProgressDialog();
+        progressDialog = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(String.format(getResources().getString(R.string.wizard_connecting_to_xbmc_title), kodiName))
+                .setMessage(R.string.wizard_connecting_to_xbmc_message)
+                .setView(progressIndicator)
+                .setCancelable(false)
+                .create();
         progressDialog.setOnShowListener(dialog -> {
             // Let's ping the host through HTTP
             chainCallCheckHttpConnection(checkedHostInfo);
@@ -446,7 +458,7 @@ public class HostFragmentManualConfiguration extends Fragment {
                 hostInfo.setMacAddress(localMacAddress);
                 handler.post(() -> {
                     if (isAdded()) {
-                        progressDialog.dismiss();
+                        dismissProgressDialog();
                         listener.onHostManualConfigurationNext(hostInfo);
                     }
                 });
@@ -454,7 +466,7 @@ public class HostFragmentManualConfiguration extends Fragment {
         } else {
             // Mac address was supplied
             if (isAdded()) {
-                progressDialog.dismiss();
+                dismissProgressDialog();
                 listener.onHostManualConfigurationNext(hostInfo);
             }
         }
@@ -468,7 +480,7 @@ public class HostFragmentManualConfiguration extends Fragment {
     private void hostConnectionError(int errorCode, String description) {
         if (!isAdded()) return;
 
-        progressDialog.dismiss();
+        dismissProgressDialog();
         LogUtils.LOGD(TAG, "An error occurred during connection testint. Message: " + description);
         switch (errorCode) {
             case ApiException.HTTP_RESPONSE_CODE_UNAUTHORIZED:

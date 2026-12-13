@@ -47,7 +47,6 @@ import androidx.preference.PreferenceManager
 import com.google.android.material.color.MaterialColors
 import org.xbmc.kore.R
 import org.xbmc.kore.Settings
-import com.google.android.material.R as MaterialR
 
 object RemotePad {
     interface Listener {
@@ -69,17 +68,17 @@ object RemotePad {
         view.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
         // Resolve the Activity's palette, including Kore's explicit theme and Pixel dynamic colors.
         fun color(attr: Int) = Color(MaterialColors.getColor(view, attr))
-        val surface = MaterialColors.getColor(view, MaterialR.attr.colorSurface)
+        val surface = MaterialColors.getColor(view, R.attr.colorSurface)
         val base = if (MaterialColors.isColorLight(surface)) lightColorScheme() else darkColorScheme()
         val colors = base.copy(
-            primary = color(MaterialR.attr.colorPrimary),
-            onPrimary = color(MaterialR.attr.colorOnPrimary),
+            primary = color(R.attr.colorPrimary),
+            onPrimary = color(R.attr.colorOnPrimary),
             surface = Color(surface),
-            surfaceContainer = color(MaterialR.attr.colorSurfaceContainer),
-            surfaceContainerHigh = color(MaterialR.attr.colorSurfaceContainerHigh),
-            onSurface = color(MaterialR.attr.colorOnSurface),
-            onSurfaceVariant = color(MaterialR.attr.colorOnSurfaceVariant),
-            outline = color(MaterialR.attr.colorOutline)
+            surfaceContainer = color(R.attr.colorSurfaceContainer),
+            surfaceContainerHigh = color(R.attr.colorSurfaceContainerHigh),
+            onSurface = color(R.attr.colorOnSurface),
+            onSurfaceVariant = color(R.attr.colorOnSurfaceVariant),
+            outline = color(R.attr.colorOutline)
         )
         view.setContent {
             MaterialTheme(colorScheme = colors) {

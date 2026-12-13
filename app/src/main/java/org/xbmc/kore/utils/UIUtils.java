@@ -28,6 +28,7 @@ import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.os.Handler;
 import android.text.Spannable;
 import android.text.SpannableStringBuilder;
@@ -37,7 +38,9 @@ import android.text.style.TextAppearanceSpan;
 import android.util.DisplayMetrics;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
+import android.view.Window;
 import android.view.WindowManager;
 import android.widget.GridLayout;
 import android.widget.ImageView;
@@ -46,8 +49,14 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.core.widget.TextViewCompat;
 
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.elevation.SurfaceColors;
 import com.google.android.material.snackbar.Snackbar;
@@ -336,6 +345,157 @@ public class UIUtils {
         color = SurfaceColors.SURFACE_3.getColor(activity);
         if (Utils.isOreoMR1OrLater())
             activity.getWindow().setNavigationBarColor(color);
+    }
+
+    /**
+     * Makes the activity window draw edge-to-edge, behind transparent system bars.
+     * Bar icon appearance (light/dark) follows the resolved theme surface colour, not the system night mode,
+     * because the user can pick a light or dark Kore theme independently of the system setting.
+     * Must be called after the theme (and dynamic colours) are applied.
+     *
+     * On API 29+ the navigation bar is transparent and the system adds a contrast scrim for 3-button navigation.
+     * Older versions get a translucent surface scrim (API 26-28, which support dark nav bar icons) or a dark scrim
+     * (API 24-25, light themes, where nav bar icons are always white).
+     */
+    public static void setupEdgeToEdge(Activity activity) {
+        Window window = activity.getWindow();
+        WindowCompat.setDecorFitsSystemWindows(window, false);
+
+        int surface = MaterialColors.getColor(activity, com.google.android.material.R.attr.colorSurface, Color.BLACK);
+        boolean isLightTheme = MaterialColors.isColorLight(surface);
+
+        window.setStatusBarColor(Color.TRANSPARENT);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.setNavigationBarColor(Color.TRANSPARENT);
+            window.setNavigationBarContrastEnforced(true);
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O || !isLightTheme) {
+            window.setNavigationBarColor(changeColorAlpha(surface, NAV_BAR_SCRIM_ALPHA));
+        } else {
+            window.setNavigationBarColor(NAV_BAR_DARK_SCRIM);
+        }
+
+        WindowInsetsControllerCompat insetsController = WindowCompat.getInsetsController(window, window.getDecorView());
+        insetsController.setAppearanceLightStatusBars(isLightTheme);
+        insetsController.setAppearanceLightNavigationBars(isLightTheme && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O);
+
+        // With decor fitting disabled the IME is reported through insets, which needs adjustResize on older APIs
+        int softInputMode = window.getAttributes().softInputMode;
+        if ((softInputMode & WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST) ==
+            WindowManager.LayoutParams.SOFT_INPUT_ADJUST_UNSPECIFIED) {
+            window.setSoftInputMode(softInputMode | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        }
+    }
+
+    private static final int NAV_BAR_SCRIM_ALPHA = 0xE6;
+    private static final int NAV_BAR_DARK_SCRIM = 0x801B1B1B;
+
+    /**
+     * Applies system bar (and display cutout / IME) insets to the standard Kore activity layouts, keyed on the
+     * shared view ids. Handles three layout shapes:
+     * <ul>
+     *     <li>CoordinatorLayout with an AppBarLayout (id top_app_bar_layout, activity_generic_media): the
+     *     AppBarLayout fits the status bar itself (Widget.Kore.AppBarLayout), the toolbar gets the side insets,
+     *     fragment_container gets side and bottom insets as padding, the play FAB is lifted above the navigation
+     *     bar and the now playing BottomSheet pads itself (Widget.Material3.BottomSheet insets attributes)</li>
+     *     <li>Plain layouts that include toolbar_default (Settings, Host manager, All cast): the toolbar gets the
+     *     top inset as padding, its parent gets side and bottom insets as padding</li>
+     *     <li>Layouts without a toolbar (host wizard, whose root is fragment_container): the root gets all
+     *     insets as padding</li>
+     * </ul>
+     * The navigation drawer (id navigation_drawer) is padded top and bottom and given a surface background so it
+     * draws correctly behind the system bars.
+     * @param activity Activity whose content view was just set
+     * @return true if the insets were applied, false if the activity has no content view yet
+     */
+    public static boolean applyDefaultWindowInsets(Activity activity) {
+        final int systemInsetTypes = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
+        final int contentInsetTypes = systemInsetTypes | WindowInsetsCompat.Type.ime();
+
+        View appBarLayout = activity.findViewById(R.id.top_app_bar_layout);
+        View toolbar = activity.findViewById(R.id.default_toolbar);
+        View fragmentContainer = activity.findViewById(R.id.fragment_container);
+        View navigationDrawer = activity.findViewById(R.id.navigation_drawer);
+        ViewGroup content = activity.findViewById(android.R.id.content);
+        View root = (content != null && content.getChildCount() > 0) ? content.getChildAt(0) : null;
+        if (root == null) return false;
+
+        if (appBarLayout != null) {
+            appBarLayout.setFitsSystemWindows(true);
+            if (toolbar != null) applyInsetsAsPadding(toolbar, systemInsetTypes, true, false, true, false);
+            if (fragmentContainer != null)
+                applyInsetsAsPadding(fragmentContainer, contentInsetTypes, true, false, true, true);
+            View fab = activity.findViewById(R.id.fab_play);
+            if (fab != null) applyBottomInsetAsMargin(fab, systemInsetTypes);
+        } else if (toolbar != null) {
+            applyInsetsAsPadding(toolbar, systemInsetTypes, false, true, false, false);
+            if (toolbar.getParent() instanceof View)
+                applyInsetsAsPadding((View) toolbar.getParent(), contentInsetTypes, true, false, true, true);
+        } else {
+            applyInsetsAsPadding(root, contentInsetTypes, true, true, true, true);
+        }
+
+        if (navigationDrawer != null) {
+            navigationDrawer.setBackgroundColor(MaterialColors.getColor(navigationDrawer,
+                    com.google.android.material.R.attr.colorSurface));
+            applyInsetsAsPadding(navigationDrawer, systemInsetTypes, false, true, false, true);
+        }
+        return true;
+    }
+
+    /**
+     * Adds the given insets to the view's padding, on top of the padding it had initially
+     */
+    public static void applyInsetsAsPadding(View view, int insetTypes,
+                                            boolean left, boolean top, boolean right, boolean bottom) {
+        final int initialLeft = view.getPaddingLeft(), initialTop = view.getPaddingTop(),
+                initialRight = view.getPaddingRight(), initialBottom = view.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(insetTypes);
+            v.setPadding(initialLeft + (left ? insets.left : 0),
+                         initialTop + (top ? insets.top : 0),
+                         initialRight + (right ? insets.right : 0),
+                         initialBottom + (bottom ? insets.bottom : 0));
+            return windowInsets;
+        });
+        requestApplyInsetsWhenAttached(view);
+    }
+
+    /**
+     * Adds the bottom (and side) insets to the view's margins, on top of the margins it had initially.
+     * Useful for floating views, like FABs, anchored to the bottom of the screen
+     */
+    public static void applyBottomInsetAsMargin(View view, int insetTypes) {
+        if (!(view.getLayoutParams() instanceof ViewGroup.MarginLayoutParams)) return;
+        ViewGroup.MarginLayoutParams initial = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+        final int initialLeft = initial.leftMargin, initialRight = initial.rightMargin,
+                initialBottom = initial.bottomMargin;
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(insetTypes);
+            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
+            mlp.leftMargin = initialLeft + insets.left;
+            mlp.rightMargin = initialRight + insets.right;
+            mlp.bottomMargin = initialBottom + insets.bottom;
+            v.setLayoutParams(mlp);
+            return windowInsets;
+        });
+        requestApplyInsetsWhenAttached(view);
+    }
+
+    private static void requestApplyInsetsWhenAttached(View view) {
+        if (view.isAttachedToWindow()) {
+            ViewCompat.requestApplyInsets(view);
+        } else {
+            view.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override
+                public void onViewAttachedToWindow(@NonNull View v) {
+                    v.removeOnAttachStateChangeListener(this);
+                    ViewCompat.requestApplyInsets(v);
+                }
+
+                @Override
+                public void onViewDetachedFromWindow(@NonNull View v) { }
+            });
+        }
     }
 
     public static void tintElevatedView(View v) {
