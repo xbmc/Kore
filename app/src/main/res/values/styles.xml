@@ -19,17 +19,12 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Text Appearance styles only -->
-    <style name="TextAppearance.Kore.NavDrawerItem" parent="TextAppearance.Material3.LabelLarge" />
 
     <style name="TextAppearance.Kore.Title" parent="TextAppearance.Material3.TitleLarge" />
 
     <style name="TextAppearance.Kore.Title.Small" parent="TextAppearance.Material3.TitleMedium" />
 
     <style name="TextAppearance.Kore.Body" parent="TextAppearance.Material3.BodyMedium" />
-
-    <style name="TextAppearance.Kore.NowPlaying.Title" parent="@style/TextAppearance.Material3.TitleMedium" />
-
-    <style name="TextAppearance.Kore.NowPlaying.Details" parent="@style/TextAppearance.Material3.BodyMedium" />
 
     <style name="TextAppearance.Kore.TabLayout" parent="TextAppearance.Material3.TitleSmall" />
 
@@ -100,18 +95,6 @@
         <item name="android:tint">?attr/colorOnSurfaceVariant</item>
     </style>
 
-    <style name="Widget.Kore.Button.InfoAction" parent="@style/Widget.Material3.Button.TextButton.Icon">
-        <item name="android:checkable">true</item>
-        <item name="backgroundTint">@color/info_action_button_background_selector</item>
-        <item name="iconGravity">textTop</item>
-        <item name="iconSize">@dimen/small_icon_size</item>
-        <item name="iconPadding">@dimen/default_icon_padding</item>
-        <item name="iconTint">@color/info_action_button_foreground_selector</item>
-        <item name="android:textColor">@color/info_action_button_foreground_selector</item>
-        <item name="android:maxLines">1</item>
-        <item name="android:ellipsize">marquee</item>
-    </style>
-
     <!-- Icon buttons (MaterialButton). Use with android:icon / app:icon and no text -->
     <style name="Widget.Kore.Button.Icon" parent="Widget.Material3.Button.IconButton">
         <item name="iconTint">?attr/colorOnSurfaceVariant</item>
@@ -172,10 +155,6 @@
         <item name="android:stretchMode">columnWidth</item>
     </style>
 
-    <style name="Widget.Kore.Grid.Host" parent="Widget.Kore.Grid">
-        <item name="android:fastScrollEnabled">true</item>
-    </style>
-
     <style name="Widget.Kore.Grid.Media" parent="Widget.Kore.Grid">
         <item name="fastScrollPopupBgColor">?attr/colorOnSurfaceVariant</item>
         <item name="fastScrollPopupTextColor">?attr/colorSurfaceVariant</item>
@@ -215,21 +194,38 @@
         <item name="android:paddingEnd">@dimen/kore_list_item_padding_horizontal</item>
     </style>
 
+    <!-- Empty state, shared by the media lists, the queue and the host manager: an icon in a tonal circle, a
+         title and an optional message, centred on the plain surface -->
+    <style name="Widget.Kore.EmptyState.Icon" parent="Widget.Kore">
+        <item name="android:layout_width">@dimen/kore_empty_state_icon_container_size</item>
+        <item name="android:layout_height">@dimen/kore_empty_state_icon_container_size</item>
+        <item name="android:padding">@dimen/kore_empty_state_icon_padding</item>
+        <item name="android:background">@drawable/background_kore_empty_state_icon</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">?attr/colorOnSecondaryContainer</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="Widget.Kore.EmptyState.Title" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Title.Medium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:maxWidth">@dimen/kore_empty_state_max_width</item>
+    </style>
+
+    <style name="Widget.Kore.EmptyState.Message" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxWidth">@dimen/kore_empty_state_max_width</item>
+    </style>
+
     <!-- Docked bottom bar (button bars, media action bars): tonal, flat -->
     <style name="Widget.Kore.BottomBar" parent="Widget.Kore">
         <item name="android:background">?attr/colorSurfaceContainer</item>
         <item name="android:elevation">@dimen/kore_elevation_level0</item>
         <item name="android:minHeight">@dimen/buttonbar_height</item>
-    </style>
-
-    <style name="Widget.Kore.PagerIndicator">
-        <item name="fillColor">?attr/colorPrimary</item>
-        <item name="strokeColor">?attr/colorPrimary</item>
-        <item name="pageColor">?attr/colorSurfaceVariant</item>
-        <item name="strokeWidth">0dp</item>
-        <item name="radius">3dp</item>
-        <item name="centered">true</item>
-        <item name="circleGapWidth">6dp</item>
     </style>
 
     <style name="Widget.Kore.InfoPanel" parent="Widget.Kore">
@@ -252,16 +248,11 @@
         <item name="android:elevation">@dimen/kore_elevation_level0</item>
     </style>
 
+    <!-- Primary stars on a colorSurfaceContainerHighest track -->
     <style name="Widget.Kore.RatingBar" parent="Widget.Kore">
-        <item name="backgroundColor">?attr/colorSurfaceVariant</item>
-        <item name="foregroundColor">?attr/colorOnSurfaceVariant</item>
+        <item name="backgroundColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="foregroundColor">?attr/colorPrimary</item>
         <item name="icon">@drawable/ic_round_star_rate_24</item>
-    </style>
-
-    <style name="Widget.Kore.Divider.InfoSections" parent="Widget.Kore">
-<!--        <item name="dividerColor">?attr/colorOnSurfaceVariant</item>-->
-        <item name="dividerInsetEnd">@dimen/default_padding</item>
-        <item name="dividerInsetStart">@dimen/default_padding</item>
     </style>
 
     <!-- Legacy component shape family, kept in step with the theme corner scale -->
@@ -316,24 +307,6 @@
         <item name="android:ellipsize">end</item>
     </style>
 
-    <style name="Widget.Kore.TextView.WizardTitle" parent="Widget.Kore.TextView">
-        <item name="android:textAppearance">@style/TextAppearance.Material3.HeadlineMedium</item>
-        <item name="android:textColor">?attr/colorWizardTitleText</item>
-        <item name="android:gravity">start|bottom</item>
-        <item name="android:padding">@dimen/large_padding</item>
-        <item name="android:maxLines">2</item>
-    </style>
-
-    <style name="Widget.Kore.TextView.WizardMessage" parent="Widget.Kore.TextView">
-        <item name="android:textAppearance">@style/TextAppearance.Material3.BodyLarge</item>
-        <item name="android:padding">@dimen/large_padding</item>
-    </style>
-
-    <style name="Widget.Kore.TextView.Edit" parent="Widget.Kore.TextView">
-        <item name="android:textAppearance">@style/TextAppearance.Material3.BodyMedium</item>
-        <item name="android:singleLine">true</item>
-    </style>
-
     <style name="Widget.Kore.TextView.MediaTitle" parent="Widget.Kore.TextView">
         <item name="android:textAppearance">@style/TextAppearance.Material3.TitleLarge</item>
         <item name="android:paddingTop">@dimen/default_padding</item>
@@ -380,39 +353,10 @@
         <item name="android:singleLine">true</item>
     </style>
 
-    <style name="Widget.Kore.TextView.MediaCast" parent="Widget.Kore.TextView">
-        <item name="android:background">@drawable/background_square_alpha</item>
-        <item name="android:backgroundTint">?attr/colorSurfaceVariant</item>
-        <item name="android:textAppearance">@style/TextAppearance.Material3.LabelMedium</item>
-        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
-        <item name="android:paddingStart">@dimen/small_padding</item>
-        <item name="android:paddingEnd">@dimen/small_padding</item>
-        <item name="android:singleLine">true</item>
-    </style>
-
     <style name="Widget.Kore.TextView.MediaInfo" parent="Widget.Kore.TextView">
         <item name="android:textAppearance">@style/TextAppearance.Material3.BodyMedium</item>
         <item name="android:paddingTop">@dimen/default_padding</item>
         <item name="android:paddingBottom">@dimen/default_padding</item>
-    </style>
-
-    <style name="Widget.Kore.TextView.SectionTitle" parent="Widget.Kore.TextView.MediaTitle">
-        <item name="android:paddingTop">@dimen/small_padding</item>
-        <item name="android:paddingStart">@dimen/small_padding</item>
-        <item name="android:paddingEnd">@dimen/small_padding</item>
-    </style>
-
-    <style name="Widget.Kore.SeekBar" parent="Widget.Kore">
-        <item name="android:progressTint">?attr/colorOnSurfaceVariant</item>
-        <item name="android:thumbTint">?attr/colorOnSurfaceVariant</item>
-    </style>
-
-    <style name="Widget.Kore.TextView.SeekBar" parent="Widget.Kore.TextView">
-        <item name="android:textAppearance">@style/TextAppearance.Material3.LabelLarge</item>
-        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
-        <item name="android:singleLine">true</item>
-        <item name="android:minEms">2</item>
-        <item name="android:gravity">center</item>
     </style>
 
     <style name="Widget.Kore.TextView.MediaList" parent="Widget.Kore.TextView">
@@ -456,11 +400,6 @@
         <!--<item name="android:maxLines">2</item>-->
         <item name="android:ellipsize">end</item>
         <item name="android:gravity">center</item>
-    </style>
-
-    <style name="Widget.Kore.TextView.Day" parent="Widget.Kore.TextView">
-        <item name="android:textAppearance">@style/TextAppearance.Material3.TitleLarge</item>
-        <item name="android:textColor">?attr/colorPrimary</item>
     </style>
 
 </resources>

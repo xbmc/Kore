@@ -15,43 +15,80 @@
    limitations under the License.
 -->
 
-<RelativeLayout
+<!-- Drawer header: current host in a tonal rounded block, with its connection status.
+     Tapping it opens the hosts screen. Colours are bound in NavigationDrawerFragment.DrawerItemAdapter -->
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/navigation_drawer_item_hosts_height"
-    android:background="?attr/colorSurfaceVariant">
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/drawer_item_inset_horizontal"
+    android:paddingEnd="@dimen/drawer_item_inset_horizontal"
+    android:paddingTop="@dimen/drawer_header_margin_top"
+    android:paddingBottom="@dimen/drawer_header_margin_bottom">
 
-    <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="@dimen/navigation_drawer_item_hosts_height"
-        android:layout_alignParentEnd="true"
-        android:layout_alignParentBottom="true"
-        android:src="@drawable/drawer_image"
-        tools:ignore="ContentDescription" />
-
-    <ImageView
-        android:id="@+id/drawer_item_icon"
-        android:layout_width="@dimen/small_icon_size"
-        android:layout_height="@dimen/navigation_drawer_item_height"
-        android:layout_alignParentBottom="true"
-        android:layout_centerVertical="true"
-        android:layout_marginLeft="@dimen/default_padding"
-        android:layout_marginRight="@dimen/default_padding"
-        android:src="@mipmap/ic_launcher"
-        tools:ignore="ContentDescription"
-        app:tint="?attr/colorOnSurfaceVariant" />
-
-    <TextView
-        android:id="@+id/drawer_item_title"
+    <LinearLayout
+        android:id="@+id/drawer_host_container"
+        style="@style/Widget.Kore.Drawer.Header"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/navigation_drawer_item_height"
-        android:layout_alignParentBottom="true"
-        android:layout_marginStart="@dimen/default_padding"
-        android:layout_toEndOf="@+id/drawer_item_icon"
-        android:gravity="center_vertical"
-        android:textAppearance="@style/TextAppearance.Kore.NavDrawerItem"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        tools:text="@string/app_name" />
-</RelativeLayout>
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/drawer_item_icon"
+            style="@style/Widget.Kore.Drawer.Header.Icon"
+            android:layout_width="@dimen/drawer_header_icon_container_size"
+            android:layout_height="@dimen/drawer_header_icon_container_size"
+            tools:src="@drawable/ic_round_devices_24"
+            tools:ignore="ContentDescription" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/kore_spacing_l"
+            android:layout_marginEnd="@dimen/kore_spacing_s"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/drawer_item_title"
+                style="@style/Widget.Kore.Drawer.Header.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="@string/xbmc_media_center" />
+
+            <LinearLayout
+                android:id="@+id/drawer_host_status_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/kore_spacing_xxs"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/drawer_host_status_indicator"
+                    android:layout_width="@dimen/drawer_header_status_indicator_size"
+                    android:layout_height="@dimen/drawer_header_status_indicator_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/drawer_status_indicator"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/drawer_host_status"
+                    style="@style/Widget.Kore.Drawer.Header.Status"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/kore_spacing_s"
+                    tools:text="@string/connected_to_xbmc" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/drawer_host_chevron"
+            android:layout_width="@dimen/drawer_item_icon_size"
+            android:layout_height="@dimen/drawer_item_icon_size"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_round_navigate_next_24"
+            tools:ignore="ContentDescription" />
+    </LinearLayout>
+</FrameLayout>

@@ -20,14 +20,12 @@ import android.animation.AnimatorListenerAdapter;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.text.Spannable;
@@ -39,10 +37,10 @@ import android.util.DisplayMetrics;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.GridLayout;
+import android.widget.Space;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -58,7 +56,6 @@ import androidx.core.widget.TextViewCompat;
 
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.elevation.SurfaceColors;
 import com.google.android.material.snackbar.Snackbar;
 
 import org.xbmc.kore.R;
@@ -274,9 +271,9 @@ public class UIUtils {
         int numRows = resources.getInteger(R.integer.cast_grid_view_rows);
         int maxCastPictures = numColumns * numRows;
 
-        // Calculate image size. Note: we're assuming that the Grid fills the entire screen, otherwise this won't work
-        // Furthermore, we need to make sure that the image size is less than the one available on the grid, including
-        // any margins that are set, so we scale the size by a factor. This is fixed when placed on the View
+        // The cards share the grid width evenly (layout_columnWeight in item_cast) and take their height from the
+        // 2:3 picture plus name and role. The image size here is only used to load the pictures, and assumes that
+        // the grid fills the screen width
         DisplayMetrics displayMetrics = new DisplayMetrics();
         ((WindowManager)activity.getSystemService(Context.WINDOW_SERVICE)).getDefaultDisplay().getMetrics(displayMetrics);
         int imageMarginPx = resources.getDimensionPixelSize(R.dimen.small_padding);
@@ -289,8 +286,6 @@ public class UIUtils {
             ItemCastBinding binding = ItemCastBinding.inflate(LayoutInflater.from(activity), castListView, false);
             View castView = binding.getRoot();
 
-            castView.getLayoutParams().width = (int)(imageWidth * 0.9f);
-            castView.getLayoutParams().height = (int)(imageHeight * 0.9f);
             castView.setTag(actor.name);
 
             loadImageWithCharacterAvatar(activity, hostManager,
@@ -314,6 +309,21 @@ public class UIUtils {
 
             castListView.addView(castView);
         }
+
+        // With fewer cast members than columns, pad the row with empty weighted cells so the cards keep the size
+        // they'd have in a full row instead of stretching over the whole width
+        int count = castListView.getChildCount();
+        if (count > 0 && count < numColumns) {
+            int margin = resources.getDimensionPixelSize(R.dimen.info_cast_tile_margin);
+            for (int i = count; i < numColumns; i++) {
+                GridLayout.LayoutParams lp = new GridLayout.LayoutParams(GridLayout.spec(GridLayout.UNDEFINED),
+                                                                         GridLayout.spec(GridLayout.UNDEFINED, 1f));
+                lp.width = 0;
+                lp.height = 0;
+                lp.setMargins(margin, margin, margin, margin);
+                castListView.addView(new Space(activity), lp);
+            }
+        }
     }
 
     /**
@@ -331,20 +341,6 @@ public class UIUtils {
         new Thread(() -> NetUtils.sendWolMagicPacket(hostInfo.getMacAddress(),
                                              hostInfo.getAddress(), hostInfo.getWolPort())).start();
         Toast.makeText(context, R.string.wol_sent, Toast.LENGTH_SHORT).show();
-    }
-
-    /**
-     * Tints the system status and navigation bars with an appropriate Surface color for Material 3 theming
-     * @param activity Activity
-     */
-    public static void tintSystemBars(Activity activity) {
-        int color;
-//        color = SurfaceColors.SURFACE_2.getColor(activity);
-//        if (Utils.isMOrLater())
-//            activity.getWindow().setStatusBarColor(color);
-        color = SurfaceColors.SURFACE_3.getColor(activity);
-        if (Utils.isOreoMR1OrLater())
-            activity.getWindow().setNavigationBarColor(color);
     }
 
     /**
@@ -393,17 +389,21 @@ public class UIUtils {
      * Applies system bar (and display cutout / IME) insets to the standard Kore activity layouts, keyed on the
      * shared view ids. Handles three layout shapes:
      * <ul>
-     *     <li>CoordinatorLayout with an AppBarLayout (id top_app_bar_layout, activity_generic_media): the
-     *     AppBarLayout fits the status bar itself (Widget.Kore.AppBarLayout), the toolbar gets the side insets,
-     *     fragment_container gets side and bottom insets as padding, the play FAB is lifted above the navigation
-     *     bar and the now playing BottomSheet pads itself (Widget.Material3.BottomSheet insets attributes)</li>
-     *     <li>Plain layouts that include toolbar_default (Settings, Host manager, All cast): the toolbar gets the
-     *     top inset as padding, its parent gets side and bottom insets as padding</li>
+     *     <li>CoordinatorLayout with an AppBarLayout (id top_app_bar_layout: activity_generic_media, settings):
+     *     the AppBarLayout fits the status bar itself (Widget.Kore.AppBarLayout), the toolbar gets the side insets,
+     *     the play FAB is lifted above the navigation bar and the now playing BottomSheet pads itself
+     *     (Widget.Material3.BottomSheet insets attributes). fragment_container gets the side insets, but at the
+     *     bottom only the part of the IME that rises above the navigation bar: the navigation bar inset itself is
+     *     left to the hosted fragment, which adds it as bottom padding to its scrolling view (see
+     *     {@link #applyBottomSystemBarInsetAsPadding(View)}) so that the content scrolls behind the navigation
+     *     bar. BaseMediaActivity pads any other fragment hosted there.</li>
+     *     <li>Plain layouts that include toolbar_default (All cast): the toolbar gets the top inset as padding,
+     *     its parent gets side and bottom insets as padding</li>
      *     <li>Layouts without a toolbar (host wizard, whose root is fragment_container): the root gets all
      *     insets as padding</li>
      * </ul>
-     * The navigation drawer (id navigation_drawer) is padded top and bottom and given a surface background so it
-     * draws correctly behind the system bars.
+     * The navigation drawer isn't touched: NavigationDrawerFragment draws its own sheet and pads it for the
+     * system bars.
      * @param activity Activity whose content view was just set
      * @return true if the insets were applied, false if the activity has no content view yet
      */
@@ -414,7 +414,6 @@ public class UIUtils {
         View appBarLayout = activity.findViewById(R.id.top_app_bar_layout);
         View toolbar = activity.findViewById(R.id.default_toolbar);
         View fragmentContainer = activity.findViewById(R.id.fragment_container);
-        View navigationDrawer = activity.findViewById(R.id.navigation_drawer);
         ViewGroup content = activity.findViewById(android.R.id.content);
         View root = (content != null && content.getChildCount() > 0) ? content.getChildAt(0) : null;
         if (root == null) return false;
@@ -422,8 +421,7 @@ public class UIUtils {
         if (appBarLayout != null) {
             appBarLayout.setFitsSystemWindows(true);
             if (toolbar != null) applyInsetsAsPadding(toolbar, systemInsetTypes, true, false, true, false);
-            if (fragmentContainer != null)
-                applyInsetsAsPadding(fragmentContainer, contentInsetTypes, true, false, true, true);
+            if (fragmentContainer != null) applyContentContainerInsets(fragmentContainer);
             View fab = activity.findViewById(R.id.fab_play);
             if (fab != null) applyBottomInsetAsMargin(fab, systemInsetTypes);
         } else if (toolbar != null) {
@@ -433,13 +431,51 @@ public class UIUtils {
         } else {
             applyInsetsAsPadding(root, contentInsetTypes, true, true, true, true);
         }
-
-        if (navigationDrawer != null) {
-            navigationDrawer.setBackgroundColor(MaterialColors.getColor(navigationDrawer,
-                    com.google.android.material.R.attr.colorSurface));
-            applyInsetsAsPadding(navigationDrawer, systemInsetTypes, false, true, false, true);
-        }
         return true;
+    }
+
+    /**
+     * Pads a fragment container with the side insets and, at the bottom, with the part of the IME that rises
+     * above the system bars. The bottom system bar inset is left to the hosted content, which receives it
+     * unchanged (insets are never consumed here) and applies it with
+     * {@link #applyBottomSystemBarInsetAsPadding(View)}. Together they add up to the full IME height when
+     * the keyboard is shown, and to the navigation bar height otherwise.
+     */
+    private static void applyContentContainerInsets(View container) {
+        final int systemInsetTypes = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
+        final int initialLeft = container.getPaddingLeft(), initialRight = container.getPaddingRight(),
+                initialBottom = container.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(container, (v, windowInsets) -> {
+            Insets systemInsets = windowInsets.getInsets(systemInsetTypes);
+            int imeBottom = windowInsets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
+            v.setPadding(initialLeft + systemInsets.left,
+                         v.getPaddingTop(),
+                         initialRight + systemInsets.right,
+                         initialBottom + Math.max(0, imeBottom - systemInsets.bottom));
+            return windowInsets;
+        });
+        requestApplyInsetsWhenAttached(container);
+    }
+
+    /**
+     * Adds the bottom system bar (navigation bar) inset to the view's bottom padding, on top of the padding it had
+     * initially. Only the bottom padding is changed, so relative (start/end) paddings are kept.
+     * This is how content hosted in a fragment_container (see {@link #applyDefaultWindowInsets(Activity)}) keeps
+     * clear of the navigation bar: give it to the scrolling view, with clipToPadding="false", so that the content
+     * scrolls behind the navigation bar while its end stays reachable, or to the root of a non scrolling layout.
+     * The insets are not consumed.
+     */
+    public static void applyBottomSystemBarInsetAsPadding(View view) {
+        final int insetTypes = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
+        final int initialBottom = view.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, windowInsets) -> {
+            int bottom = initialBottom + windowInsets.getInsets(insetTypes).bottom;
+            if (v.getPaddingBottom() != bottom) {
+                v.setPaddingRelative(v.getPaddingStart(), v.getPaddingTop(), v.getPaddingEnd(), bottom);
+            }
+            return windowInsets;
+        });
+        requestApplyInsetsWhenAttached(view);
     }
 
     /**
@@ -496,10 +532,6 @@ public class UIUtils {
                 public void onViewDetachedFromWindow(@NonNull View v) { }
             });
         }
-    }
-
-    public static void tintElevatedView(View v) {
-        v.setBackgroundTintList(ColorStateList.valueOf(SurfaceColors.getColorForElevation(v.getContext(), v.getElevation())));
     }
 
     /**
@@ -845,48 +877,6 @@ public class UIUtils {
             sb.append(word, 1, word.length());
         }
         return sb.toString();
-    }
-
-    /**
-     * Creates a ViewTreeObserver that fades the imageview and rounds the corners of the layout
-     * @param context Context
-     * @param scrollView Scrollview to get the scroll from
-     * @param artView ImageView to fade
-     * @param infoPanelView Panel to round corners
-     * @return ViewTreeObserver.OnScrollChangedListener
-     */
-    public static ViewTreeObserver.OnScrollChangedListener createInfoPanelScrollChangedListener(
-            Context context,
-            View scrollView,
-            ImageView artView,
-            View infoPanelView) {
-        float pixelsToFade  = 0.7f * context.getResources().getDimension(R.dimen.info_art_height);
-        float finalCornerRadius = context.getResources().getDimension(R.dimen.corner_radius_image_poster);
-
-        return new ViewTreeObserver.OnScrollChangedListener() {
-            private float lastAppliedAlpha = -1, lastAppliedRadius = -1;
-
-            @Override
-            public void onScrollChanged() {
-                if (scrollView == null) return;
-                float scrollY = scrollView.getScrollY();
-
-                float newAlpha = 1 - (scrollY / pixelsToFade);
-                if (lastAppliedAlpha != 0) {
-                    lastAppliedAlpha = newAlpha;
-                    artView.setAlpha(Utils.clamp(newAlpha, 0, 1));
-                    artView.setTranslationY(-0.5f * scrollY);
-                }
-
-                float newRadius = Utils.clamp(0.5f * scrollY, 0, finalCornerRadius);
-                if (lastAppliedRadius <= finalCornerRadius) {
-                    lastAppliedRadius = newRadius;
-                    GradientDrawable panelBackground = (GradientDrawable) infoPanelView.getBackground();
-                    panelBackground.setCornerRadii(new float[]{newRadius, newRadius, newRadius, newRadius,
-                                                               finalCornerRadius, finalCornerRadius, finalCornerRadius, finalCornerRadius});
-                }
-            }
-        };
     }
 
     /**

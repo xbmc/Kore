@@ -27,7 +27,6 @@ import android.view.WindowManager;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.core.graphics.Insets;
-import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -132,15 +131,9 @@ public class RemoteActivity
             return windowInsets;
         });
 
-        OnApplyWindowInsetsListener bottomInsetsListener = (v, windowInsets) -> {
-            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
-            mlp.bottomMargin = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom;
-            v.setLayoutParams(mlp);
-            return windowInsets;
-        };
-
-        ViewCompat.setOnApplyWindowInsetsListener(binding.pager, bottomInsetsListener);
-        ViewCompat.setOnApplyWindowInsetsListener(binding.navigationDrawer, bottomInsetsListener);
+        // The pager extends behind the navigation bar: each page applies the bottom inset itself (the now playing
+        // and queue pages scroll behind it, the remote keeps its button bar above it). The navigation drawer pads
+        // its own sheet (NavigationDrawerFragment)
 
         // Set up the drawer.
         navigationDrawerFragment = (NavigationDrawerFragment) getSupportFragmentManager()

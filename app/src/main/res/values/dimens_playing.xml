@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Dimensions for the "playing" area: Now playing tab, Queue tab, the now playing bottom panel (mini player)
+    and the volume UI.
+-->
+<resources>
+    <!-- Page layout of the Now playing / Queue tabs. Matches the remote tab's media card margins so the
+         cards line up when swiping between tabs -->
+    <dimen name="playing_page_margin_horizontal">20dp</dimen>
+    <dimen name="playing_page_margin_top">12dp</dimen>
+    <dimen name="playing_page_padding_bottom">24dp</dimen>
+    <dimen name="playing_card_corner">@dimen/kore_corner_large_increased</dimen>
+    <dimen name="playing_card_spacing">12dp</dimen>
+
+    <!-- Now playing -->
+    <dimen name="playing_hero_art_height">@dimen/info_art_height</dimen>
+    <dimen name="playing_hero_art_corner">@dimen/kore_corner_large_increased</dimen>
+    <dimen name="playing_transport_height">72dp</dimen>
+    <dimen name="playing_play_button_size">64dp</dimen>
+    <dimen name="playing_play_button_icon_padding">16dp</dimen>
+    <dimen name="playing_play_button_margin">8dp</dimen>
+
+    <!-- Icon button container (M3 icon button: 40dp container inside a 48dp touch target) -->
+    <dimen name="playing_icon_button_container">40dp</dimen>
+
+    <!-- Slider styled SeekBars -->
+    <dimen name="playing_seekbar_track_height">12dp</dimen>
+    <dimen name="playing_seekbar_track_corner">@dimen/kore_corner_extra_large</dimen>
+    <dimen name="playing_seekbar_thumb_width">4dp</dimen>
+    <dimen name="playing_seekbar_thumb_corner">2dp</dimen>
+    <!-- Thumb drawable width: thumb plus a 4dp gap on each side, cut out of the track (splitTrack) -->
+    <dimen name="playing_seekbar_thumb_touch_width">12dp</dimen>
+    <dimen name="playing_seekbar_thumb_offset">6dp</dimen>
+    <dimen name="playing_seekbar_thumb_height">28dp</dimen>
+    <dimen name="playing_volume_track_height">8dp</dimen>
+    <dimen name="playing_volume_thumb_height">20dp</dimen>
+
+    <!-- Mini player (now playing bottom panel). The collapsed row height is @dimen/now_playing_panel_heigth,
+         which is also the bottom sheet peek height -->
+    <dimen name="playing_panel_thumbnail_size">48dp</dimen>
+    <dimen name="playing_panel_thumbnail_corner">@dimen/kore_corner_small</dimen>
+    <dimen name="playing_panel_progress_thickness">4dp</dimen>
+    <!-- Keeps the slim progress inside the flat part of the sheet's rounded top edge -->
+    <dimen name="playing_panel_progress_inset">28dp</dimen>
+    <dimen name="playing_panel_progress_margin_top">6dp</dimen>
+
+    <!-- Queue -->
+    <!-- Queue rows are tonal containers: line their edges up with the segmented bar above them -->
+    <dimen name="playing_queue_list_padding_horizontal">@dimen/playing_page_margin_horizontal</dimen>
+    <dimen name="playing_queue_segmented_height">48dp</dimen>
+    <dimen name="playing_queue_segmented_padding">4dp</dimen>
+    <dimen name="playing_queue_item_min_height">72dp</dimen>
+    <dimen name="playing_queue_item_padding_vertical">8dp</dimen>
+    <dimen name="playing_queue_item_padding_start">12dp</dimen>
+    <dimen name="playing_queue_item_padding_end">0dp</dimen>
+    <dimen name="playing_queue_art_size">56dp</dimen>
+    <dimen name="playing_queue_hover_stroke">2dp</dimen>
+
+    <!-- Volume dialog -->
+    <dimen name="playing_volume_dialog_inset">24dp</dimen>
+</resources>

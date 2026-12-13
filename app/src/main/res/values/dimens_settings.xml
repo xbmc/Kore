@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings screen (preference list, about and send text dialogs) -->
+<resources>
+    <!-- Grouped preference rows -->
+    <dimen name="settings_row_corner_outer">@dimen/kore_corner_medium</dimen>
+    <dimen name="settings_row_corner_inner">@dimen/kore_corner_extra_small</dimen>
+    <dimen name="settings_row_gap">@dimen/kore_spacing_xxs</dimen>
+    <dimen name="settings_row_min_height">64dp</dimen>
+    <dimen name="settings_row_padding_vertical">@dimen/kore_spacing_l</dimen>
+    <dimen name="settings_row_icon_size">24dp</dimen>
+    <dimen name="settings_list_padding_bottom">@dimen/kore_spacing_xl</dimen>
+
+    <!-- About dialog -->
+    <dimen name="settings_about_icon_size">72dp</dimen>
+</resources>

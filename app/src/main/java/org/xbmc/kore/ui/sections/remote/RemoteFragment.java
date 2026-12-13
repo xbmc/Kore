@@ -128,6 +128,9 @@ public class RemoteFragment extends Fragment
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        // The pager extends behind the navigation bar, keep the remote (and its bottom button bar) above it
+        UIUtils.applyBottomSystemBarInsetAsPadding(view);
+
         // Setup view
         RemotePad.bind(binding.remote, this);
         binding.mediaActionsBar.completeSetup(requireContext(), this.getParentFragmentManager());

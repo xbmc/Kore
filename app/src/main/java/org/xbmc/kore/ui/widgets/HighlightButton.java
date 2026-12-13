@@ -16,20 +16,31 @@
 package org.xbmc.kore.ui.widgets;
 
 import android.content.Context;
-import android.content.res.TypedArray;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.util.AttributeSet;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.widget.AppCompatImageButton;
 
 import com.google.android.material.color.MaterialColors;
 
 import org.xbmc.kore.R;
 
+/**
+ * Image button with a toggled (highlighted) state, e.g. mute, shuffle, repeat or subtitles.
+ * The highlighted state follows the Material 3 toggle icon button: a colorSecondaryContainer circular container
+ * (40dp, centred, so it doesn't stretch when the button is laid out with weights) behind a
+ * colorOnSecondaryContainer icon. When not highlighted the button keeps its style's look.
+ */
 public class HighlightButton extends AppCompatImageButton {
-    public static int DEFAULT_HIGHLIGHT_COLOR = R.attr.colorTertiary;
+    public static int DEFAULT_HIGHLIGHT_COLOR = R.attr.colorOnSecondaryContainer;
+    public static int DEFAULT_HIGHLIGHT_CONTAINER_COLOR = R.attr.colorSecondaryContainer;
 
     private int highlightColor;
+    private final Paint containerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private float containerRadius;
 
     private boolean highlight;
 
@@ -54,14 +65,29 @@ public class HighlightButton extends AppCompatImageButton {
         } else {
             clearColorFilter();
         }
-        this.highlight = highlight;
+        if (this.highlight != highlight) {
+            this.highlight = highlight;
+            invalidate();
+        }
     }
 
     public boolean isHighlighted() {
         return highlight;
     }
 
+    @Override
+    protected void onDraw(@NonNull Canvas canvas) {
+        if (highlight) {
+            float radius = Math.min(containerRadius, Math.min(getWidth(), getHeight()) / 2f);
+            canvas.drawCircle(getWidth() / 2f, getHeight() / 2f, radius, containerPaint);
+        }
+        super.onDraw(canvas);
+    }
+
     private void setStyle(Context context) {
         highlightColor = MaterialColors.getColor(context, DEFAULT_HIGHLIGHT_COLOR, Color.WHITE);
+        containerPaint.setStyle(Paint.Style.FILL);
+        containerPaint.setColor(MaterialColors.getColor(context, DEFAULT_HIGHLIGHT_CONTAINER_COLOR, Color.TRANSPARENT));
+        containerRadius = context.getResources().getDimension(R.dimen.playing_icon_button_container) / 2f;
     }
 }

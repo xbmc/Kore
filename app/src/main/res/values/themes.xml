@@ -58,8 +58,6 @@
         <item name="kodiStatusConnected">?attr/colorPrimary</item>
         <item name="kodiStatusConnecting">?attr/colorTertiary</item>
         <item name="kodiStatusUnavailable">?attr/colorError</item>
-        <item name="colorWizardTitleText">?attr/colorSecondary</item>
-        <item name="colorWizardTitleBackground">?attr/colorOnSecondary</item>
     </style>
 
     <!-- Shared, colour independent attributes for the light themes -->
@@ -94,8 +92,6 @@
         <item name="kodiStatusConnected">?attr/colorPrimary</item>
         <item name="kodiStatusConnecting">?attr/colorTertiary</item>
         <item name="kodiStatusUnavailable">?attr/colorError</item>
-        <item name="colorWizardTitleText">?attr/colorOnSecondary</item>
-        <item name="colorWizardTitleBackground">?attr/colorSecondary</item>
     </style>
 
     <!-- Base Light theme, allowing for customization based on the Android version (see values-v23, values-v27) -->

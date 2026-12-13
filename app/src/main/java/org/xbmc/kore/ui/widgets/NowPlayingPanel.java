@@ -73,6 +73,19 @@ public class NowPlayingPanel extends LinearLayout {
                 .execute(connection, null, null));
         binding.volumeMutedIndicator.setOnClickListener(v -> new Application.SetMute()
                 .execute(connection, null, null));
+        binding.playingPanelNext.setOnClickListener(v -> new Player.GoTo(activePlayerId, Player.GoTo.NEXT)
+                .execute(connection, null, null));
+        // Mirror the expanded progress slider on the slim progress bar shown in the collapsed panel
+        binding.progressInfo.setOnProgressChangedListener((progress, maxProgress) -> {
+            if (binding == null) return;
+            if (maxProgress > 0) {
+                binding.playingPanelProgress.setMax(maxProgress);
+                binding.playingPanelProgress.setProgressCompat(Math.min(progress, maxProgress), false);
+            } else {
+                binding.playingPanelProgress.setMax(1);
+                binding.playingPanelProgress.setProgressCompat(0, false);
+            }
+        });
         binding.getRoot().setOnClickListener(null);
         binding.collapsedView.setOnClickListener(v -> {
             if (bottomSheetBehavior == null) return;
@@ -175,6 +188,9 @@ public class NowPlayingPanel extends LinearLayout {
     public void setPlaybackState(PlayerType.GetActivePlayersReturnType getActivePlayerResult,
                                  PlayerType.PropertyValue getPropertiesResult) {
         activePlayerId = getActivePlayerResult.playerid;
+        // Same rule as the compact media bar: next for audio, hidden for video
+        binding.playingPanelNext.setVisibility(
+                PlayerType.GetActivePlayersReturnType.VIDEO.equals(getActivePlayerResult.type) ? View.GONE : View.VISIBLE);
         binding.progressInfo.setPlaybackState(getActivePlayerResult.playerid,
                                               getPropertiesResult.speed,
                                               getPropertiesResult.time.toSeconds(),

@@ -19,36 +19,66 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <include
-        android:id="@+id/include_info_panel"
-        layout="@layout/info_panel" />
-
+    <!-- Playlist type switcher: M3 segmented control -->
     <org.xbmc.kore.ui.widgets.PlaylistsBar
         android:id="@+id/playlists_bar"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/buttonbar_height"
-        style="@style/Widget.Kore.BottomPanel"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:tabGravity="fill"
-        app:tabIndicatorFullWidth="true"
-        app:tabMode="fixed" />
+        style="@style/Widget.Kore.Playing.SegmentedTabs"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/playing_queue_segmented_height"
+        android:layout_marginStart="@dimen/playing_page_margin_horizontal"
+        android:layout_marginEnd="@dimen/playing_page_margin_horizontal"
+        android:layout_marginTop="@dimen/playing_page_margin_top"
+        app:layout_constraintWidth_max="480dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Empty state / connection messages -->
+    <LinearLayout
+        android:id="@+id/playing_queue_message"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/playlists_bar"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <ImageView
+            android:id="@+id/playing_queue_empty_icon"
+            style="@style/Widget.Kore.EmptyState.Icon"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_round_queue_24"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/include_info_panel"
+            layout="@layout/info_panel" />
+    </LinearLayout>
 
     <!-- Playlist -->
     <org.xbmc.kore.ui.viewgroups.DynamicListView
         android:id="@+id/playlist"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
         android:choiceMode="singleChoice"
         android:clipToPadding="false"
-        android:divider="@null"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="@dimen/kore_list_item_spacing"
+        android:listSelector="@android:color/transparent"
         android:fastScrollEnabled="true"
-        android:paddingLeft="@dimen/small_padding"
-        android:paddingTop="@dimen/remote_viewpager_height"
-        android:paddingRight="@dimen/small_padding"
+        android:scrollbarStyle="outsideOverlay"
+        android:paddingStart="@dimen/playing_queue_list_padding_horizontal"
+        android:paddingEnd="@dimen/playing_queue_list_padding_horizontal"
+        android:paddingTop="@dimen/kore_spacing_s"
+        android:paddingBottom="@dimen/playing_page_padding_bottom"
         app:hoverLineColor="?attr/colorPrimary"
-        app:hoverLineTickness="2dp"
-        app:layout_constraintBottom_toTopOf="@id/playlists_bar"
+        app:hoverLineTickness="@dimen/playing_queue_hover_stroke"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/playlists_bar"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

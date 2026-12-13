@@ -21,31 +21,41 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
+    <!-- Scrolls behind the status bar: the top inset is added as padding in code -->
     <ScrollView
+        android:id="@+id/hosts_wizard_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:clipToPadding="false">
 
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            style="@style/Widget.Kore.Hosts.WizardContent">
 
             <include layout="@layout/wizard_title"/>
 
             <TextView
                 android:id="@android:id/title"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/wizard_title"
-                style="@style/Widget.Kore.TextView.WizardTitle"
+                android:layout_height="wrap_content"
+                style="@style/Widget.Kore.Hosts.WizardHeadline"
                 android:text="@string/add_xbmc" />
 
             <TextView
                 android:id="@+id/add_host_message"
                 android:layout_height="wrap_content"
                 android:layout_width="match_parent"
-                android:layout_below="@android:id/title"
-                style="@style/Widget.Kore.TextView.WizardMessage"/>
-        </RelativeLayout>
+                style="@style/Widget.Kore.Hosts.WizardLead"/>
+
+            <LinearLayout
+                android:id="@+id/hosts_wizard_steps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/kore_spacing_s"
+                android:orientation="vertical"/>
+        </LinearLayout>
     </ScrollView>
 
     <include

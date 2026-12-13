@@ -42,6 +42,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.TooltipCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
@@ -189,12 +190,60 @@ abstract public class AbstractInfoFragment
         binding.swipeRefreshLayout.setOnRefreshListener(this);
         binding.swipeRefreshLayout.setEnabled(getSyncType() != null);
 
-        boolean hasButtons = setupInfoActionsBar();
-        binding.infoActionsBar.setVisibility(hasButtons ? View.VISIBLE : View.GONE);
+        // Inline play action, mirroring the FAB (same listener). Hidden if the FAB is disabled for this item
+        View.OnClickListener playListener = getFABClickListener();
+        boolean hasPlay = playListener != null;
+        if (hasPlay) {
+            binding.infoActionPlay.setVisibility(View.VISIBLE);
+            binding.infoActionPlay.setOnClickListener(playListener);
+        }
 
-        /* Setup dim the fanart when scroll changes */
-        onScrollChangedListener = UIUtils.createInfoPanelScrollChangedListener(requireContext(), binding.mediaPanel, binding.mediaArt, binding.mediaPanelGroup);
+        boolean hasButtons = setupInfoActionsBar();
+        binding.infoActionsBar.setVisibility((hasButtons || hasPlay) ? View.VISIBLE : View.GONE);
+        setupActionTooltips();
+
+        /* Fade and parallax the hero art when scroll changes */
+        final float fadeDistance = getResources().getDimension(R.dimen.info_hero_fade_distance);
+        onScrollChangedListener = () -> {
+            if (binding == null) return;
+            float scrollY = binding.mediaPanel.getScrollY();
+            binding.infoHero.setAlpha(Utils.clamp(1 - (scrollY / fadeDistance), 0, 1));
+            binding.infoHero.setTranslationY(-0.5f * scrollY);
+        };
         binding.mediaPanel.getViewTreeObserver().addOnScrollChangedListener(onScrollChangedListener);
+
+        setupEdgeToEdge();
+    }
+
+    /**
+     * Lets the content scroll behind the navigation bar: fragment_container leaves the bottom system bar inset to its
+     * content (see UIUtils.applyDefaultWindowInsets), so the scroll view (clipToPadding off) adds it to its bottom
+     * padding. This applies whether this fragment is hosted in fragment_container directly or as a tab page.
+     */
+    private void setupEdgeToEdge() {
+        binding.mediaPanel.setClipToPadding(false);
+        UIUtils.applyBottomSystemBarInsetAsPadding(binding.mediaPanel);
+    }
+
+    /**
+     * The secondary actions are icon only buttons, so show their label as a tooltip on long press
+     */
+    private void setupActionTooltips() {
+        MaterialButton[] buttons = {
+                binding.infoActionPin, binding.infoActionEnable, binding.infoActionWatched,
+                binding.infoActionDownload, binding.infoActionStream, binding.infoActionQueue
+        };
+        for (MaterialButton button : buttons) {
+            TooltipCompat.setTooltipText(button, button.getContentDescription());
+        }
+    }
+
+    /**
+     * Sets the label of an icon only action button (content description and tooltip)
+     */
+    private void setActionLabel(MaterialButton button, String label) {
+        button.setContentDescription(label);
+        TooltipCompat.setTooltipText(button, label);
     }
 
     @Override
@@ -216,8 +265,9 @@ abstract public class AbstractInfoFragment
     @Override
     public void onResume() {
         super.onResume();
+        // The activity's play FAB is only used when there's no inline play button (which shows the same action)
         View.OnClickListener listener = getFABClickListener();
-        if (getActivity() instanceof fabPlayProvider && listener != null) {
+        if (getActivity() instanceof fabPlayProvider && listener != null && !hasInlinePlayButton()) {
             fabPlay = ((fabPlayProvider) getActivity()).getFABPlay();
             fabPlay.setOnClickListener(listener);
         }
@@ -404,6 +454,7 @@ abstract public class AbstractInfoFragment
     }
 
     private void setInfoActionButtonsEnabledState(boolean enabled) {
+        setButtonEnabledState(binding.infoActionPlay, enabled);
         setButtonEnabledState(binding.infoActionDownload, enabled);
         setButtonEnabledState(binding.infoActionEnable, enabled);
         setButtonEnabledState(binding.infoActionPin, enabled);
@@ -421,6 +472,9 @@ abstract public class AbstractInfoFragment
     protected void setFabState(boolean enabled) {
         if (fabPlay != null) {
             fabPlay.setEnabled(enabled);
+        }
+        if (binding != null) {
+            setButtonEnabledState(binding.infoActionPlay, enabled);
         }
     }
 
@@ -459,17 +513,26 @@ abstract public class AbstractInfoFragment
      * Check wether the remote should be shown and animate the switch to it
      */
     protected void animateSwitchToRemote() {
+        if (binding == null) return;
         boolean switchToRemote = PreferenceManager
                 .getDefaultSharedPreferences(requireContext())
                 .getBoolean(Settings.KEY_PREF_SWITCH_TO_REMOTE_AFTER_MEDIA_START,
                             Settings.DEFAULT_PREF_SWITCH_TO_REMOTE_AFTER_MEDIA_START);
-        if (switchToRemote && fabPlay != null) {
-            int cx = (fabPlay.getLeft() + fabPlay.getRight()) / 2;
-            int cy = (fabPlay.getTop() + fabPlay.getBottom()) / 2;
+        // The reveal starts from the play button that was used: the inline one, or else the activity's FAB
+        View origin = hasInlinePlayButton() ? binding.infoActionPlay : fabPlay;
+        if (switchToRemote && origin != null && origin.isAttachedToWindow()) {
+            int[] originLocation = new int[2], revealLocation = new int[2];
+            origin.getLocationInWindow(originLocation);
+            binding.exitTransitionView.getLocationInWindow(revealLocation);
+            int cx = originLocation[0] - revealLocation[0] + origin.getWidth() / 2;
+            int cy = originLocation[1] - revealLocation[1] + origin.getHeight() / 2;
             final Intent launchIntent = new Intent(requireContext(), RemoteActivity.class);
 
             // Show the animation
-            int endRadius = Math.max(binding.exitTransitionView.getHeight(), binding.exitTransitionView.getWidth());
+            // Cover the whole view, whose farthest corner may be further away than its size if the origin is off it
+            int width = binding.exitTransitionView.getWidth(), height = binding.exitTransitionView.getHeight();
+            int endRadius = (int) Math.ceil(Math.hypot(Math.max(Math.abs(cx), Math.abs(width - cx)),
+                                                       Math.max(Math.abs(cy), Math.abs(height - cy))));
             Animator exitAnim = ViewAnimationUtils.createCircularReveal(binding.exitTransitionView,
                                                                         cx, cy, 0, endRadius);
             exitAnim.setDuration(200);
@@ -489,6 +552,13 @@ abstract public class AbstractInfoFragment
             binding.exitTransitionView.setVisibility(View.VISIBLE);
             exitAnim.start();
         }
+    }
+
+    /**
+     * @return Whether the inline play button (info_action_play) is shown, in which case the activity's FAB isn't
+     */
+    private boolean hasInlinePlayButton() {
+        return binding != null && binding.infoActionPlay.getVisibility() == View.VISIBLE;
     }
 
     protected HostManager getHostManager() {
@@ -516,11 +586,11 @@ abstract public class AbstractInfoFragment
 
         int posterWidth, posterHeight;
         if (dataHolder.getSquarePoster()) {
-            posterWidth = resources.getDimensionPixelOffset(R.dimen.info_poster_width_square);
-            posterHeight = resources.getDimensionPixelOffset(R.dimen.info_poster_height_square);
+            posterWidth = resources.getDimensionPixelOffset(R.dimen.info_hero_poster_square_size);
+            posterHeight = posterWidth;
         } else {
-            posterWidth = resources.getDimensionPixelOffset(R.dimen.info_poster_width);
-            posterHeight = resources.getDimensionPixelOffset(R.dimen.info_poster_height);
+            posterWidth = resources.getDimensionPixelOffset(R.dimen.info_hero_poster_width);
+            posterHeight = resources.getDimensionPixelOffset(R.dimen.info_hero_poster_height);
         }
         binding.poster.getLayoutParams().width = posterWidth;
         binding.poster.getLayoutParams().height = posterHeight;
@@ -528,7 +598,7 @@ abstract public class AbstractInfoFragment
                                              dataHolder.getPosterUrl(), dataHolder.getTitle(),
                                              binding.poster, posterWidth, posterHeight);
 
-        int artHeight = resources.getDimensionPixelOffset(R.dimen.info_art_height);
+        int artHeight = resources.getDimensionPixelOffset(R.dimen.info_hero_art_height);
         int artWidth = binding.mediaArt.getWidth(); // displayMetrics.widthPixels;
 
         UIUtils.loadImageIntoImageview(hostManager,
@@ -547,10 +617,12 @@ abstract public class AbstractInfoFragment
 
             final int iconCollapseResId = R.drawable.ic_round_expand_more_24;
             final int iconExpandResId = R.drawable.ic_round_expand_less_24;
-            binding.mediaDescription.setOnClickListener(v -> {
+            View.OnClickListener toggleDescription = v -> {
                 binding.mediaDescription.toggle();
                 binding.showAll.setImageResource(binding.mediaDescription.isExpanded() ? iconCollapseResId : iconExpandResId);
-            });
+            };
+            binding.mediaDescription.setOnClickListener(toggleDescription);
+            binding.showAll.setOnClickListener(toggleDescription);
             binding.mediaDescription.setText(dataHolder.getDescription());
             // Expand interferes with transitions, so ignore it
 //            if (expandDescription) {
@@ -562,6 +634,8 @@ abstract public class AbstractInfoFragment
         }
         binding.mediaDescription.setVisibility(sectionVisibility);
         binding.showAll.setVisibility(sectionVisibility);
+        binding.infoDescriptionHeader.setVisibility(sectionVisibility);
+        binding.infoDescriptionCard.setVisibility(sectionVisibility);
 
         // Rating and details
         if (dataHolder.getRating() > 0) {
@@ -584,15 +658,6 @@ abstract public class AbstractInfoFragment
             sectionVisibility = View.GONE;
         }
         binding.mediaDetailsRight.setVisibility(sectionVisibility);
-
-        // Dividers
-        if (binding.infoActionsBar.getVisibility() == View.VISIBLE) {
-            binding.divider1.setVisibility(binding.rating.getVisibility());
-            binding.divider2.setVisibility(binding.mediaDescription.getVisibility());
-        } else {
-            binding.divider1.setVisibility(View.GONE);
-            binding.divider2.setVisibility(View.GONE);
-        }
 
         startPostponedEnterTransition();
     }
@@ -679,7 +744,7 @@ abstract public class AbstractInfoFragment
      * @param state true if item has been watched/listened too, false otherwise
      */
     protected void setWatchedButtonState(boolean state) {
-        binding.infoActionWatched.setText(seenButtonLabels[state ? 1 : 0]);
+        setActionLabel(binding.infoActionWatched, seenButtonLabels[state ? 1 : 0]);
         setToggleButtonState(binding.infoActionWatched, state);
     }
 
@@ -688,7 +753,7 @@ abstract public class AbstractInfoFragment
      * @param state true if item has been pinned, false otherwise
      */
     protected void setPinButtonState(boolean state) {
-        binding.infoActionPin.setText(pinButtonLabels[state ? 1 : 0]);
+        setActionLabel(binding.infoActionPin, pinButtonLabels[state ? 1 : 0]);
         setToggleButtonState(binding.infoActionPin, state);
     }
 
@@ -697,7 +762,7 @@ abstract public class AbstractInfoFragment
      * @param state true if item has been enabled, false otherwise
      */
     protected void setEnableButtonState(boolean state) {
-        binding.infoActionEnable.setText(enableButtonLabels[state ? 1 : 0]);
+        setActionLabel(binding.infoActionEnable, enableButtonLabels[state ? 1 : 0]);
         setToggleButtonState(binding.infoActionEnable, state);
     }
 

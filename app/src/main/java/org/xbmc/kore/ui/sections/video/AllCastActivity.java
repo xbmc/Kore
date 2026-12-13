@@ -167,7 +167,8 @@ public class AllCastActivity extends BaseActivity {
 
                 if (artWidth == -1) {
                     Resources resources = getContext().getResources();
-                    int imageMarginPx = resources.getDimensionPixelSize(R.dimen.small_padding);
+                    int screenMarginPx = resources.getDimensionPixelSize(R.dimen.kore_screen_margin);
+                    int spacingPx = resources.getDimensionPixelSize(R.dimen.info_cast_tile_spacing);
 
                     DisplayMetrics displayMetrics = new DisplayMetrics();
                     WindowManager windowManager = (WindowManager) getContext().getSystemService(Context.WINDOW_SERVICE);
@@ -175,7 +176,9 @@ public class AllCastActivity extends BaseActivity {
 
                     int numColumns = resources.getInteger(R.integer.cast_grid_view_columns);
 
-                    artWidth = (displayMetrics.widthPixels - (2 + numColumns - 1) * imageMarginPx) / numColumns;
+                    // Image size used to load the picture; the card itself takes the column width (GridView)
+                    // and its height from the 2:3 picture plus name and role (item_cast)
+                    artWidth = (displayMetrics.widthPixels - 2 * screenMarginPx - (numColumns - 1) * spacingPx) / numColumns;
                     artHeight = (int) (artWidth * ART_HEIGHT_RATIO);
                 }
 
@@ -187,8 +190,12 @@ public class AllCastActivity extends BaseActivity {
 
                 convertView.setTag(viewHolder);
 
-                convertView.getLayoutParams().width = artWidth;
-                convertView.getLayoutParams().height = artHeight;
+                convertView.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+                convertView.getLayoutParams().height = ViewGroup.LayoutParams.WRAP_CONTENT;
+
+                // Handle the click on the card itself, so its rounded ripple shows (the GridView selector is off)
+                convertView.setOnClickListener(v -> Utils.launchWebSearchForTerms(getContext(),
+                                                                                  ((ViewHolder) v.getTag()).castName));
             }
 
             final ViewHolder viewHolder = (ViewHolder)convertView.getTag();

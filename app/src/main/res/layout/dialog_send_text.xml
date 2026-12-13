@@ -15,21 +15,22 @@
    limitations under the License.
 -->
 
+<!-- M3 dialog content: outlined text field and the "finish after send" option, on the dialog's 24dp margins -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:paddingTop="@dimen/large_padding"
-    android:paddingBottom="@dimen/small_padding"
-    android:paddingStart="@dimen/large_padding"
-    android:paddingEnd="@dimen/large_padding">
+    android:layout_height="wrap_content"
+    android:paddingTop="@dimen/kore_spacing_s"
+    android:paddingStart="@dimen/kore_spacing_xl"
+    android:paddingEnd="@dimen/kore_spacing_xl">
 
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/text_to_send"
-        app:endIconMode="clear_text">
+        app:endIconMode="clear_text"
+        style="?attr/textInputOutlinedStyle">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/text_to_send"
@@ -44,6 +45,11 @@
         android:id="@+id/finish_after_send"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/kore_spacing_s"
+        android:minHeight="@dimen/kore_icon_button_size"
+        android:paddingStart="@dimen/kore_spacing_s"
+        android:paddingEnd="0dp"
+        android:textAppearance="@style/TextAppearance.Kore.Body.Large"
         android:text="@string/finish_after_send"
         android:checked="true"/>
 

@@ -23,10 +23,12 @@ import android.util.DisplayMetrics;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
 import org.xbmc.kore.R;
@@ -69,8 +71,6 @@ public class NowPlayingFragment extends Fragment
      */
     private HostConnectionObserver hostConnectionObserver;
 
-    private ViewTreeObserver.OnScrollChangedListener onScrollChangedListener;
-
     private FragmentNowPlayingBinding binding;
 
     @Override
@@ -91,9 +91,8 @@ public class NowPlayingFragment extends Fragment
         super.onViewCreated(view, savedInstanceState);
         setHasOptionsMenu(false);
 
-        /* Setup dim the fanart when scroll changes */
-        onScrollChangedListener = UIUtils.createInfoPanelScrollChangedListener(requireContext(), binding.mediaPanel, binding.art, binding.mediaPanelGroup);
-        binding.mediaPanel.getViewTreeObserver().addOnScrollChangedListener(onScrollChangedListener);
+        // Let the content scroll behind the navigation bar, if it is laid out behind it
+        padForNavigationBarOverlap(binding.mediaPanel);
 
         binding.includeInfoPanel.infoPanel.setVisibility(View.VISIBLE);
         binding.mediaPanel.setVisibility(View.GONE);
@@ -114,7 +113,6 @@ public class NowPlayingFragment extends Fragment
 
     @Override
     public void onDestroyView() {
-        binding.mediaPanel.getViewTreeObserver().removeOnScrollChangedListener(onScrollChangedListener);
         super.onDestroyView();
         binding = null;
     }
@@ -309,6 +307,18 @@ public class NowPlayingFragment extends Fragment
             binding.mediaDescription.setVisibility(View.GONE);
         }
 
+        // Details card: only shown when there's something in it, and no gap above the plot if it's alone
+        boolean hasMetadata = (binding.rating.getVisibility() == View.VISIBLE) ||
+                              (binding.year.getVisibility() == View.VISIBLE);
+        binding.playingDetailsCard.setVisibility(
+                (hasMetadata || binding.mediaDescription.getVisibility() == View.VISIBLE) ? View.VISIBLE : View.GONE);
+        ViewGroup.LayoutParams descriptionLayoutParams = binding.mediaDescription.getLayoutParams();
+        if (descriptionLayoutParams instanceof ConstraintLayout.LayoutParams) {
+            ((ConstraintLayout.LayoutParams) descriptionLayoutParams).topMargin =
+                    hasMetadata ? getResources().getDimensionPixelSize(R.dimen.kore_spacing_m) : 0;
+            binding.mediaDescription.setLayoutParams(descriptionLayoutParams);
+        }
+
         Resources resources = requireActivity().getResources();
         DisplayMetrics displayMetrics = new DisplayMetrics();
         requireActivity().getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
@@ -324,10 +334,12 @@ public class NowPlayingFragment extends Fragment
             boolean isVideo = (getItemResult.type.equals(ListType.ItemsAll.TYPE_MOVIE)) ||
                               (getItemResult.type.equals(ListType.ItemsAll.TYPE_EPISODE));
             if (!isVideo) {
-                ViewGroup.LayoutParams layoutParams = binding.poster.getLayoutParams();
-                layoutParams.height = layoutParams.width;
-                binding.poster.setLayoutParams(layoutParams);
                 posterHeight = posterWidth;
+            }
+            ViewGroup.LayoutParams layoutParams = binding.poster.getLayoutParams();
+            if (layoutParams.height != posterHeight) {
+                layoutParams.height = posterHeight;
+                binding.poster.setLayoutParams(layoutParams);
             }
 
             UIUtils.loadImageWithCharacterAvatar(getActivity(), hostManager,
@@ -340,13 +352,16 @@ public class NowPlayingFragment extends Fragment
             UIUtils.loadImageWithCharacterAvatar(getActivity(), hostManager, poster, title, binding.art, artWidth, artHeight);
         }
 
-        if (getPropertiesResult.type.equals(PlayerType.PropertyValue.TYPE_VIDEO)) {
+        if (getPropertiesResult.type.equals(PlayerType.PropertyValue.TYPE_VIDEO) &&
+            getItemResult.cast != null && !getItemResult.cast.isEmpty()) {
             binding.castList.setVisibility(View.VISIBLE);
+            binding.playingCastHeader.setVisibility(View.VISIBLE);
             UIUtils.setupCastInfo(getActivity(), getItemResult.cast, binding.castList,
                                   AllCastActivity.buildLaunchIntent(getActivity(), title,
                                                                     (ArrayList<VideoType.Cast>)getItemResult.cast));
         } else {
             binding.castList.setVisibility(View.GONE);
+            binding.playingCastHeader.setVisibility(View.GONE);
         }
     }
 
@@ -376,6 +391,44 @@ public class NowPlayingFragment extends Fragment
             UIUtils.fadeOutView(binding.includeInfoPanel.infoPanel, shortAnimationDuration, 0);
             UIUtils.fadeInView(binding.mediaPanel, shortAnimationDuration, shortAnimationDuration);
             binding.art.setVisibility(View.VISIBLE);
+        }
+    }
+
+    /**
+     * Adds bottom padding to a scrolling view (with clipToPadding="false") for the part of it that is laid out
+     * behind the navigation bar, so its content can scroll edge-to-edge while the last item stays reachable.
+     * Only the actual overlap is added (RemoteActivity lays the pager out behind the navigation bar, so for the
+     * pages' full height views that is the whole navigation bar), so this is never applied twice.
+     * @param scrollingView Scrolling view
+     */
+    static void padForNavigationBarOverlap(@NonNull View scrollingView) {
+        final int initialBottomPadding = scrollingView.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(scrollingView, (v, windowInsets) -> {
+            updateNavigationBarOverlapPadding(v, initialBottomPadding, windowInsets);
+            return windowInsets;
+        });
+        scrollingView.addOnLayoutChangeListener(
+                (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
+                        updateNavigationBarOverlapPadding(v, initialBottomPadding, ViewCompat.getRootWindowInsets(v)));
+    }
+
+    private static void updateNavigationBarOverlapPadding(View view, int initialBottomPadding,
+                                                          @Nullable WindowInsetsCompat windowInsets) {
+        int navigationBarHeight = (windowInsets == null) ? 0 :
+                                  windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom;
+        int overlap = 0;
+        if (navigationBarHeight > 0 && view.isAttachedToWindow()) {
+            int[] location = new int[2];
+            view.getLocationInWindow(location);
+            int windowHeight = view.getRootView().getHeight();
+            int viewBottom = location[1] + view.getHeight();
+            overlap = Math.max(0, Math.min(navigationBarHeight, viewBottom - (windowHeight - navigationBarHeight)));
+        }
+        final int bottomPadding = initialBottomPadding + overlap;
+        if (view.getPaddingBottom() != bottomPadding) {
+            // Don't change the padding in the middle of a layout pass
+            view.post(() -> view.setPadding(view.getPaddingLeft(), view.getPaddingTop(),
+                                            view.getPaddingRight(), bottomPadding));
         }
     }
 

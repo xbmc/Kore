@@ -21,18 +21,21 @@
     <PreferenceCategory android:title="@string/remote">
         <SwitchPreferenceCompat
             android:key="pref_switch_to_remote_after_media_start"
+            android:icon="@drawable/ic_round_gamepad_24"
             android:title="@string/switch_to_remote"
             android:defaultValue="true"
             app:singleLineTitle="false"/>
 
         <SwitchPreferenceCompat
             android:key="pref_keep_remote_above_lockscreen"
+            android:icon="@drawable/settings_ic_round_lock_24"
             android:title="@string/keep_remote_above_lockscreen"
             android:defaultValue="false"
             app:singleLineTitle="false"/>
 
         <ListPreference
             android:key="pref_use_hw_vol_keys"
+            android:icon="@drawable/ic_round_volume_up_24"
             android:title="@string/use_hardware_volume_keys"
             android:entries="@array/use_hw_vol_keys_array"
             android:entryValues="@array/use_hw_vol_keys_array_values_array"
@@ -41,12 +44,14 @@
 
         <SwitchPreferenceCompat
             android:key="pref_vibrate_remote_buttons"
+            android:icon="@drawable/settings_ic_round_vibration_24"
             android:title="@string/vibrate_on_remote"
             android:defaultValue="true"
             app:singleLineTitle="false"/>
 
         <MultiSelectListPreference
             android:key="pref_remote_bar_items"
+            android:icon="@drawable/ic_round_dashboard_24"
             android:title="@string/remote_bar_items"
             android:entries="@array/entries_remote_bar_items"
             android:entryValues="@array/entry_values_remote_bar_items"
@@ -58,6 +63,7 @@
     <PreferenceCategory android:title="@string/theme">
         <ListPreference
             android:key="pref_theme_color"
+            android:icon="@drawable/settings_ic_round_palette_24"
             android:title="@string/theme_color"
             android:entries="@array/theme_colors_array"
             android:entryValues="@array/theme_colors_values_array"
@@ -66,6 +72,7 @@
 
         <ListPreference
             android:key="pref_theme_variant"
+            android:icon="@drawable/ic_round_wb_sunny_24"
             android:title="@string/theme_variant"
             android:entries="@array/theme_variants_array"
             android:entryValues="@array/theme_variants_values_array"
@@ -77,23 +84,27 @@
     <PreferenceCategory android:title="@string/application">
         <ListPreference
             android:key="pref_language"
+            android:icon="@drawable/settings_ic_round_language_24"
             android:title="@string/language"
             app:singleLineTitle="false"/>
-        
+
         <SwitchPreferenceCompat
             android:key="pref_keep_screen_on"
+            android:icon="@drawable/settings_ic_round_smartphone_24"
             android:title="@string/pref_keep_screen_on"
             android:defaultValue="false"
             app:singleLineTitle="false"/>
 
         <SwitchPreferenceCompat
             android:key="pref_pause_during_calls"
+            android:icon="@drawable/settings_ic_round_call_24"
             android:title="@string/pause_during_calls"
             android:defaultValue="false"
             app:singleLineTitle="false"/>
 
         <SwitchPreferenceCompat
             android:key="pref_show_nowplayingpanel"
+            android:icon="@drawable/ic_round_play_arrow_24"
             android:title="@string/show_now_playing_panel"
             android:summary="@string/show_now_playing_panel_summary"
             android:defaultValue="true"
@@ -101,6 +112,7 @@
 
         <MultiSelectListPreference
             android:key="pref_nav_drawer_items"
+            android:icon="@drawable/settings_ic_round_menu_24"
             android:title="@string/nav_drawer_items"
             android:entries="@array/entries_nav_drawer_items"
             android:entryValues="@array/entry_values_nav_drawer_items"
@@ -109,6 +121,7 @@
 
         <MultiSelectListPreference
             android:key="pref_download_conn_types"
+            android:icon="@drawable/ic_round_download_24"
             android:title="@string/download_network_types_title"
             android:summary="@string/download_network_types_summary"
             android:entries="@array/entries_download_media_items"
@@ -118,12 +131,14 @@
 
         <SwitchPreferenceCompat
             android:key="pref_always_sendtokodi_addon"
+            android:icon="@drawable/ic_round_cast_connected_24"
             android:title="@string/always_sendtokodi_addon"
             android:defaultValue="false"
             app:singleLineTitle="false"/>
 
         <ListPreference
             android:key="pref_youtube_addon_id"
+            android:icon="@drawable/ic_round_extension_24"
             android:title="@string/preferred_youtube_addon"
             android:entries="@array/preferred_youtube_addon_keys_array"
             android:entryValues="@array/preferred_youtube_addon_values_array"
@@ -132,6 +147,7 @@
 
         <Preference
             android:key="pref_about"
+            android:icon="@drawable/ic_round_info_24"
             android:title="@string/about"/>
     </PreferenceCategory>
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Host row subtitle: onSecondaryContainer on the activated (current host) row -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true" android:color="?attr/colorOnSecondaryContainer" />
+    <item android:color="?attr/colorOnSurfaceVariant" />
+</selector>
