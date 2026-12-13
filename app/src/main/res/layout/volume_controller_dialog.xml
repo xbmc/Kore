@@ -17,7 +17,7 @@
 
     <org.xbmc.kore.ui.widgets.HighlightButton
         android:id="@+id/vcd_volume_mute"
-        style="@style/Widget.Kore.Playing.IconButton"
+        style="@style/Widget.Kore.Playing.IconButton.Contained"
         android:layout_width="@dimen/kore_icon_button_size"
         android:layout_height="@dimen/kore_icon_button_size"
         android:contentDescription="@string/volume_mute"
@@ -25,7 +25,7 @@
 
     <ImageButton
         android:id="@+id/playing_volume_down"
-        style="@style/Widget.Kore.Playing.IconButton"
+        style="@style/Widget.Kore.Playing.IconButton.Contained"
         android:layout_width="@dimen/kore_icon_button_size"
         android:layout_height="@dimen/kore_icon_button_size"
         android:contentDescription="@string/volume_down"
@@ -40,7 +40,7 @@
 
     <ImageButton
         android:id="@+id/playing_volume_up"
-        style="@style/Widget.Kore.Playing.IconButton"
+        style="@style/Widget.Kore.Playing.IconButton.Contained"
         android:layout_width="@dimen/kore_icon_button_size"
         android:layout_height="@dimen/kore_icon_button_size"
         android:contentDescription="@string/volume_up"

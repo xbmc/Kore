@@ -25,6 +25,7 @@ import android.view.MenuItem;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -69,6 +70,10 @@ public class RemoteActivity
     private static final int NOWPLAYING_FRAGMENT_ID = 1;
     private static final int REMOTE_FRAGMENT_ID = 2;
     private static final int PLAYLIST_FRAGMENT_ID = 3;
+
+    /** Page the remote opens on */
+    private static final int REMOTE_PAGE = 1;
+    private static final String STATE_CURRENT_PAGE = "remote_current_page";
 
     /**
      * Host manager singleton
@@ -148,7 +153,13 @@ public class RemoteActivity
                 .addTab(PlaylistFragment.class, null, R.string.playlist, PLAYLIST_FRAGMENT_ID);
 
         binding.pager.setAdapter(tabsAdapter);
-        binding.pager.setCurrentItem(1, false);
+        // Open on the remote, or, when recreated, on the page the user was on. ViewPager2 restores its current page
+        // itself, but only after onCreate and without calling onPageSelected, so the TabLayoutMediator below would
+        // keep the tab selected here (the indicator and tab label following the restored page) and a tap on that
+        // tab would then be ignored as a reselection. Selecting the restored page here keeps the three in step
+        int page = (savedInstanceState != null) ?
+                   savedInstanceState.getInt(STATE_CURRENT_PAGE, REMOTE_PAGE) : REMOTE_PAGE;
+        binding.pager.setCurrentItem(page, false);
         binding.pager.setOffscreenPageLimit(2);
         binding.pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
@@ -203,6 +214,12 @@ public class RemoteActivity
         } else {
             getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         }
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (binding != null) outState.putInt(STATE_CURRENT_PAGE, binding.pager.getCurrentItem());
     }
 
     @Override
@@ -404,6 +421,6 @@ public class RemoteActivity
      * Now playing fragment listener
      */
     public void SwitchToRemotePanel() {
-        binding.pager.setCurrentItem(1);
+        binding.pager.setCurrentItem(REMOTE_PAGE);
     }
 }

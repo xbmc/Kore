@@ -311,11 +311,11 @@ public class PlaylistFragment extends Fragment
 
         switchToPanel(R.id.info_panel);
         if (hostInfo != null) {
-            binding.includeInfoPanel.infoTitle.setText(R.string.not_connected);
-            binding.includeInfoPanel.infoMessage.setText(String.format(getString(R.string.connecting_to), hostInfo.getName(), hostInfo.getAddress()));
+            binding.infoTitle.setText(R.string.not_connected);
+            binding.infoMessage.setText(String.format(getString(R.string.connecting_to), hostInfo.getName(), hostInfo.getAddress()));
         } else {
-            binding.includeInfoPanel.infoTitle.setText(R.string.no_xbmc_configured);
-            binding.includeInfoPanel.infoMessage.setText(null);
+            binding.infoTitle.setText(R.string.no_xbmc_configured);
+            binding.infoMessage.setText(null);
         }
     }
 
@@ -327,11 +327,11 @@ public class PlaylistFragment extends Fragment
         switchToPanel(R.id.info_panel);
         HostInfo hostInfo = hostManager.getHostInfo();
         if (hostInfo != null) {
-            binding.includeInfoPanel.infoTitle.setText(R.string.connecting);
+            binding.infoTitle.setText(R.string.connecting);
         } else {
-            binding.includeInfoPanel.infoTitle.setText(R.string.no_xbmc_configured);
+            binding.infoTitle.setText(R.string.no_xbmc_configured);
         }
-        binding.includeInfoPanel.infoMessage.setText(null);
+        binding.infoMessage.setText(null);
     }
 
     @Override
@@ -366,9 +366,18 @@ public class PlaylistFragment extends Fragment
         updatePlaylists(playlists);
 
         if ((playerState == PLAYER_STATE.PLAYING) &&
-            (hostManager.getConnection().getProtocol() == HostConnection.PROTOCOL_TCP))
-            // if item is currently playing displaying is already handled by onPlayerPlay callback
+            (hostManager.getConnection().getProtocol() == HostConnection.PROTOCOL_TCP)) {
+            // If an item is playing, onPlayerPlay displays the playlist. But when the fragment is (re)created,
+            // onPlayerPlay may have been called before the playlists were known, showing an empty queue, and is not
+            // called again until the player changes. So display the playlist now if it isn't shown yet
+            if (binding.playlist.getVisibility() != View.VISIBLE) {
+                displayPlaylist();
+                PlaylistHolder playlistHolder = this.playlists.get(lastGetActivePlayerResult.type);
+                if (playlistHolder != null && isPlaying(playlistHolder.getPlaylistResult))
+                    highlightCurrentlyPlayingItem();
+            }
             return;
+        }
 
         // BUG: When playing movies playlist stops, audio tab gets selected when it contains a playlist.
         // We might want a separate var to check if something has already played and turn off automatic
@@ -458,7 +467,6 @@ public class PlaylistFragment extends Fragment
     private void switchToPanel(int panelResId) {
         if (panelResId == R.id.info_panel) {
             binding.playingQueueMessage.setVisibility(View.VISIBLE);
-            binding.includeInfoPanel.infoPanel.setVisibility(View.VISIBLE);
             // The empty state icon is only shown for an empty queue, see displayEmptyPlaylistMessage
             binding.playingQueueEmptyIcon.setVisibility(View.GONE);
             binding.playlist.setVisibility(View.GONE);
@@ -475,8 +483,8 @@ public class PlaylistFragment extends Fragment
         HostInfo hostInfo = hostManager.getHostInfo();
         switchToPanel(R.id.info_panel);
         binding.playingQueueEmptyIcon.setVisibility(View.VISIBLE);
-        binding.includeInfoPanel.infoTitle.setText(R.string.playlist_empty);
-        binding.includeInfoPanel.infoMessage.setText(String.format(getString(R.string.connected_to), hostInfo.getName()));
+        binding.infoTitle.setText(R.string.playlist_empty);
+        binding.infoMessage.setText(String.format(getString(R.string.connected_to), hostInfo.getName()));
     }
 
     /**

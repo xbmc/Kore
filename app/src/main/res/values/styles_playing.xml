@@ -60,6 +60,12 @@
         <item name="android:scaleType">center</item>
     </style>
 
+    <!-- Standard icon button whose highlights stay inside the view, for tight containers such as the volume
+         dialog, where an unbounded ripple (e.g. the focus highlight when opened with the volume keys) would spill out -->
+    <style name="Widget.Kore.Playing.IconButton.Contained">
+        <item name="android:background">@drawable/playing_button_standard_background</item>
+    </style>
+
     <!-- Tonal M3 icon button look for ImageButtons: 40dp colorSecondaryContainer circle -->
     <style name="Widget.Kore.Playing.IconButton.Tonal">
         <item name="android:background">@drawable/playing_button_tonal_background</item>
