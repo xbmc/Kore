@@ -43,11 +43,9 @@
     <dimen name="fastscroll_popup_size">80dp</dimen>
     <dimen name="fastscroll_text_size">36sp</dimen>
 
-    <dimen name="control_pad_size">216dp</dimen>
 
     <dimen name="remote_viewpager_height">16dp</dimen>
     <dimen name="info_panel_horiz_margin">8dp</dimen>
-    <dimen name="remote_margin_bottom">4dp</dimen>
 
     <!-- Per the design guidelines, navigation drawers should be between 240dp and 320dp:
          https://developer.android.com/design/patterns/navigation-drawer.html -->

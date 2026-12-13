@@ -125,7 +125,9 @@
     </style>
 
     <style name="Widget.Kore.InfoPanel.Remote" parent="Widget.Kore.InfoPanel">
-        <item name="android:background">@drawable/background_round_alpha</item>
+        <item name="android:background">@drawable/remote_playback_surface</item>
+        <item name="android:backgroundTint">?attr/colorSurfaceContainer</item>
+        <item name="android:elevation">0dp</item>
     </style>
 
     <style name="Widget.Kore.BottomPanel" parent="Widget.Material3.BottomSheet">
@@ -138,20 +140,6 @@
         <item name="backgroundColor">?attr/colorSurfaceVariant</item>
         <item name="foregroundColor">?attr/colorOnSurfaceVariant</item>
         <item name="icon">@drawable/ic_round_star_rate_24</item>
-    </style>
-
-    <style name="Widget.Kore.ControlPad" parent="Widget.Kore">
-        <item name="columnCount">3</item>
-        <item name="android:background">@drawable/remote_background_square_black</item>
-        <item name="android:backgroundTint">?attr/colorSurfaceVariant</item>
-        <!-- Elevation doesn't take into account the outline of the png.
-        Needed to implement a custom OutlineProvider for it to work -->
-<!--        <item name="android:elevation">@dimen/kore_elevation_level1</item>-->
-<!--        <item name="android:outlineProvider">background</item>-->
-    </style>
-
-    <style name="Widget.Kore.ControlPad.Button" parent="Widget.Kore">
-        <item name="tint">?attr/colorOnSurfaceVariant</item>
     </style>
 
     <style name="Widget.Kore.Divider.InfoSections" parent="Widget.Kore">

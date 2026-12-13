@@ -37,8 +37,8 @@ import java.util.List;
 import java.util.concurrent.TimeoutException;
 
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.swipeLeft;
-import static androidx.test.espresso.action.ViewActions.swipeRight;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
@@ -55,6 +55,10 @@ import static org.xbmc.kore.testutils.tcpserver.handlers.jsonrpc.response.notifi
 public class PlaylistTests extends AbstractTestClass<RemoteActivity> {
 
     private static final int PLAYLIST_SIZE = 10;
+
+    private void openTab(int title) {
+        onView(allOf(isDescendantOfA(withId(R.id.remote_tabs)), withText(title))).perform(click());
+    }
 
     @Rule
     public ActivityTestRule<RemoteActivity> remoteActivityActivityTestRule =
@@ -91,7 +95,7 @@ public class PlaylistTests extends AbstractTestClass<RemoteActivity> {
         // has been fully setup.
         super.setUp();
 
-        onView(isRoot()).perform(swipeLeft());
+        openTab(R.string.playlist);
         waitForAudioPlaylistToShow();
     }
 
@@ -105,9 +109,9 @@ public class PlaylistTests extends AbstractTestClass<RemoteActivity> {
      */
     @Test
     public void keepPlaylistOnStop() {
-        onView(isRoot()).perform(swipeRight());
+        openTab(R.string.remote);
         EspressoTestUtils.clickButton(R.id.stop);
-        onView(isRoot()).perform(swipeLeft());
+        openTab(R.string.playlist);
 
         assertEquals(getPlaylistHandler().getPlaylist(Playlist.playlistID.AUDIO).size(), PLAYLIST_SIZE);
         EspressoTestUtils.checkListViewSize(PLAYLIST_SIZE, R.id.playlist);
@@ -123,9 +127,9 @@ public class PlaylistTests extends AbstractTestClass<RemoteActivity> {
      */
     @Test
     public void keepPlaylistOnPause() {
-        onView(isRoot()).perform(swipeRight());
+        openTab(R.string.remote);
         EspressoTestUtils.clickButton(R.id.play);
-        onView(isRoot()).perform(swipeLeft());
+        openTab(R.string.playlist);
 
         assertEquals(getPlaylistHandler().getPlaylist(Playlist.playlistID.AUDIO).size(), PLAYLIST_SIZE);
         EspressoTestUtils.checkListViewSize(PLAYLIST_SIZE, R.id.playlist);
@@ -161,9 +165,9 @@ public class PlaylistTests extends AbstractTestClass<RemoteActivity> {
     @Test
     public void stopPlayingAndResumeNextItem() throws TimeoutException {
         int positionClicked = 3;
-        onView(isRoot()).perform(swipeRight());
+        openTab(R.string.remote);
         EspressoTestUtils.clickButton(R.id.stop);
-        onView(isRoot()).perform(swipeLeft());
+        openTab(R.string.playlist);
         getConnectionHandlerManager().clearMethodsHandled();
         EspressoTestUtils.clickAdapterViewItem(positionClicked, R.id.playlist);
         getConnectionHandlerManager().waitForMethodHandled(Player.Open.METHOD_NAME, 10000);
@@ -206,9 +210,9 @@ public class PlaylistTests extends AbstractTestClass<RemoteActivity> {
      */
     @Test
     public void restorePlaylistAfterStopAndConfigurationChange() {
-        onView(isRoot()).perform(swipeRight());
+        openTab(R.string.remote);
         EspressoTestUtils.clickButton(R.id.stop);
-        onView(isRoot()).perform(swipeLeft());
+        openTab(R.string.playlist);
 
         getConnectionHandlerManager().clearMethodsHandled();
         EspressoTestUtils.rotateDevice(getActivity());
@@ -260,10 +264,10 @@ public class PlaylistTests extends AbstractTestClass<RemoteActivity> {
     @Test
     public void showLastActivePlaylist() {
         getPlayerHandler().startPlay(Playlist.playlistID.VIDEO, 0);
-        onView(isRoot()).perform(swipeRight());
+        openTab(R.string.remote);
         EspressoTestUtils.clickButton(R.id.stop);
 
-        onView(isRoot()).perform(swipeLeft());
+        openTab(R.string.playlist);
         onView(isRoot()).perform(ViewActions.waitForView(R.id.playlist_item_title, new ViewActions.CheckStatus() {
             @Override
             public boolean check(View v) {

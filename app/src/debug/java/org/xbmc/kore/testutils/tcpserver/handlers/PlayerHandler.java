@@ -57,6 +57,7 @@ public class PlayerHandler extends ConnectionHandler {
     private int currentRepeatMode;
     private boolean shuffled;
     private int elapsedTime;
+    private volatile String lastSeekStep;
 
     private Player.GetItem mediaItem;
     private List<PlaylistHolder> playlists = new ArrayList<>();
@@ -69,6 +70,7 @@ public class PlayerHandler extends ConnectionHandler {
         this.shuffled = false;
         this.currentRepeatMode = 0;
         this.elapsedTime = 0;
+        this.lastSeekStep = null;
         this.playState = STOPPED;
         playerType = PlayerType.GetActivePlayersReturnType.AUDIO;
         playlists = null;
@@ -267,6 +269,7 @@ public class PlayerHandler extends ConnectionHandler {
         properties.addSpeed(playState == PLAYING ? 1 : 0);
 
         int duration = mediaItem != null ? mediaItem.getDuration() : 0;
+        properties.addCanSeek(duration > 0);
         int hours = duration / 3600;
         int remainder = (duration - (hours * 3600));
         int minutes =  remainder / 60;
@@ -337,11 +340,20 @@ public class PlayerHandler extends ConnectionHandler {
         return new Player.PlayPause(methodId, speed);
     }
 
+    public String getLastSeekStep() {
+        return lastSeekStep;
+    }
+
     private JsonResponse handleSeek(int methodId, ObjectNode jsonRequest) {
         if (mediaItem == null)
             return new Player.Seek(methodId, 0, 0, 0);
 
-        elapsedTime = new GlobalType.Time(jsonRequest.get("params").get("value")).toSeconds();
+        ObjectNode value = (ObjectNode) jsonRequest.get("params").get("value");
+        if (value.has("step")) {
+            lastSeekStep = value.get("step").asText();
+        } else {
+            elapsedTime = new GlobalType.Time(value.has("time") ? value.get("time") : value).toSeconds();
+        }
         int playerId = getPlayerIdFromJsonRequest(jsonRequest);
 
         addNotification(new OnSeek(methodId, getMediaItemType(), playerId,

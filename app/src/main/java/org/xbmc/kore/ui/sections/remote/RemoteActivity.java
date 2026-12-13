@@ -23,17 +23,19 @@ import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.view.WindowManager;
 
 import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.widget.Toolbar;
+import androidx.core.graphics.Insets;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.preference.PreferenceManager;
 import androidx.viewpager2.widget.ViewPager2;
+
+import com.google.android.material.color.MaterialColors;
+import com.google.android.material.tabs.TabLayoutMediator;
 
 import org.xbmc.kore.R;
 import org.xbmc.kore.Settings;
@@ -107,6 +109,15 @@ public class RemoteActivity
 
         // Set activity to full screen and protect the top app bar and the content from the top/bottom insets
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        getWindow().setNavigationBarColor(MaterialColors.getColor(binding.remoteContent,
+                com.google.android.material.R.attr.colorSurfaceContainerLowest));
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.remoteContent, (v, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() |
+                                                    WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(insets.left, 0, insets.right, 0);
+            return windowInsets;
+        });
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.defaultToolbar, (v, windowInsets) -> {
             ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
@@ -140,8 +151,17 @@ public class RemoteActivity
         binding.pager.setAdapter(tabsAdapter);
         binding.pager.setCurrentItem(1, false);
         binding.pager.setOffscreenPageLimit(2);
-        binding.pager.registerOnPageChangeCallback(defaultOnPageChangeCallback);
-        binding.pagerIndicator.setViewPager(binding.pager);
+        binding.pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageScrolled(int position, float offset, int offsetPixels) {
+                int shift = (int) ((position - 1 + offset) * binding.pager.getWidth() / 4);
+                binding.backgroundImage.scrollTo(shift, 0);
+            }
+        });
+        // A horizontal drag on the remote navigates Kodi, never the surrounding pager.
+        binding.pager.setUserInputEnabled(false);
+        new TabLayoutMediator(binding.remoteTabs, binding.pager,
+                (tab, position) -> tab.setText(tabsAdapter.getPageTitle(position))).attach();
 
         setupActionBar();
 
@@ -294,7 +314,8 @@ public class RemoteActivity
 
 
     private void setupActionBar() {
-        setToolbarTitle(binding.defaultToolbar, NOWPLAYING_FRAGMENT_ID);
+        binding.defaultToolbar.setTitle(hostManager.getHostInfo().getName());
+        setConnectionStatus(R.string.connecting, R.attr.kodiStatusConnecting);
         setSupportActionBar(binding.defaultToolbar);
 
         ActionBar actionBar = getSupportActionBar();
@@ -302,73 +323,19 @@ public class RemoteActivity
         actionBar.setDisplayHomeAsUpEnabled(true);
     }
 
-    private void setToolbarTitle(Toolbar toolbar, int position) {
-        if (toolbar != null) {
-            switch (position) {
-                case 0:
-                    toolbar.setTitle(R.string.now_playing);
-                    break;
-                case 1:
-                    toolbar.setTitle(R.string.remote);
-                    break;
-                case 2:
-                    toolbar.setTitle(R.string.playlist);
-                    break;
-            }
-        }
+    private void setConnectionStatus(int message, int color) {
+        binding.defaultToolbar.setSubtitle(message);
+        binding.defaultToolbar.setSubtitleTextColor(MaterialColors.getColor(binding.defaultToolbar, color));
     }
 
-
-    // Default page change listener, that doesn't scroll images
-    ViewPager2.OnPageChangeCallback defaultOnPageChangeCallback = new ViewPager2.OnPageChangeCallback() {
-        @Override
-        public void onPageSelected(int position) {
-            setToolbarTitle(binding.defaultToolbar, position);
-        }
-    };
-
-    /**
-     * Sets or clear the image background
-     * @param url Image url
-     */
     private void setImageViewBackground(String url) {
-        if (url != null) {
+        if (TextUtils.isEmpty(url)) {
+            binding.backgroundImage.setImageDrawable(null);
+        } else {
             Point displaySize = new Point();
             getWindowManager().getDefaultDisplay().getSize(displaySize);
-
             UIUtils.loadImageIntoImageview(hostManager, url, binding.backgroundImage,
                     displaySize.x, displaySize.y / 2);
-
-            final int pixelsPerPage = displaySize.x / 4;
-
-            binding.backgroundImage.getViewTreeObserver()
-                                   .addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
-                @Override
-                public boolean onPreDraw() {
-                    binding.backgroundImage.getViewTreeObserver().removeOnPreDrawListener(this);
-                    // Position the image
-                    int offsetX =  (binding.pager.getCurrentItem() - 1) * pixelsPerPage;
-                    binding.backgroundImage.scrollTo(offsetX, 0);
-
-                    binding.pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
-                        @Override
-                        public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-                            int offsetX = (int) ((position - 1 + positionOffset) * pixelsPerPage);
-                            binding.backgroundImage.scrollTo(offsetX, 0);
-                        }
-
-                        @Override
-                        public void onPageSelected(int position) {
-                            setToolbarTitle(binding.defaultToolbar, position);
-                        }
-                    });
-
-                    return true;
-                }
-            });
-        } else {
-            binding.backgroundImage.setImageDrawable(null);
-            binding.pager.registerOnPageChangeCallback(defaultOnPageChangeCallback);
         }
     }
 
@@ -383,6 +350,7 @@ public class RemoteActivity
     public void onPlayerPlay(PlayerType.GetActivePlayersReturnType getActivePlayerResult,
                              PlayerType.PropertyValue getPropertiesResult,
                              ListType.ItemsAll getItemResult) {
+        setConnectionStatus(R.string.connected_to_xbmc, R.attr.kodiStatusConnected);
         String imageUrl = (TextUtils.isEmpty(getItemResult.fanart)) ?
                           getItemResult.thumbnail : getItemResult.fanart;
         if ((imageUrl != null) && !imageUrl.equals(lastImageUrl)) {
@@ -399,21 +367,30 @@ public class RemoteActivity
     }
 
     public void onPlayerStop() {
+        setConnectionStatus(R.string.connected_to_xbmc, R.attr.kodiStatusConnected);
+        clearBackground();
+    }
+
+    private void clearBackground() {
         if (lastImageUrl != null) {
             setImageViewBackground(null);
         }
         lastImageUrl = null;
     }
 
-    public void onPlayerNoResultsYet() { }
+    public void onPlayerNoResultsYet() {
+        setConnectionStatus(R.string.connecting, R.attr.kodiStatusConnecting);
+    }
 
     public void onPlayerConnectionError(int errorCode, String description) {
-        onPlayerStop();
+        setConnectionStatus(R.string.not_connected, R.attr.kodiStatusUnavailable);
+        clearBackground();
     }
 
     public void onSystemQuit() {
         UIUtils.showSnackbar(findViewById(android.R.id.content), R.string.xbmc_quit);
-        onPlayerStop();
+        setConnectionStatus(R.string.not_connected, R.attr.kodiStatusUnavailable);
+        clearBackground();
     }
 
     public void onInputRequested(String title, String type, String value) {

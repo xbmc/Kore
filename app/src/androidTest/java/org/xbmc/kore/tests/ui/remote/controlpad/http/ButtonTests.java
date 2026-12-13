@@ -26,18 +26,22 @@ import org.xbmc.kore.R;
 import org.xbmc.kore.host.HostInfo;
 import org.xbmc.kore.host.HostManager;
 import org.xbmc.kore.jsonrpc.method.Input;
+import org.xbmc.kore.jsonrpc.method.Player;
 import org.xbmc.kore.testhelpers.TestUtils;
 import org.xbmc.kore.testhelpers.Utils;
 import org.xbmc.kore.tests.ui.AbstractTestClass;
+import org.xbmc.kore.tests.ui.remote.RemoteTestRule;
+import org.xbmc.kore.testutils.tcpserver.handlers.jsonrpc.response.methods.Playlist;
 import org.xbmc.kore.ui.sections.remote.RemoteActivity;
 
-import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.longClick;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static org.junit.Assert.assertNull;
+import static org.xbmc.kore.testutils.TestUtils.createVideoItem;
 
 
 public class ButtonTests extends AbstractTestClass<RemoteActivity> {
+    @Rule
+    public RemoteTestRule remote = new RemoteTestRule();
+
     @Rule
     public ActivityTestRule<RemoteActivity> remoteActivityActivityTestRule =
             new ActivityTestRule<>(RemoteActivity.class);
@@ -59,73 +63,87 @@ public class ButtonTests extends AbstractTestClass<RemoteActivity> {
     }
 
     @Test
-    public void leftControlPadButtonTest() {
-        onView(withId(R.id.left)).perform(click());
+    public void twoFingerSwipeSeeksDuringPlayback() {
+        getPlaylistHandler().reset();
+        getPlaylistHandler().addItemToPlaylist(Playlist.playlistID.VIDEO, createVideoItem(0, 1), false);
+        getPlayerHandler().setPlaylists(getPlaylistHandler().getPlaylists());
+        getPlayerHandler().startPlay(Playlist.playlistID.VIDEO, 0);
+        remote.waitForPlayback(getActivity());
+        remote.seek(true);
+        remote.waitForSeek(Player.Seek.FORWARD);
+        remote.seek(false);
+        remote.waitForSeek(Player.Seek.BACKWARD);
+        assertNull(getInputHandler().getMethodName());
+    }
+
+    @Test
+    public void leftSwipeTest() {
+        remote.swipe(-1, 0);
 
         TestUtils.testHTTPEvent(Input.Left.METHOD_NAME, null);
     }
 
     @Test
-    public void rightControlPadButtonTest() {
-        onView(withId(R.id.right)).perform(click());
+    public void rightSwipeTest() {
+        remote.swipe(1, 0);
 
         TestUtils.testHTTPEvent(Input.Right.METHOD_NAME, null);
     }
 
     @Test
-    public void upControlPadButtonTest() {
-        onView(withId(R.id.up)).perform(click());
+    public void upSwipeTest() {
+        remote.swipe(0, -1);
 
         TestUtils.testHTTPEvent(Input.Up.METHOD_NAME, null);
     }
 
     @Test
-    public void downControlPadButtonTest() {
-        onView(withId(R.id.down)).perform(click());
+    public void downSwipeTest() {
+        remote.swipe(0, 1);
 
         TestUtils.testHTTPEvent(Input.Down.METHOD_NAME, null);
     }
 
     @Test
-    public void selectPadButtonTest() {
-        onView(withId(R.id.select)).perform(click());
+    public void tapSelectTest() {
+        remote.tap();
 
         TestUtils.testHTTPEvent(Input.Select.METHOD_NAME, null);
     }
 
     @Test
-    public void contextControlPadButtonTest() {
-        onView(withId(R.id.context)).perform(click());
+    public void contextTest() {
+        remote.contextMenu();
 
         TestUtils.testHTTPEvent(Input.ExecuteAction.METHOD_NAME, Input.ExecuteAction.CONTEXTMENU);
     }
 
     @Test
-    public void infoControlPadButtonTest() {
+    public void infoTest() {
         HostManager.getInstance(getActivity()).getHostInfo().setKodiVersionMajor(17);
 
-        onView(withId(R.id.info)).perform(click());
+        remote.click(R.string.info);
 
         TestUtils.testHTTPEvent(Input.ExecuteAction.METHOD_NAME, Input.ExecuteAction.INFO);
     }
 
     @Test
-    public void infoControlPadButtonLongClickTest() {
-        onView(withId(R.id.info)).perform(longClick());
+    public void infoLongClickTest() {
+        remote.holdInfo();
 
         TestUtils.testHTTPEvent(Input.ExecuteAction.METHOD_NAME, Input.ExecuteAction.PLAYERPROCESSINFO);
     }
 
     @Test
-    public void osdControlPadButtonTest() {
-        onView(withId(R.id.osd)).perform(click());
+    public void osdTest() {
+        remote.click(R.string.osd);
 
         TestUtils.testHTTPEvent(Input.ExecuteAction.METHOD_NAME, Input.ExecuteAction.OSD);
     }
 
     @Test
-    public void backControlPadButtonTest() {
-        onView(withId(R.id.back)).perform(click());
+    public void backTest() {
+        remote.click(R.string.back);
 
         TestUtils.testHTTPEvent(Input.Back.METHOD_NAME, null);
     }

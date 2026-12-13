@@ -17,9 +17,6 @@
 <resources>
     <dimen name="wizard_title">216dp</dimen>
 
-    <dimen name="control_pad_size">378dp</dimen>
-    <dimen name="remote_margin_bottom">16dp</dimen>
-
     <dimen name="remote_poster_width">110dp</dimen>
     <dimen name="remote_poster_height">162dp</dimen>
 

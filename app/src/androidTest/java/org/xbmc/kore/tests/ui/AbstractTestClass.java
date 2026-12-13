@@ -137,6 +137,7 @@ abstract public class AbstractTestClass<T extends AppCompatActivity> {
         if ( loaderIdlingResource != null )
             IdlingRegistry.getInstance().unregister(loaderIdlingResource);
 
+        inputHandler.reset();
         applicationHandler.reset();
         playerHandler.reset();
 

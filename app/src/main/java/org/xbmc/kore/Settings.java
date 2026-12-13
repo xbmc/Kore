@@ -68,7 +68,7 @@ public class Settings {
     public static final String DEFAULT_PREF_THEME_COLOR = THEME_COLOR_KORE;
 
     public static final String KEY_PREF_THEME_VARIANT = "pref_theme_variant";
-    public static final String DEFAULT_PREF_THEME_VARIANT = THEME_VARIANT_SYSTEM;
+    public static final String DEFAULT_PREF_THEME_VARIANT = THEME_VARIANT_DARK;
 
     // Switch to remote
     public static final String KEY_PREF_SWITCH_TO_REMOTE_AFTER_MEDIA_START = "pref_switch_to_remote_after_media_start";
@@ -158,7 +158,7 @@ public class Settings {
 
     // Vibrate on remote button press
     public static final String KEY_PREF_VIBRATE_REMOTE_BUTTONS = "pref_vibrate_remote_buttons";
-    public static final boolean DEFAULT_PREF_VIBRATE_REMOTE_BUTTONS = false;
+    public static final boolean DEFAULT_PREF_VIBRATE_REMOTE_BUTTONS = true;
 
     // Current host id
     public static final String KEY_PREF_CURRENT_HOST_ID = "current_host_id";

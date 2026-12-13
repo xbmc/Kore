@@ -42,7 +42,7 @@
         <SwitchPreferenceCompat
             android:key="pref_vibrate_remote_buttons"
             android:title="@string/vibrate_on_remote"
-            android:defaultValue="false"
+            android:defaultValue="true"
             app:singleLineTitle="false"/>
 
         <MultiSelectListPreference
@@ -69,7 +69,7 @@
             android:title="@string/theme_variant"
             android:entries="@array/theme_variants_array"
             android:entryValues="@array/theme_variants_values_array"
-            android:defaultValue="auto"
+            android:defaultValue="dark"
             app:singleLineTitle="false"/>
 
     </PreferenceCategory>

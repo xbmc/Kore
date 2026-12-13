@@ -29,14 +29,12 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
-import android.os.Vibrator;
 import android.text.Spannable;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.TextAppearanceSpan;
 import android.util.DisplayMetrics;
-import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewTreeObserver;
@@ -49,14 +47,12 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.core.widget.TextViewCompat;
-import androidx.preference.PreferenceManager;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.elevation.SurfaceColors;
 import com.google.android.material.snackbar.Snackbar;
 
 import org.xbmc.kore.R;
-import org.xbmc.kore.Settings;
 import org.xbmc.kore.databinding.ItemCastBinding;
 import org.xbmc.kore.host.HostInfo;
 import org.xbmc.kore.host.HostManager;
@@ -388,22 +384,6 @@ public class UIUtils {
     public static int changeColorAlpha(int color, int alpha)
     {
         return (alpha << 24) | (color & 0x00ffffff);
-    }
-
-    public static void handleVibration(Context context, View view) {
-        if(context == null) return;
-
-        Vibrator vibrator = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
-        if (!vibrator.hasVibrator()) return;
-
-        //Check if we should vibrate
-        boolean vibrateOnPress = PreferenceManager
-                .getDefaultSharedPreferences(context)
-                .getBoolean(Settings.KEY_PREF_VIBRATE_REMOTE_BUTTONS,
-                            Settings.DEFAULT_PREF_VIBRATE_REMOTE_BUTTONS);
-        if (vibrateOnPress) {
-            view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-        }
     }
 
     /**

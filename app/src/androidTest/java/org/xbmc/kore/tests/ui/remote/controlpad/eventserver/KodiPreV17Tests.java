@@ -25,21 +25,21 @@ import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Rule;
 import org.junit.Test;
-import org.xbmc.kore.R;
 import org.xbmc.kore.host.HostInfo;
 import org.xbmc.kore.jsonrpc.method.Input;
 import org.xbmc.kore.testhelpers.Utils;
 import org.xbmc.kore.tests.ui.AbstractTestClass;
+import org.xbmc.kore.tests.ui.remote.RemoteTestRule;
 import org.xbmc.kore.testutils.eventserver.MockEventServer;
 import org.xbmc.kore.ui.sections.remote.RemoteActivity;
 
-import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.longClick;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static junit.framework.Assert.assertTrue;
 
 public class KodiPreV17Tests extends AbstractTestClass<RemoteActivity> {
     private static MockEventServer mockEventServer;
+
+    @Rule
+    public RemoteTestRule remote = new RemoteTestRule();
 
     @Rule
     public ActivityTestRule<RemoteActivity> remoteActivityActivityTestRule =
@@ -79,8 +79,8 @@ public class KodiPreV17Tests extends AbstractTestClass<RemoteActivity> {
     }
 
     @Test
-    public void infoControlPadButtonLongClickTest() {
-        onView(withId(R.id.info)).perform(longClick());
+    public void infoLongClickTest() {
+        remote.holdInfo();
 
         String actionReceived = getInputHandler().getAction();
         assertTrue(actionReceived != null);

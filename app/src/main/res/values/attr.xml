@@ -28,11 +28,6 @@
     <!-- Icons -->
     <attr name="iconOverflow" format="reference" />
 
-    <!-- Square Grid Layout Widget -->
-    <declare-styleable name="SquareGridLayout">
-        <attr name="columnCount" format="integer"/>
-    </declare-styleable>
-
     <!-- Ranting Bar Widget -->
     <declare-styleable name="RatingBar">
         <attr name="backgroundColor" format="reference|color"/>

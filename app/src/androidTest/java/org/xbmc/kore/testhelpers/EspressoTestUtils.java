@@ -30,7 +30,6 @@ import androidx.test.espresso.ViewAction;
 import androidx.test.espresso.ViewInteraction;
 import androidx.test.espresso.contrib.RecyclerViewActions;
 
-import com.sothree.slidinguppanel.SlidingUpPanelLayout;
 
 import org.hamcrest.Matcher;
 import org.xbmc.kore.R;

@@ -33,19 +33,19 @@ import org.xbmc.kore.jsonrpc.method.Input;
 import org.xbmc.kore.testhelpers.TestUtils;
 import org.xbmc.kore.testhelpers.Utils;
 import org.xbmc.kore.tests.ui.AbstractTestClass;
+import org.xbmc.kore.tests.ui.remote.RemoteTestRule;
 import org.xbmc.kore.testutils.eventserver.EventPacket;
 import org.xbmc.kore.testutils.eventserver.EventPacketBUTTON;
 import org.xbmc.kore.testutils.eventserver.MockEventServer;
 import org.xbmc.kore.ui.sections.remote.RemoteActivity;
 
-import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.longClick;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static junit.framework.Assert.assertTrue;
 
 public class ButtonTests extends AbstractTestClass<RemoteActivity> {
     private static MockEventServer mockEventServer;
+
+    @Rule
+    public RemoteTestRule remote = new RemoteTestRule();
 
     @Rule
     public ActivityTestRule<RemoteActivity> remoteActivityActivityTestRule =
@@ -85,36 +85,36 @@ public class ButtonTests extends AbstractTestClass<RemoteActivity> {
     }
 
     @Test
-    public void leftControlPadButtonTest() {
-        onView(withId(R.id.left)).perform(click());
+    public void leftSwipeTest() {
+        remote.swipe(-1, 0);
 
         testRemoteButton(ButtonCodes.REMOTE_LEFT);
     }
 
     @Test
-    public void rightControlPadButtonTest() {
-        onView(withId(R.id.right)).perform(click());
+    public void rightSwipeTest() {
+        remote.swipe(1, 0);
 
         testRemoteButton(ButtonCodes.REMOTE_RIGHT);
     }
 
     @Test
-    public void upControlPadButtonTest() {
-        onView(withId(R.id.up)).perform(click());
+    public void upSwipeTest() {
+        remote.swipe(0, -1);
 
         testRemoteButton(ButtonCodes.REMOTE_UP);
     }
 
     @Test
-    public void downControlPadButtonTest() {
-        onView(withId(R.id.down)).perform(click());
+    public void downSwipeTest() {
+        remote.swipe(0, 1);
 
         testRemoteButton(ButtonCodes.REMOTE_DOWN);
     }
 
     @Test
-    public void selectPadButtonTest() {
-        onView(withId(R.id.select)).perform(click());
+    public void tapSelectTest() {
+        remote.tap();
 
         testRemoteButton(ButtonCodes.REMOTE_SELECT);
     }
@@ -122,38 +122,38 @@ public class ButtonTests extends AbstractTestClass<RemoteActivity> {
     //The following tests do not use the event server. They're included here
     //to make sure they still work when the event server is enabled.
     @Test
-    public void contextControlPadButtonTest() {
-        onView(withId(R.id.context)).perform(click());
+    public void contextTest() {
+        remote.contextMenu();
 
         TestUtils.testHTTPEvent(Input.ExecuteAction.METHOD_NAME, Input.ExecuteAction.CONTEXTMENU);
     }
 
     @Test
-    public void infoControlPadButtonTest() {
+    public void infoTest() {
         HostManager.getInstance(getActivity()).getHostInfo().setKodiVersionMajor(17);
 
-        onView(withId(R.id.info)).perform(click());
+        remote.click(R.string.info);
 
         TestUtils.testHTTPEvent(Input.ExecuteAction.METHOD_NAME, Input.ExecuteAction.INFO);
     }
 
     @Test
-    public void infoControlPadButtonLongClickTest() {
-        onView(withId(R.id.info)).perform(longClick());
+    public void infoLongClickTest() {
+        remote.holdInfo();
 
         TestUtils.testHTTPEvent(Input.ExecuteAction.METHOD_NAME, Input.ExecuteAction.PLAYERPROCESSINFO);
     }
 
     @Test
-    public void osdControlPadButtonTest() {
-        onView(withId(R.id.osd)).perform(click());
+    public void osdTest() {
+        remote.click(R.string.osd);
 
         TestUtils.testHTTPEvent(Input.ExecuteAction.METHOD_NAME, Input.ExecuteAction.OSD);
     }
 
     @Test
-    public void backControlPadButtonTest() {
-        onView(withId(R.id.back)).perform(click());
+    public void backTest() {
+        remote.click(R.string.back);
 
         TestUtils.testHTTPEvent(Input.Back.METHOD_NAME, null);
     }
