@@ -42,6 +42,7 @@ import org.xbmc.kore.testhelpers.Utils;
 import org.xbmc.kore.testutils.Database;
 import org.xbmc.kore.testutils.tcpserver.MockTcpServer;
 import org.xbmc.kore.testutils.tcpserver.handlers.AddonsHandler;
+import org.xbmc.kore.testutils.tcpserver.handlers.FilesHandler;
 import org.xbmc.kore.testutils.tcpserver.handlers.ApplicationHandler;
 import org.xbmc.kore.testutils.tcpserver.handlers.InputHandler;
 import org.xbmc.kore.testutils.tcpserver.handlers.JSONConnectionHandlerManager;
@@ -90,6 +91,7 @@ abstract public class AbstractTestClass<T extends AppCompatActivity> {
         manager.addHandler(applicationHandler);
         manager.addHandler(inputHandler);
         manager.addHandler(new AddonsHandler());
+        manager.addHandler(new FilesHandler());
         manager.addHandler(playlistHandler);
         manager.addHandler(new JSONRPCHandler());
         server = new MockTcpServer(manager);
