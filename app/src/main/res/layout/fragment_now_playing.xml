@@ -44,11 +44,13 @@
             android:paddingTop="@dimen/playing_page_margin_top"
             android:orientation="vertical">
 
-            <!-- Large rounded artwork (fanart, or the poster when there's no fanart) -->
+            <!-- Large rounded artwork (fanart, or the poster when there's no fanart). Shown by NowPlayingFragment
+                 once it has loaded, so there's no empty box when there's no art -->
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/art"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/playing_hero_art_height"
+                android:visibility="gone"
                 android:layout_marginBottom="@dimen/playing_card_spacing"
                 android:background="?attr/colorSurfaceContainerHigh"
                 android:contentDescription="@string/thumbnail"

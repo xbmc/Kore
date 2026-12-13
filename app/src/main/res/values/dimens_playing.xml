@@ -58,4 +58,6 @@
 
     <!-- Volume dialog -->
     <dimen name="playing_volume_dialog_inset">24dp</dimen>
+    <!-- The dialog window wraps its content, so give the slider room (M3 dialog minimum width) -->
+    <dimen name="playing_volume_dialog_min_width">280dp</dimen>
 </resources>

@@ -25,6 +25,8 @@
     <dimen name="info_hero_content_top">168dp</dimen>
     <!-- Title starts below the art: info_hero_poster_overlap + kore_spacing_m -->
     <dimen name="info_hero_title_top">84dp</dimen>
+    <!-- Without art the hero is collapsed: the poster and title start this far below the app bar -->
+    <dimen name="info_no_hero_content_top">@dimen/kore_spacing_s</dimen>
 
     <!-- Poster sizes (portrait 2:3 and square) -->
     <dimen name="info_hero_poster_width">112dp</dimen>

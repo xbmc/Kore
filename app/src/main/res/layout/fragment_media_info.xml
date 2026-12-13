@@ -173,65 +173,75 @@
                             android:visibility="gone"
                             app:icon="@drawable/ic_round_play_arrow_24" />
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/info_action_pin"
-                            style="@style/Widget.Kore.Info.Button.Action"
-                            android:layout_width="@dimen/kore_icon_button_size"
-                            android:layout_height="@dimen/kore_icon_button_size"
-                            android:layout_marginEnd="@dimen/info_action_spacing"
-                            android:contentDescription="@string/pinned_status"
-                            android:visibility="gone"
-                            app:icon="@drawable/ic_round_bookmark_24" />
+                        <!-- AbstractInfoFragment moves these below the play button when its label doesn't fit
+                             beside them (narrow screens, long translations) -->
+                        <LinearLayout
+                            android:id="@+id/info_actions_secondary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/info_action_enable"
-                            style="@style/Widget.Kore.Info.Button.Action"
-                            android:layout_width="@dimen/kore_icon_button_size"
-                            android:layout_height="@dimen/kore_icon_button_size"
-                            android:layout_marginEnd="@dimen/info_action_spacing"
-                            android:contentDescription="@string/enabled_status"
-                            android:visibility="gone"
-                            app:icon="@drawable/ic_round_check_box_24" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/info_action_pin"
+                                style="@style/Widget.Kore.Info.Button.Action"
+                                android:layout_width="@dimen/kore_icon_button_size"
+                                android:layout_height="@dimen/kore_icon_button_size"
+                                android:layout_marginEnd="@dimen/info_action_spacing"
+                                android:contentDescription="@string/pinned_status"
+                                android:visibility="gone"
+                                app:icon="@drawable/ic_round_bookmark_24" />
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/info_action_watched"
-                            style="@style/Widget.Kore.Info.Button.Action"
-                            android:layout_width="@dimen/kore_icon_button_size"
-                            android:layout_height="@dimen/kore_icon_button_size"
-                            android:layout_marginEnd="@dimen/info_action_spacing"
-                            android:contentDescription="@string/watched_status"
-                            android:visibility="gone"
-                            app:icon="@drawable/ic_round_check_box_24" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/info_action_enable"
+                                style="@style/Widget.Kore.Info.Button.Action"
+                                android:layout_width="@dimen/kore_icon_button_size"
+                                android:layout_height="@dimen/kore_icon_button_size"
+                                android:layout_marginEnd="@dimen/info_action_spacing"
+                                android:contentDescription="@string/enabled_status"
+                                android:visibility="gone"
+                                app:icon="@drawable/ic_round_check_box_24" />
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/info_action_download"
-                            style="@style/Widget.Kore.Info.Button.Action"
-                            android:layout_width="@dimen/kore_icon_button_size"
-                            android:layout_height="@dimen/kore_icon_button_size"
-                            android:layout_marginEnd="@dimen/info_action_spacing"
-                            android:contentDescription="@string/download_action"
-                            android:visibility="gone"
-                            app:icon="@drawable/ic_round_download_24" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/info_action_watched"
+                                style="@style/Widget.Kore.Info.Button.Action"
+                                android:layout_width="@dimen/kore_icon_button_size"
+                                android:layout_height="@dimen/kore_icon_button_size"
+                                android:layout_marginEnd="@dimen/info_action_spacing"
+                                android:contentDescription="@string/watched_status"
+                                android:visibility="gone"
+                                app:icon="@drawable/ic_round_check_box_24" />
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/info_action_stream"
-                            style="@style/Widget.Kore.Info.Button.Action"
-                            android:layout_width="@dimen/kore_icon_button_size"
-                            android:layout_height="@dimen/kore_icon_button_size"
-                            android:layout_marginEnd="@dimen/info_action_spacing"
-                            android:checkable="false"
-                            android:contentDescription="@string/stream_action"
-                            android:visibility="gone"
-                            app:icon="@drawable/ic_round_cast_connected_24" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/info_action_download"
+                                style="@style/Widget.Kore.Info.Button.Action"
+                                android:layout_width="@dimen/kore_icon_button_size"
+                                android:layout_height="@dimen/kore_icon_button_size"
+                                android:layout_marginEnd="@dimen/info_action_spacing"
+                                android:contentDescription="@string/download_action"
+                                android:visibility="gone"
+                                app:icon="@drawable/ic_round_download_24" />
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/info_action_queue"
-                            style="@style/Widget.Kore.Info.Button.Action"
-                            android:layout_width="@dimen/kore_icon_button_size"
-                            android:layout_height="@dimen/kore_icon_button_size"
-                            android:contentDescription="@string/queue_action"
-                            android:visibility="gone"
-                            app:icon="@drawable/ic_round_queue_24" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/info_action_stream"
+                                style="@style/Widget.Kore.Info.Button.Action"
+                                android:layout_width="@dimen/kore_icon_button_size"
+                                android:layout_height="@dimen/kore_icon_button_size"
+                                android:layout_marginEnd="@dimen/info_action_spacing"
+                                android:checkable="false"
+                                android:contentDescription="@string/stream_action"
+                                android:visibility="gone"
+                                app:icon="@drawable/ic_round_cast_connected_24" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/info_action_queue"
+                                style="@style/Widget.Kore.Info.Button.Action"
+                                android:layout_width="@dimen/kore_icon_button_size"
+                                android:layout_height="@dimen/kore_icon_button_size"
+                                android:contentDescription="@string/queue_action"
+                                android:visibility="gone"
+                                app:icon="@drawable/ic_round_queue_24" />
+                        </LinearLayout>
 
                     </LinearLayout>
 

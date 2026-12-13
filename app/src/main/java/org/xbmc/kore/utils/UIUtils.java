@@ -172,6 +172,33 @@ public class UIUtils {
         }
     }
 
+    /**
+     * Loads an image into an imageview, reporting whether it could be loaded. An empty url is reported as an
+     * error without trying to load it. The view must be measured or the size given, as with
+     * {@link #loadImageIntoImageview(HostManager, String, ImageView, int, int)}.
+     * @param callback Called on the main thread once the image is loaded, or couldn't be
+     */
+    public static void loadImageIntoImageview(HostManager hostManager,
+                                              String imageUrl, ImageView imageView,
+                                              int imageWidth, int imageHeight,
+                                              @NonNull com.squareup.picasso.Callback callback) {
+        if (TextUtils.isEmpty(imageUrl)) {
+            hostManager.getPicasso().cancelRequest(imageView);
+            imageView.setImageDrawable(null);
+            callback.onError(null);
+            return;
+        }
+
+        com.squareup.picasso.RequestCreator request =
+                hostManager.getPicasso().load(hostManager.getHostInfo().getImageUrl(imageUrl));
+        if ((imageWidth) > 0 && (imageHeight > 0)) {
+            request = request.resize(imageWidth, imageHeight);
+        } else {
+            request = request.fit();
+        }
+        request.centerCrop().into(imageView, callback);
+    }
+
     private static TypedArray characterAvatarColors = null;
 //    private static Random randomGenerator = new Random();
 
@@ -480,7 +507,9 @@ public class UIUtils {
     public static void applyBottomSystemBarInsetAsPadding(View view, boolean growHeight) {
         final int insetTypes = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
         final int initialBottom = view.getPaddingBottom();
-        final int initialHeight = view.getLayoutParams().height;
+        // Only read when needed: a fragment's root view has no layout params yet when it's restored (e.g. the
+        // remote page after a rotation)
+        final int initialHeight = growHeight ? view.getLayoutParams().height : 0;
         if (growHeight && initialHeight < 0) {
             throw new IllegalArgumentException("View must have a fixed layout height to grow it");
         }

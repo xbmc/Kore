@@ -17,6 +17,10 @@ package org.xbmc.kore.tests.screenshots;
 import static androidx.test.espresso.Espresso.onIdle;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
+import static androidx.test.espresso.action.ViewActions.replaceText;
+import static androidx.test.espresso.action.ViewActions.typeText;
+import static androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom;
 import static androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
@@ -32,17 +36,27 @@ import android.app.Activity;
 import android.app.Instrumentation;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.graphics.Bitmap;
 import android.os.SystemClock;
 import android.util.Log;
 import android.view.View;
+import android.widget.AutoCompleteTextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.widget.NestedScrollView;
 import androidx.preference.PreferenceManager;
+import androidx.test.espresso.UiController;
+import androidx.test.espresso.ViewAction;
 import androidx.test.espresso.contrib.RecyclerViewActions;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.rule.ActivityTestRule;
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry;
+import androidx.test.runner.lifecycle.Stage;
 
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+
+import org.hamcrest.Matcher;
 import org.junit.Test;
 import org.junit.Rule;
 import org.junit.rules.TestName;
@@ -53,6 +67,7 @@ import org.xbmc.kore.testhelpers.Utils;
 import org.xbmc.kore.testhelpers.action.ViewActions;
 import org.xbmc.kore.tests.ui.AbstractTestClass;
 import org.xbmc.kore.testutils.tcpserver.handlers.jsonrpc.response.methods.Playlist;
+import org.xbmc.kore.ui.generic.VolumeControllerDialogFragmentListener;
 import org.xbmc.kore.ui.sections.addon.AddonsActivity;
 import org.xbmc.kore.ui.sections.audio.MusicActivity;
 import org.xbmc.kore.ui.sections.favourites.FavouritesActivity;
@@ -70,6 +85,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -180,7 +196,10 @@ public class ScreenshotTest extends AbstractTestClass<RemoteActivity> {
             waitForView(R.id.media_title);
         });
         shoot("tvshow_episode_list", () -> {
-            onView(withId(R.id.seasons_list)).perform(ViewActions.nestedScrollTo(), click());
+            // nestedScrollTo only brings the seasons into the scroll view, whose bottom is behind the collapsed now
+            // playing panel, so the click could land on the panel. Scroll them to the top of the page instead
+            onView(withId(R.id.seasons_title)).perform(scrollToTop());
+            onView(withId(R.id.seasons_list)).perform(click());
             waitForView(R.id.list);
         });
         finish(tvShows);
@@ -248,6 +267,47 @@ public class ScreenshotTest extends AbstractTestClass<RemoteActivity> {
                             .commitNow()));
         finish(wizard);
 
+        // Additional states, appended so the numbering of the screens above stays stable
+        Activity moviesStates = start(MoviesActivity.class);
+        shoot("now_playing_panel_expanded", () -> {
+            waitForView(R.id.list);
+            waitForView(R.id.now_playing_panel);
+            setNowPlayingPanelState(moviesStates, BottomSheetBehavior.STATE_EXPANDED);
+        });
+        step("collapse now playing panel",
+             () -> setNowPlayingPanelState(moviesStates, BottomSheetBehavior.STATE_COLLAPSED));
+        shoot("movies_search_keyboard", () -> {
+            EspressoTestUtils.clickMenuItem(moviesStates, moviesStates.getString(R.string.action_search),
+                                            R.id.action_search);
+            // No closeSoftKeyboard: the keyboard stays open over the results
+            onView(isAssignableFrom(AutoCompleteTextView.class)).perform(click(), typeText("the"));
+        });
+        shoot("movies_search_empty", () -> onView(isAssignableFrom(AutoCompleteTextView.class))
+                .perform(replaceText("zzzzzzzz"), closeSoftKeyboard()));
+        finish(moviesStates);
+
+        // The dialog dismisses itself after two seconds, so capture it without the usual settle delay
+        shoot("volume_dialog", () -> onMain(
+                () -> new VolumeControllerDialogFragmentListener()
+                        .show(((AppCompatActivity) currentActivity()).getSupportFragmentManager(),
+                              VolumeControllerDialogFragmentListener.class.getName())), 500);
+        step("wait for volume dialog dismissal", () -> SystemClock.sleep(2500));
+
+        // Remote tabs in landscape
+        step("rotate to landscape", () -> onMain(
+                () -> currentActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE)));
+        shoot("remote_remote_landscape", () -> {
+            SystemClock.sleep(1000);
+            openRemoteTab(R.string.remote);
+        });
+        shoot("remote_now_playing_landscape", () -> openRemoteTab(R.string.now_playing));
+        shoot("remote_queue_landscape", () -> {
+            openRemoteTab(R.string.playlist);
+            waitForView(R.id.playlist_item_title);
+        });
+        step("restore orientation", () -> onMain(
+                () -> currentActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED)));
+
         assertTrue("Screens that could not be captured: " + failures, failures.isEmpty());
     }
 
@@ -257,10 +317,23 @@ public class ScreenshotTest extends AbstractTestClass<RemoteActivity> {
 
     /** Runs the step and saves a screenshot, recording a failure instead of aborting the remaining screens */
     private void shoot(String name, Step step) {
+        shoot(name, step, -1);
+    }
+
+    /**
+     * Like {@link #shoot(String, Step)}, waiting the given time instead of the usual {@link #settle()}, for
+     * transient UI. A negative delay settles as usual
+     */
+    private void shoot(String name, Step step, long delayMillis) {
         int number = ++shot;
         try {
             step.run();
-            settle();
+            if (delayMillis < 0) {
+                settle();
+            } else {
+                InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+                SystemClock.sleep(delayMillis);
+            }
             Bitmap bitmap = InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();
             File file = new File(outputDir, String.format("%02d_%s.png", number, name));
             try (FileOutputStream out = new FileOutputStream(file)) {
@@ -305,12 +378,50 @@ public class ScreenshotTest extends AbstractTestClass<RemoteActivity> {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(runnable);
     }
 
+    /** The resumed activity, which may be a new instance after a configuration change */
+    private static Activity currentActivity() {
+        Collection<Activity> resumed =
+                ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED);
+        return resumed.iterator().next();
+    }
+
+    private static void setNowPlayingPanelState(Activity activity, int state) {
+        onMain(() -> BottomSheetBehavior.from(activity.findViewById(R.id.now_playing_panel)).setState(state));
+    }
+
     private static void openRemoteTab(int title) {
         onView(allOf(isDescendantOfA(withId(R.id.remote_tabs)), withText(title))).perform(click());
     }
 
     private static void waitForView(int id) {
         onView(isRoot()).perform(ViewActions.waitForView(id, View::isShown, 10000));
+    }
+
+    /** Scrolls the enclosing NestedScrollView so that the view is at its top */
+    private static ViewAction scrollToTop() {
+        return new ViewAction() {
+            @Override
+            public Matcher<View> getConstraints() {
+                return isDescendantOfA(isAssignableFrom(NestedScrollView.class));
+            }
+
+            @Override
+            public String getDescription() {
+                return "scroll the enclosing NestedScrollView so the view is at its top";
+            }
+
+            @Override
+            public void perform(UiController uiController, View view) {
+                View parent = (View) view.getParent();
+                while (!(parent instanceof NestedScrollView)) parent = (View) parent.getParent();
+                NestedScrollView scrollView = (NestedScrollView) parent;
+                int[] viewLocation = new int[2], scrollViewLocation = new int[2];
+                view.getLocationInWindow(viewLocation);
+                scrollView.getLocationInWindow(scrollViewLocation);
+                scrollView.scrollBy(0, viewLocation[1] - scrollViewLocation[1]);
+                uiController.loopMainThreadUntilIdle();
+            }
+        };
     }
 
     private static void clickFirstListItem() {

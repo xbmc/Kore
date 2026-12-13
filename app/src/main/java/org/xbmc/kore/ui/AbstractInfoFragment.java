@@ -37,6 +37,7 @@ import android.view.View;
 import android.view.ViewAnimationUtils;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
+import android.widget.LinearLayout;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -200,6 +201,8 @@ abstract public class AbstractInfoFragment
 
         boolean hasButtons = setupInfoActionsBar();
         binding.infoActionsBar.setVisibility((hasButtons || hasPlay) ? View.VISIBLE : View.GONE);
+        binding.infoActionsBar.addOnLayoutChangeListener(
+                (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> v.post(this::arrangeInfoActions));
         setupActionTooltips();
 
         /* Fade and parallax the hero art when scroll changes */
@@ -223,6 +226,73 @@ abstract public class AbstractInfoFragment
     private void setupEdgeToEdge() {
         binding.mediaPanel.setClipToPadding(false);
         UIUtils.applyBottomSystemBarInsetAsPadding(binding.mediaPanel);
+    }
+
+    /**
+     * Lays the play button and the icon buttons out in one row, or, if the play button's label wouldn't fit beside
+     * the icon buttons (narrow screen, long translation), the play button full width with the icon buttons below
+     * it. The icon buttons' row has the same width either way, so the decision doesn't depend on the current
+     * arrangement.
+     */
+    private void arrangeInfoActions() {
+        if (binding == null) return;
+        LinearLayout bar = binding.infoActionsBar;
+        MaterialButton play = binding.infoActionPlay;
+        LinearLayout secondary = binding.infoActionsSecondary;
+        if (bar.getWidth() == 0) return;
+
+        boolean hasPlay = play.getVisibility() == View.VISIBLE;
+        boolean hasSecondary = false;
+        for (int i = 0; i < secondary.getChildCount(); i++) {
+            if (secondary.getChildAt(i).getVisibility() == View.VISIBLE) {
+                hasSecondary = true;
+                break;
+            }
+        }
+        int spacing = getResources().getDimensionPixelSize(R.dimen.info_action_spacing);
+
+        boolean stacked = false;
+        if (hasPlay && hasSecondary) {
+            int available = bar.getWidth() - bar.getPaddingStart() - bar.getPaddingEnd()
+                            - secondary.getWidth() - spacing;
+            int iconWidth = (play.getIcon() == null) ? 0 : play.getIconSize() + play.getIconPadding();
+            int required = (int)Math.ceil(play.getPaint().measureText(play.getText().toString()))
+                           + iconWidth + play.getPaddingStart() + play.getPaddingEnd();
+            stacked = required > available;
+        }
+
+        int orientation = stacked ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL;
+        if (bar.getOrientation() == orientation) return;
+
+        bar.setOrientation(orientation);
+        LinearLayout.LayoutParams playLayoutParams = (LinearLayout.LayoutParams) play.getLayoutParams();
+        playLayoutParams.width = stacked ? ViewGroup.LayoutParams.MATCH_PARENT : 0;
+        playLayoutParams.weight = stacked ? 0 : 1;
+        playLayoutParams.setMarginEnd(stacked ? 0 : spacing);
+        play.setLayoutParams(playLayoutParams);
+        LinearLayout.LayoutParams secondaryLayoutParams = (LinearLayout.LayoutParams) secondary.getLayoutParams();
+        secondaryLayoutParams.topMargin = stacked ? getResources().getDimensionPixelSize(R.dimen.kore_spacing_m) : 0;
+        secondary.setLayoutParams(secondaryLayoutParams);
+    }
+
+    /**
+     * Shows the fanart hero with the poster overlapping its bottom, or collapses it so that the poster and title
+     * start just below the app bar
+     */
+    private void setHeroArtShown(boolean shown) {
+        if (binding == null) return;
+        boolean isShown = binding.infoHero.getVisibility() == View.VISIBLE;
+        if (shown == isShown) return;
+
+        Resources resources = getResources();
+        binding.infoHero.setVisibility(shown ? View.VISIBLE : View.GONE);
+        ViewGroup.MarginLayoutParams groupLayoutParams =
+                (ViewGroup.MarginLayoutParams) binding.mediaPanelGroup.getLayoutParams();
+        groupLayoutParams.topMargin = resources.getDimensionPixelSize(
+                shown ? R.dimen.info_hero_content_top : R.dimen.info_no_hero_content_top);
+        binding.mediaPanelGroup.setLayoutParams(groupLayoutParams);
+        binding.infoTitleGuideline.setGuidelineBegin(
+                shown ? resources.getDimensionPixelSize(R.dimen.info_hero_title_top) : 0);
     }
 
     /**
@@ -599,12 +669,25 @@ abstract public class AbstractInfoFragment
                                              binding.poster, posterWidth, posterHeight);
 
         int artHeight = resources.getDimensionPixelOffset(R.dimen.info_hero_art_height);
-        int artWidth = binding.mediaArt.getWidth(); // displayMetrics.widthPixels;
+        // The hero may be collapsed (no art on a previous load), so don't rely on it being measured
+        int artWidth = binding.mediaArt.getWidth();
+        if (artWidth == 0) artWidth = binding.getRoot().getWidth();
+        if (artWidth == 0) artWidth = displayMetrics.widthPixels;
 
-        UIUtils.loadImageIntoImageview(hostManager,
-                                       TextUtils.isEmpty(dataHolder.getFanArtUrl()) ?
-                                       dataHolder.getPosterUrl() : dataHolder.getFanArtUrl(),
-                                       binding.mediaArt, artWidth, artHeight);
+        String heroArtUrl = TextUtils.isEmpty(dataHolder.getFanArtUrl()) ?
+                            dataHolder.getPosterUrl() : dataHolder.getFanArtUrl();
+        // Without art the hero would be an empty band above the poster: collapse it, so the poster and title
+        // start just below the app bar. No art at all is known now (before the enter transition starts); an image
+        // that fails to load collapses the hero once the load fails
+        if (TextUtils.isEmpty(heroArtUrl)) setHeroArtShown(false);
+        UIUtils.loadImageIntoImageview(hostManager, heroArtUrl, binding.mediaArt, artWidth, artHeight,
+                                       new com.squareup.picasso.Callback() {
+                                           @Override
+                                           public void onSuccess() { setHeroArtShown(true); }
+
+                                           @Override
+                                           public void onError(Exception e) { setHeroArtShown(false); }
+                                       });
 
         if (!TextUtils.isEmpty(dataHolder.getSearchTerms())) {
             binding.poster.setOnClickListener(v -> Utils.launchWebSearchForTerms(requireContext(), dataHolder.getSearchTerms()));

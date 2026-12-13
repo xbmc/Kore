@@ -115,6 +115,8 @@ public class NowPlayingFragment extends Fragment
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
+        shownHeroArt = null;
+        heroArtLoaded = false;
     }
 
     @Override
@@ -323,33 +325,53 @@ public class NowPlayingFragment extends Fragment
         DisplayMetrics displayMetrics = new DisplayMetrics();
         requireActivity().getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
 
-        int artHeight = resources.getDimensionPixelOffset(R.dimen.info_art_height),
-                artWidth = binding.art.getWidth(); // displayMetrics.widthPixels;
-        if (!TextUtils.isEmpty(art)) {
-            binding.poster.setVisibility(View.VISIBLE);
-            int posterWidth = resources.getDimensionPixelOffset(R.dimen.info_poster_width);
-            int posterHeight = resources.getDimensionPixelOffset(R.dimen.info_poster_height);
+        int artHeight = resources.getDimensionPixelOffset(R.dimen.playing_hero_art_height),
+                artWidth = binding.art.getWidth();
+        // The art may be hidden (no art for the previous item), so don't rely on it being measured
+        if (artWidth == 0) artWidth = binding.mediaPanel.getWidth();
+        if (artWidth == 0) artWidth = displayMetrics.widthPixels;
 
-            // If not video, change aspect ration of poster to a square
-            boolean isVideo = (getItemResult.type.equals(ListType.ItemsAll.TYPE_MOVIE)) ||
-                              (getItemResult.type.equals(ListType.ItemsAll.TYPE_EPISODE));
-            if (!isVideo) {
-                posterHeight = posterWidth;
-            }
-            ViewGroup.LayoutParams layoutParams = binding.poster.getLayoutParams();
-            if (layoutParams.height != posterHeight) {
-                layoutParams.height = posterHeight;
-                binding.poster.setLayoutParams(layoutParams);
-            }
+        // Large artwork above the player card: the fanart, or the poster if there's no fanart. If neither loads,
+        // the artwork is hidden instead of leaving an empty box, and the poster (or its character avatar) shows in
+        // the player card
+        final String heroArt = TextUtils.isEmpty(art) ? poster : art;
+        final boolean heroIsPoster = TextUtils.isEmpty(art);
+        int posterWidth = resources.getDimensionPixelOffset(R.dimen.info_poster_width);
+        int posterHeight = resources.getDimensionPixelOffset(R.dimen.info_poster_height);
+        // If not video, change aspect ration of poster to a square
+        boolean isVideo = (getItemResult.type.equals(ListType.ItemsAll.TYPE_MOVIE)) ||
+                          (getItemResult.type.equals(ListType.ItemsAll.TYPE_EPISODE));
+        if (!isVideo) {
+            posterHeight = posterWidth;
+        }
+        ViewGroup.LayoutParams layoutParams = binding.poster.getLayoutParams();
+        if (layoutParams.height != posterHeight) {
+            layoutParams.height = posterHeight;
+            binding.poster.setLayoutParams(layoutParams);
+        }
 
+        if (!TextUtils.equals(heroArt, shownHeroArt)) {
+            // Only reload when the item changes: this is called on every player update
+            shownHeroArt = heroArt;
+            heroArtLoaded = false;
             UIUtils.loadImageWithCharacterAvatar(getActivity(), hostManager,
                                                  poster, title,
                                                  binding.poster, posterWidth, posterHeight);
-            UIUtils.loadImageIntoImageview(hostManager, art, binding.art, artWidth, artHeight);
-        } else {
-            // No fanart, just present the poster
-            binding.poster.setVisibility(View.GONE);
-            UIUtils.loadImageWithCharacterAvatar(getActivity(), hostManager, poster, title, binding.art, artWidth, artHeight);
+            updateArtVisibility(heroIsPoster);
+            UIUtils.loadImageIntoImageview(hostManager, heroArt, binding.art, artWidth, artHeight,
+                                           new com.squareup.picasso.Callback() {
+                                               @Override
+                                               public void onSuccess() {
+                                                   heroArtLoaded = true;
+                                                   updateArtVisibility(heroIsPoster);
+                                               }
+
+                                               @Override
+                                               public void onError(Exception e) {
+                                                   heroArtLoaded = false;
+                                                   updateArtVisibility(heroIsPoster);
+                                               }
+                                           });
         }
 
         if (getPropertiesResult.type.equals(PlayerType.PropertyValue.TYPE_VIDEO) &&
@@ -373,6 +395,20 @@ public class NowPlayingFragment extends Fragment
         binding.progressInfo.stopUpdating();
     }
 
+    /** Url of the large artwork being shown (or loaded), and whether it could be loaded */
+    private String shownHeroArt = null;
+    private boolean heroArtLoaded = false;
+
+    /**
+     * Shows the large artwork only if it loaded, and the poster in the player card unless the artwork already is
+     * the poster
+     */
+    private void updateArtVisibility(boolean heroIsPoster) {
+        if (binding == null) return;
+        binding.art.setVisibility(heroArtLoaded ? View.VISIBLE : View.GONE);
+        binding.poster.setVisibility((heroArtLoaded && heroIsPoster) ? View.GONE : View.VISIBLE);
+    }
+
     private int shortAnimationDuration = -1;
 
     /**
@@ -390,7 +426,7 @@ public class NowPlayingFragment extends Fragment
         } else if (panelResId == R.id.media_panel && binding.mediaPanel.getVisibility() != View.VISIBLE) {
             UIUtils.fadeOutView(binding.includeInfoPanel.infoPanel, shortAnimationDuration, 0);
             UIUtils.fadeInView(binding.mediaPanel, shortAnimationDuration, shortAnimationDuration);
-            binding.art.setVisibility(View.VISIBLE);
+            binding.art.setVisibility(heroArtLoaded ? View.VISIBLE : View.GONE);
         }
     }
 

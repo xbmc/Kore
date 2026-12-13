@@ -7,6 +7,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:minWidth="@dimen/playing_volume_dialog_min_width"
     android:paddingTop="@dimen/kore_spacing_l"
     android:paddingBottom="@dimen/kore_spacing_l"
     android:paddingStart="@dimen/kore_spacing_s"

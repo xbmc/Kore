@@ -16,6 +16,7 @@
 
 package org.xbmc.kore.testutils.tcpserver.handlers;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import org.xbmc.kore.jsonrpc.type.GlobalType;
@@ -225,11 +226,14 @@ public class PlayerHandler extends ConnectionHandler {
         return mediaItem.getType();
     }
 
+    /**
+     * Same player ids as Kodi, which match the ids of the audio, video and picture playlists
+     */
     private int getPlayerId() {
         switch (playerType) {
-            case PlayerType.GetActivePlayersReturnType.VIDEO:
-                return 0;
             case PlayerType.GetActivePlayersReturnType.AUDIO:
+                return 0;
+            case PlayerType.GetActivePlayersReturnType.VIDEO:
                 return 1;
             case PlayerType.GetActivePlayersReturnType.PICTURE:
                 return 2;
@@ -250,7 +254,12 @@ public class PlayerHandler extends ConnectionHandler {
             playerProperties.addPercentage((elapsedTime * 100 ) / mediaItem.getDuration());
         }
 
-        playerProperties.addPosition(elapsedTime);
+        // Position of the current item in the playlist, -1 if not playing from a playlist (as Kodi does)
+        int position = -1;
+        if (playlists != null && activePlaylistId.ordinal() < playlists.size()) {
+            position = playlists.get(activePlaylistId.ordinal()).getPlaylistIndex();
+        }
+        playerProperties.addPosition(position);
         playerProperties.addTime(0, 0, elapsedTime, 767);
 
         playerProperties.addShuffled(shuffled);
@@ -315,10 +324,11 @@ public class PlayerHandler extends ConnectionHandler {
     }
 
     private JsonResponse handleOpen(int methodId, ObjectNode jsonRequest) {
-        int playlistId = jsonRequest.get("params").get("item").get("playlistid").asInt();
-        int playlistIndex = jsonRequest.get("params").get("item").get("position").asInt();
-
-        startPlay(Playlist.playlistID.values()[playlistId], playlistIndex);
+        JsonNode item = jsonRequest.get("params").get("item");
+        // Only playlist items are played. Library items (e.g. {"movieid": 1}) are just acknowledged
+        if (item.has("playlistid") && item.has("position")) {
+            startPlay(Playlist.playlistID.values()[item.get("playlistid").asInt()], item.get("position").asInt());
+        }
 
         return new Player.Open(methodId);
     }

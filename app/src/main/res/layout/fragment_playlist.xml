@@ -33,11 +33,13 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Empty state / connection messages -->
+    <!-- Empty state / connection messages. Height constrained so that on short pages (phones in landscape) it
+         stays below the playlists bar instead of spilling over it -->
     <LinearLayout
         android:id="@+id/playing_queue_message"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        app:layout_constrainedHeight="true"
         android:gravity="center_horizontal"
         android:orientation="vertical"
         android:visibility="gone"
