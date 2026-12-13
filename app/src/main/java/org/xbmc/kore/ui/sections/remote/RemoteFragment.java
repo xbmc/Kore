@@ -23,6 +23,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -128,8 +129,17 @@ public class RemoteFragment extends Fragment
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // The pager extends behind the navigation bar, keep the remote (and its bottom button bar) above it
-        UIUtils.applyBottomSystemBarInsetAsPadding(view);
+        // The pager extends behind the transparent navigation bar, keep the remote and its buttons above it
+        ViewGroup.LayoutParams buttonBarParams = binding.sectionsButtonBar.getLayoutParams();
+        if (binding.sectionsButtonBar.getOrientation() == LinearLayout.HORIZONTAL && buttonBarParams.height > 0) {
+            // Portrait: the bottom button bar grows by the inset and pads its buttons above the navigation bar, so
+            // its background extends behind the navigation bar while the buttons and the touchpad (constrained
+            // above the bar) keep their position and size
+            UIUtils.applyBottomSystemBarInsetAsPadding(binding.sectionsButtonBar, true);
+        } else {
+            // Landscape: the button bar runs along the side, keep the whole layout above the navigation bar
+            UIUtils.applyBottomSystemBarInsetAsPadding(view);
+        }
 
         // Setup view
         RemotePad.bind(binding.remote, this);

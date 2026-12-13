@@ -466,12 +466,33 @@ public class UIUtils {
      * The insets are not consumed.
      */
     public static void applyBottomSystemBarInsetAsPadding(View view) {
+        applyBottomSystemBarInsetAsPadding(view, false);
+    }
+
+    /**
+     * Like {@link #applyBottomSystemBarInsetAsPadding(View)}, optionally also growing the view's fixed layout
+     * height by the inset. Use it on a fixed height bar anchored to the bottom of a layout that extends behind the
+     * navigation bar: the bar's background then extends behind the navigation bar while its content keeps its
+     * size and position.
+     * @param view View to pad
+     * @param growHeight Whether to also add the inset to the view's layout height, which must be a fixed size
+     */
+    public static void applyBottomSystemBarInsetAsPadding(View view, boolean growHeight) {
         final int insetTypes = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
         final int initialBottom = view.getPaddingBottom();
+        final int initialHeight = view.getLayoutParams().height;
+        if (growHeight && initialHeight < 0) {
+            throw new IllegalArgumentException("View must have a fixed layout height to grow it");
+        }
         ViewCompat.setOnApplyWindowInsetsListener(view, (v, windowInsets) -> {
-            int bottom = initialBottom + windowInsets.getInsets(insetTypes).bottom;
-            if (v.getPaddingBottom() != bottom) {
-                v.setPaddingRelative(v.getPaddingStart(), v.getPaddingTop(), v.getPaddingEnd(), bottom);
+            int inset = windowInsets.getInsets(insetTypes).bottom;
+            if (v.getPaddingBottom() != initialBottom + inset) {
+                v.setPaddingRelative(v.getPaddingStart(), v.getPaddingTop(), v.getPaddingEnd(), initialBottom + inset);
+            }
+            ViewGroup.LayoutParams lp = v.getLayoutParams();
+            if (growHeight && lp.height != initialHeight + inset) {
+                lp.height = initialHeight + inset;
+                v.setLayoutParams(lp);
             }
             return windowInsets;
         });

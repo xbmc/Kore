@@ -112,10 +112,9 @@ public class RemoteActivity
         binding = ActivityRemoteBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Set activity to full screen and protect the top app bar and the content from the top/bottom insets
+        // Set activity to full screen and protect the top app bar and the content from the system bar insets. The
+        // navigation bar stays transparent, as set up by BaseActivity (UIUtils.setupEdgeToEdge)
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-        getWindow().setNavigationBarColor(MaterialColors.getColor(binding.remoteContent,
-                com.google.android.material.R.attr.colorSurfaceContainerLowest));
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.remoteContent, (v, windowInsets) -> {
             Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() |
@@ -132,7 +131,8 @@ public class RemoteActivity
         });
 
         // The pager extends behind the navigation bar: each page applies the bottom inset itself (the now playing
-        // and queue pages scroll behind it, the remote keeps its button bar above it). The navigation drawer pads
+        // and queue pages scroll behind it, the remote keeps its buttons above it, with its portrait button bar's
+        // background extended behind it). The navigation drawer pads
         // its own sheet (NavigationDrawerFragment)
 
         // Set up the drawer.
