@@ -545,6 +545,8 @@ public class MediaFileListFragment extends AbstractListFragment {
                 final FileLocation loc = (FileLocation) v.getTag();
                 // Only directories, and not the ".." parent entry
                 if (loc == null || !loc.isDirectory || loc.file == null || "..".equals(loc.title)) return false;
+                // Kodi filters a recursive directory by the playlist media type; FILES has no matching filter
+                if (mediaType.equalsIgnoreCase(Files.Media.FILES)) return false;
                 final PopupMenu popupMenu = new PopupMenu(requireContext(), v);
                 popupMenu.getMenu().add(R.string.queue_file);
                 popupMenu.setOnMenuItemClickListener(item -> {
