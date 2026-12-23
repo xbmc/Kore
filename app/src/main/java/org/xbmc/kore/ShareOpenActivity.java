@@ -49,6 +49,18 @@ public class ShareOpenActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // If we were relaunched from Recents or recreated by the system, the intent is the
+        // original (stale) share intent. Handling it would replay the old link and override
+        // whatever is currently playing, so just open the remote instead.
+        if ((getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0
+            || savedInstanceState != null) {
+            LogUtils.LOGD(TAG, "Ignoring stale share intent (relaunched from history or restored): "
+                               + getIntent());
+            startActivity(new Intent(this, RemoteActivity.class));
+            finish();
+            return;
+        }
+
         handleStartIntent(getIntent());
     }
 
