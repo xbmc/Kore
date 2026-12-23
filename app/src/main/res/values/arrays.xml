@@ -186,4 +186,30 @@
         <item>plugin.video.piped</item>
     </string-array>
 
+    <!-- Constants for the Start screen setting in preferences -->
+    <string-array name="start_screen_entries">
+        <item>@string/remote</item>
+        <item>@string/now_playing</item>
+        <item>@string/playlist</item>
+        <item>@string/files</item>
+        <item>@string/movies</item>
+        <item>@string/tv_shows</item>
+        <item>@string/music</item>
+        <item>@string/pvr</item>
+        <item>@string/favourites</item>
+        <item>@string/addons</item>
+    </string-array>
+    <string-array translatable="false" name="start_screen_values">
+        <item>remote</item>
+        <item>now_playing</item>
+        <item>playlist</item>
+        <item>files</item>
+        <item>movies</item>
+        <item>tvshows</item>
+        <item>music</item>
+        <item>pvr</item>
+        <item>favourites</item>
+        <item>addons</item>
+    </string-array>
+
 </resources>

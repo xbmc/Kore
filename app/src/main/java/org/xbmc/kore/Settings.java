@@ -272,4 +272,21 @@ public class Settings {
                 }
         }
     }
+
+    /** What the app opens with when started from the launcher */
+    public static final String KEY_PREF_START_SCREEN = "pref_start_screen";
+    public static final String START_REMOTE = "remote";
+    public static final String START_NOW_PLAYING = "now_playing";
+    public static final String START_PLAYLIST = "playlist";
+    public static final String START_FILES = "files";
+    public static final String START_MOVIES = "movies";
+    public static final String START_TVSHOWS = "tvshows";
+    public static final String START_MUSIC = "music";
+    public static final String START_PVR = "pvr";
+    public static final String START_FAVOURITES = "favourites";
+    public static final String START_ADDONS = "addons";
+
+    public static String getStartScreen(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getString(KEY_PREF_START_SCREEN, START_REMOTE);
+    }
 }
