@@ -221,6 +221,14 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent" />
+
+            <!-- Shown instead of the control pad if chosen in the settings -->
+            <androidx.compose.ui.platform.ComposeView
+                android:id="@+id/remote_touchpad"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="12dp"
+                android:visibility="gone" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </LinearLayout>

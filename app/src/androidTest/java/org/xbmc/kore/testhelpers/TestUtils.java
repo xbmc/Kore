@@ -35,7 +35,7 @@ public class TestUtils {
         InputHandler inputHandler = getInputHandler();
         assertTrue(inputHandler != null);
 
-        // The transport runs on its own executor, which Espresso does not wait for
+        // The transport runs on its own executor, outside Compose and Espresso idleness.
         long deadline = SystemClock.uptimeMillis() + 2000;
         while (inputHandler.getMethodName() == null && SystemClock.uptimeMillis() < deadline)
             SystemClock.sleep(10);

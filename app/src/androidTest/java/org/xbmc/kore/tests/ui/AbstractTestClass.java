@@ -110,7 +110,7 @@ abstract public class AbstractTestClass<T extends AppCompatActivity> {
             throw new IllegalStateException("Create the ActivityTestRule with launchActivity = false");
 
         // An expanded notification shade (e.g. left open by an edge swipe) takes window focus from the activity,
-        // which makes Espresso ignore all input
+        // which makes Espresso and the Compose touchpad ignore all input
         InstrumentationRegistry.getInstrumentation().getUiAutomation()
                                .executeShellCommand("cmd statusbar collapse").close();
 

@@ -160,6 +160,10 @@ public class Settings {
     public static final String KEY_PREF_VIBRATE_REMOTE_BUTTONS = "pref_vibrate_remote_buttons";
     public static final boolean DEFAULT_PREF_VIBRATE_REMOTE_BUTTONS = false;
 
+    // Use a touchpad on the remote, instead of the button pad
+    public static final String KEY_PREF_REMOTE_TOUCHPAD = "pref_remote_touchpad";
+    public static final boolean DEFAULT_PREF_REMOTE_TOUCHPAD = false;
+
     // Current host id
     public static final String KEY_PREF_CURRENT_HOST_ID = "current_host_id";
     public static final int DEFAULT_PREF_CURRENT_HOST_ID = -1;

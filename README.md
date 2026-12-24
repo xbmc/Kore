@@ -14,6 +14,19 @@ GitHub repository for the [Kore][1] Android app.
 
 Kore is the official remote for [Kodi](http://kodi.tv/), and aims to be a simple and easy to use remote.
 
+## Swipe remote
+
+The remote can use a touchpad instead of the button pad. Turn on **Swipe remote** in
+Settings to use it.
+
+Tap to select and hold to open the Kodi context menu. Drag in any direction to move
+through items. A faster drag crosses more items per unit of distance, up to the
+command rate limit. Drag to an edge and hold to repeat. Lift to stop. During seekable
+playback, swipe horizontally with two fingers for one small skip. Hold Info to open
+Kodi's player details.
+
+Horizontal drags navigate Kodi, so use the tabs above the pad for Now playing and
+Queue. The touchpad exposes four directional actions to accessibility services.
 
 ## Building
 

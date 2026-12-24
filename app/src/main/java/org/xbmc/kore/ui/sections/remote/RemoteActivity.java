@@ -191,6 +191,12 @@ public class RemoteActivity
         hostConnectionObserver.refreshWhatsPlaying();
         hostConnectionObserver.refreshPlaylists();
 
+        // A horizontal drag on the touchpad navigates Kodi, so it can't also move the pager. The tabs still do
+        boolean useTouchpad = PreferenceManager
+                .getDefaultSharedPreferences(this)
+                .getBoolean(Settings.KEY_PREF_REMOTE_TOUCHPAD, Settings.DEFAULT_PREF_REMOTE_TOUCHPAD);
+        binding.pager.setUserInputEnabled(!useTouchpad);
+
         // Check whether we should keep the remote activity above the lockscreen
         boolean keepAboveLockscreen = PreferenceManager
             .getDefaultSharedPreferences(this)

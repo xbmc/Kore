@@ -827,6 +827,7 @@ public class HostConnectionObserver
         String[] propertiesToGet = new String[] {
                 // Check is something more is needed
                 PlayerType.PropertyName.SPEED,
+                PlayerType.PropertyName.CANSEEK,
                 PlayerType.PropertyName.PERCENTAGE,
                 PlayerType.PropertyName.POSITION,
                 PlayerType.PropertyName.TIME,
@@ -990,6 +991,7 @@ public class HostConnectionObserver
     private boolean getPropertiesResultChanged(PlayerType.PropertyValue getPropertiesResult) {
         return (hostState.lastGetPropertiesResult == null) ||
                (hostState.lastGetPropertiesResult.speed != getPropertiesResult.speed) ||
+               (hostState.lastGetPropertiesResult.canseek != getPropertiesResult.canseek) ||
                (hostState.lastGetPropertiesResult.shuffled != getPropertiesResult.shuffled) ||
                (!hostState.lastGetPropertiesResult.repeat.equals(getPropertiesResult.repeat));
     }

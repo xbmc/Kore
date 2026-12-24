@@ -43,6 +43,14 @@
             app:singleLineTitle="false"/>
 
         <SwitchPreferenceCompat
+            android:key="pref_remote_touchpad"
+            android:icon="@drawable/settings_ic_round_touch_app_24"
+            android:title="@string/use_remote_touchpad"
+            android:summary="@string/use_remote_touchpad_summary"
+            android:defaultValue="false"
+            app:singleLineTitle="false"/>
+
+        <SwitchPreferenceCompat
             android:key="pref_vibrate_remote_buttons"
             android:icon="@drawable/settings_ic_round_vibration_24"
             android:title="@string/vibrate_on_remote"

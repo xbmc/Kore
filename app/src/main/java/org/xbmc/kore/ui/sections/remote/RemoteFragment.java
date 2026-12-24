@@ -44,9 +44,9 @@ import org.xbmc.kore.jsonrpc.ApiCallback;
 import org.xbmc.kore.jsonrpc.ApiMethod;
 import org.xbmc.kore.jsonrpc.method.GUI;
 import org.xbmc.kore.jsonrpc.method.Input;
+import org.xbmc.kore.jsonrpc.method.Player;
 import org.xbmc.kore.jsonrpc.type.ListType;
 import org.xbmc.kore.jsonrpc.type.PlayerType;
-import org.xbmc.kore.ui.widgets.ControlPad;
 import org.xbmc.kore.utils.LogUtils;
 import org.xbmc.kore.utils.UIUtils;
 import org.xbmc.kore.utils.Utils;
@@ -61,7 +61,7 @@ import java.util.Set;
 public class RemoteFragment extends Fragment
         implements HostConnectionObserver.PlayerEventsObserver,
                    HostConnectionObserver.ApplicationEventsObserver,
-                   ControlPad.OnPadButtonsListener {
+                   RemotePad.Listener {
     private static final String TAG = LogUtils.makeLogTag(RemoteFragment.class);
 
     /**
@@ -100,11 +100,8 @@ public class RemoteFragment extends Fragment
             new PacketBUTTON(ButtonCodes.MAP_REMOTE, ButtonCodes.REMOTE_SELECT, false, true,
                              true, (short)0, (byte)0);
 
-    private final ApiMethod<String> downButtonAction = new Input.Down();
-    private final ApiMethod<String> leftButtonAction = new Input.Left();
-    private final ApiMethod<String> upButtonAction = new Input.Up();
-    private final ApiMethod<String> rightButtonAction = new Input.Right();
-    private final ApiMethod<String> selectButtonAction = new Input.Select();
+    private boolean useTouchpad = false;
+    private int seekablePlayerId = -1;
     private final ApiMethod<String> backButtonAction = new Input.Back();
     private final ApiMethod<String> infoButtonAction = new Input.ExecuteAction(Input.ExecuteAction.INFO);
     private final ApiMethod<String> contextButtonAction = new Input.ExecuteAction(Input.ExecuteAction.CONTEXTMENU);
@@ -137,7 +134,7 @@ public class RemoteFragment extends Fragment
         ViewGroup.LayoutParams buttonBarParams = binding.sectionsButtonBar.getLayoutParams();
         if (binding.sectionsButtonBar.getOrientation() == LinearLayout.HORIZONTAL && buttonBarParams.height > 0) {
             // Portrait: the bottom button bar grows by the inset and pads its buttons above the navigation bar, so
-            // its background extends behind the navigation bar while the buttons and the control pad (constrained
+            // its background extends behind the navigation bar while the buttons and the remote (constrained
             // above the bar) stay above it
             UIUtils.applyBottomSystemBarInsetAsPadding(binding.sectionsButtonBar, true);
         } else {
@@ -190,10 +187,25 @@ public class RemoteFragment extends Fragment
     @Override
     public void onStart() {
         super.onStart();
+        setupRemoteControls();
         hostConnectionObserver.registerPlayerObserver(this);
         hostConnectionObserver.registerApplicationObserver(this);
         if (eventServerConnection == null)
             eventServerConnection = createEventServerConnection();
+    }
+
+    /**
+     * Shows the button pad or the touchpad, as chosen in the settings. Checked every time the remote is shown because
+     * the setting may have changed in the meantime
+     */
+    private void setupRemoteControls() {
+        useTouchpad = PreferenceManager
+                .getDefaultSharedPreferences(requireContext())
+                .getBoolean(Settings.KEY_PREF_REMOTE_TOUCHPAD, Settings.DEFAULT_PREF_REMOTE_TOUCHPAD);
+        if (useTouchpad && binding.remoteTouchpad.getVisibility() != View.VISIBLE)
+            RemotePad.bind(binding.remoteTouchpad, this);
+        binding.remoteTouchpad.setVisibility(useTouchpad ? View.VISIBLE : View.GONE);
+        binding.remote.setVisibility(useTouchpad ? View.GONE : View.VISIBLE);
     }
 
     @Override
@@ -258,6 +270,9 @@ public class RemoteFragment extends Fragment
     public void onPlayerStop() {
         stopNowPlayingInfo();
         showPlayer(false);
+        // Give the touchpad all the free space in portrait
+        if (useTouchpad && getResources().getConfiguration().orientation != Configuration.ORIENTATION_LANDSCAPE)
+            binding.includeInfoPanel.infoPanel.setVisibility(View.GONE);
         // The toolbar already identifies the active host
         binding.includeInfoPanel.infoTitle.setText(R.string.nothing_playing);
         binding.includeInfoPanel.infoMessage.setText(null);
@@ -278,6 +293,7 @@ public class RemoteFragment extends Fragment
     }
 
     public void onPlayerNoResultsYet() {
+        seekablePlayerId = -1;
         // Initialize info panel
         showPlayer(false);
         HostInfo hostInfo = hostManager.getHostInfo();
@@ -313,6 +329,7 @@ public class RemoteFragment extends Fragment
         String title, underTitle, thumbnailUrl;
 
         showPlayer(true);
+        seekablePlayerId = getPropertiesResult.canseek ? getActivePlayerResult.playerid : -1;
         switch (getItemResult.type) {
             case ListType.ItemsAll.TYPE_MOVIE:
                 title = getItemResult.title;
@@ -377,6 +394,7 @@ public class RemoteFragment extends Fragment
      * Cleans up anything left when stop playing
      */
     private void stopNowPlayingInfo() {
+        seekablePlayerId = -1;
         // Just stop the seek bar handler callbacks
         binding.progressInfo.stopUpdating();
         binding.sectionsButtonBar.setVisibility(View.VISIBLE);
@@ -392,11 +410,20 @@ public class RemoteFragment extends Fragment
     }
 
     @Override
+    public boolean seek(boolean forward) {
+        if (seekablePlayerId < 0) return false;
+        new Player.Seek(seekablePlayerId, forward ? Player.Seek.FORWARD : Player.Seek.BACKWARD)
+                .execute(hostManager.getConnection(), null, null);
+        return true;
+    }
+
+    // Each step needs a distinct JSON-RPC id when several steps are in flight.
+    @Override
     public void leftButtonClicked() {
         if (eventServerConnection != null) {
             eventServerConnection.sendPacket(leftButtonPacket);
         } else {
-            leftButtonAction.execute(hostManager.getConnection(), defaultActionCallback, callbackHandler);
+            new Input.Left().execute(hostManager.getConnection(), defaultActionCallback, callbackHandler);
         }
     }
 
@@ -405,7 +432,7 @@ public class RemoteFragment extends Fragment
         if (eventServerConnection != null) {
             eventServerConnection.sendPacket(rightButtonPacket);
         } else {
-            rightButtonAction.execute(hostManager.getConnection(), defaultActionCallback, callbackHandler);
+            new Input.Right().execute(hostManager.getConnection(), defaultActionCallback, callbackHandler);
         }
     }
 
@@ -414,7 +441,7 @@ public class RemoteFragment extends Fragment
         if (eventServerConnection != null) {
             eventServerConnection.sendPacket(upButtonPacket);
         } else {
-            upButtonAction.execute(hostManager.getConnection(), defaultActionCallback, callbackHandler);
+            new Input.Up().execute(hostManager.getConnection(), defaultActionCallback, callbackHandler);
         }
     }
 
@@ -423,7 +450,7 @@ public class RemoteFragment extends Fragment
         if (eventServerConnection != null) {
             eventServerConnection.sendPacket(downButtonPacket);
         } else {
-            downButtonAction.execute(hostManager.getConnection(), defaultActionCallback, callbackHandler);
+            new Input.Down().execute(hostManager.getConnection(), defaultActionCallback, callbackHandler);
         }
     }
 
@@ -432,7 +459,7 @@ public class RemoteFragment extends Fragment
         if (eventServerConnection != null) {
             eventServerConnection.sendPacket(selectButtonPack);
         } else {
-            selectButtonAction.execute(hostManager.getConnection(), defaultActionCallback, callbackHandler);
+            new Input.Select().execute(hostManager.getConnection(), defaultActionCallback, callbackHandler);
         }
     }
 

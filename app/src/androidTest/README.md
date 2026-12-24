@@ -60,3 +60,7 @@ for Gradle runs). The test is skipped unless the runner argument
 `screenshots=true` is given, which `-PscreenshotTests` sets, so a whole-suite
 `am instrument` run reports it as skipped; add
 `-e notPackage org.xbmc.kore.tests.screenshots` to leave it out entirely.
+
+The gesture recognition tests run locally without a device.
+
+    ./gradlew testDebugUnitTest --tests '*RemoteGestureTest'

@@ -30,6 +30,7 @@ import androidx.preference.PreferenceManager;
 import androidx.test.rule.ActivityTestRule;
 
 import org.xbmc.kore.R;
+import org.xbmc.kore.Settings;
 import org.xbmc.kore.host.HostInfo;
 import org.xbmc.kore.host.HostManager;
 import org.xbmc.kore.provider.MediaProvider;
@@ -103,6 +104,11 @@ public class Utils {
         SharedPreferences.Editor editor = prefs.edit();
         editor.putBoolean(HostFragmentManualConfiguration.HOST_USE_EVENT_SERVER, use);
         editor.commit();
+    }
+
+    public static void setUseTouchpadPreference(Context context, boolean use) {
+        PreferenceManager.getDefaultSharedPreferences(context)
+                         .edit().putBoolean(Settings.KEY_PREF_REMOTE_TOUCHPAD, use).commit();
     }
 
     public static void setupMediaProvider(Context context) {

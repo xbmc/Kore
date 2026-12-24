@@ -147,6 +147,10 @@ public class Player {
             ((ObjectNode) getResultNode(TYPE.OBJECT)).put(SPEED, value);
         }
 
+        public void addCanSeek(boolean value) {
+            ((ObjectNode) getResultNode(TYPE.OBJECT)).put(PlayerType.PropertyName.CANSEEK, value);
+        }
+
         public void addPercentage(int value) {
             ((ObjectNode) getResultNode(TYPE.OBJECT)).put(PERCENTAGE, value);
         }
