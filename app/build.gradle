@@ -10,7 +10,7 @@ def getVersionName = { ->
 }
 
 android {
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId "org.xbmc.kore"
@@ -19,6 +19,13 @@ android {
         versionCode 33
         versionName = getVersionName()
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        // The screenshot capture is opt-in: -PscreenshotTests runs only it, otherwise it is excluded
+        if (project.hasProperty('screenshotTests')) {
+            testInstrumentationRunnerArgument 'package', 'org.xbmc.kore.tests.screenshots'
+            testInstrumentationRunnerArgument 'screenshots', 'true'
+        } else {
+            testInstrumentationRunnerArgument 'notPackage', 'org.xbmc.kore.tests.screenshots'
+        }
 
         def supportedLocales = ["en",
                 "af-za", "ast", "be-by", "bg", "ca", "cs", "da-dk", "de",
@@ -50,6 +57,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+        }
         release {
             if (System.getenv("KODI_ANDROID_STORE_FILE") != null) {
                 signingConfig signingConfigs.release
@@ -61,7 +71,13 @@ android {
     }
 
     buildFeatures {
+        buildConfig true
         viewBinding true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     packagingOptions {
@@ -130,7 +146,7 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
     androidTestImplementation 'androidx.test.espresso:espresso-contrib:3.5.1'
     androidTestImplementation 'androidx.legacy:legacy-support-v13:1.0.0'
-    androidTestImplementation 'org.hamcrest:hamcrest-library:2.2'
+    androidTestImplementation('org.hamcrest:hamcrest-library') { version { strictly '1.3' } }
     androidTestImplementation 'junit:junit:4.13.2'
     androidTestUtil 'androidx.test:orchestrator:1.4.2'
 
@@ -141,12 +157,12 @@ dependencies {
 }
 
 def adb = android.getAdbExecutable().toString()
+def debugAppId = android.defaultConfig.applicationId + android.buildTypes.debug.applicationIdSuffix
 afterEvaluate {
     tasks.register('grantAnimationPermissionDev', Exec) {
         dependsOn installDebug
         doFirst {
-            println("Executing: $adb shell pm grant $android.defaultConfig.applicationId android.permission.SET_ANIMATION_SCALE")
-            commandLine "$adb shell pm grant $android.defaultConfig.applicationId android.permission.SET_ANIMATION_SCALE".split(' ')
+            commandLine adb, 'shell', 'pm', 'grant', debugAppId, 'android.permission.SET_ANIMATION_SCALE'
         }
     }
     tasks.each { task ->
