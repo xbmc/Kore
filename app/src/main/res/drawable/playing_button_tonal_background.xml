@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Tonal (colorSecondaryContainer) M3 icon button container: a 40dp circle centred in the view, so the view
+    can stay a 48dp (or larger) touch target
+-->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/playing_ripple_on_secondary_container">
+    <item android:id="@android:id/mask"
+        android:width="@dimen/playing_icon_button_container"
+        android:height="@dimen/playing_icon_button_container"
+        android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="?attr/colorSecondaryContainer" />
+        </shape>
+    </item>
+    <item
+        android:width="@dimen/playing_icon_button_container"
+        android:height="@dimen/playing_icon_button_container"
+        android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="?attr/colorSecondaryContainer" />
+        </shape>
+    </item>
+</ripple>

@@ -15,18 +15,24 @@
    limitations under the License.
 -->
 
-<merge
-    xmlns:tools="http://schemas.android.com/tools"
+<!-- Rounded artwork banner shown above the welcome headline. The grey artwork is multiplied with the
+     container colour, so it follows the theme colours in light and dark -->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:android="http://schemas.android.com/apk/res/android">
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/wizard_title"
-        android:background="?attr/colorWizardTitleBackground"/>
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/wizard_title"
+    android:layout_marginBottom="@dimen/kore_spacing_xl"
+    android:importantForAccessibility="noHideDescendants"
+    style="@style/Widget.Kore.Hosts.WizardHero">
+
     <ImageView
         android:layout_width="match_parent"
-        android:layout_height="@dimen/wizard_title"
+        android:layout_height="match_parent"
         android:src="@drawable/drawer_image"
         android:scaleType="centerCrop"
+        app:tint="?attr/colorSecondaryContainer"
+        app:tintMode="multiply"
         tools:ignore="ContentDescription" />
-</merge>
+</com.google.android.material.card.MaterialCardView>

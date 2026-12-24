@@ -26,15 +26,23 @@ import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.app.TaskStackBuilder;
 import androidx.core.content.ContextCompat;
+import androidx.fragment.app.DialogFragment;
 import androidx.preference.ListPreference;
+import androidx.preference.MultiSelectListPreference;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceGroup;
 import androidx.preference.TwoStatePreference;
+import androidx.recyclerview.widget.RecyclerView;
 
 import org.xbmc.kore.BuildConfig;
 import org.xbmc.kore.R;
@@ -47,7 +55,9 @@ import org.xbmc.kore.utils.UIUtils;
 import org.xbmc.kore.utils.Utils;
 
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -57,6 +67,7 @@ public class SettingsFragment extends PreferenceFragmentCompat
         implements SharedPreferences.OnSharedPreferenceChangeListener {
 
     private static final String TAG = LogUtils.makeLogTag(SettingsFragment.class);
+    private static final String PREFERENCE_DIALOG_TAG = "settings-preference-dialog";
 
     private int hostId;
     private final ActivityResultLauncher<String> phonePermissionLauncher =
@@ -70,10 +81,20 @@ public class SettingsFragment extends PreferenceFragmentCompat
             });
 
     @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        // Set the settings preference theme (grouped rows, M3 switches) before PreferenceFragmentCompat applies
+        // it and inflates the preferences. Done here and not in the activity so that it also applies when the
+        // fragment is restored inside the activity's onCreate
+        requireContext().getTheme().applyStyle(R.style.ThemeOverlay_Kore_Settings, true);
+        super.onCreate(savedInstanceState);
+    }
+
+    @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
 
         // Load the preferences from an XML resource
         setPreferencesFromResource(R.xml.preferences, null);
+        applyGroupedRowLayouts(getPreferenceScreen());
 
         // Get the preference for side menu items and change its Id to include the current host
         Preference sideMenuItems = findPreference(Settings.KEY_PREF_NAV_DRAWER_ITEMS);
@@ -120,6 +141,77 @@ public class SettingsFragment extends PreferenceFragmentCompat
         }
 
         setupPreferences();
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        // Rows are grouped in tonal containers, no dividers
+        setDivider(null);
+
+        // Side margins for the groups, and let the list scroll edge-to-edge behind the navigation bar
+        RecyclerView list = getListView();
+        int margin = getResources().getDimensionPixelSize(R.dimen.kore_screen_margin);
+        list.setPadding(margin, list.getPaddingTop(), margin,
+                        getResources().getDimensionPixelSize(R.dimen.settings_list_padding_bottom));
+        // SettingsActivity uses the default insets handling (UIUtils.applyDefaultWindowInsets), which pads
+        // fragment_container for the side insets and the IME and leaves the navigation bar to this list
+        list.setClipToPadding(false);
+        UIUtils.applyBottomSystemBarInsetAsPadding(list);
+    }
+
+    /**
+     * Show list and multi-select list preferences in Material 3 dialogs. Same flow as
+     * {@link PreferenceFragmentCompat#onDisplayPreferenceDialog(Preference)}, which is used for other types
+     */
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onDisplayPreferenceDialog(@NonNull Preference preference) {
+        if (getParentFragmentManager().findFragmentByTag(PREFERENCE_DIALOG_TAG) != null) return;
+
+        DialogFragment dialog;
+        if (preference instanceof ListPreference) {
+            dialog = SettingsPreferenceDialogs.ListDialog.newInstance(preference.getKey());
+        } else if (preference instanceof MultiSelectListPreference) {
+            dialog = SettingsPreferenceDialogs.MultiSelectListDialog.newInstance(preference.getKey());
+        } else {
+            super.onDisplayPreferenceDialog(preference);
+            return;
+        }
+        // The preference dialogs find their preference through the target fragment
+        dialog.setTargetFragment(this, 0);
+        dialog.show(getParentFragmentManager(), PREFERENCE_DIALOG_TAG);
+    }
+
+    /**
+     * Gives the visible preferences of each category the row layout for their position in the group
+     * (first, middle, last or only), so that each category is drawn as one rounded tonal container
+     */
+    private void applyGroupedRowLayouts(PreferenceGroup group) {
+        List<Preference> rows = new ArrayList<>();
+        for (int i = 0; i < group.getPreferenceCount(); i++) {
+            Preference preference = group.getPreference(i);
+            if (preference instanceof PreferenceCategory) {
+                setRowLayouts(rows);
+                rows.clear();
+                applyGroupedRowLayouts((PreferenceCategory) preference);
+            } else if (preference.isVisible()) {
+                rows.add(preference);
+            }
+        }
+        setRowLayouts(rows);
+    }
+
+    private static void setRowLayouts(List<Preference> rows) {
+        int count = rows.size();
+        for (int i = 0; i < count; i++) {
+            int layout;
+            if (count == 1) layout = R.layout.settings_preference_single;
+            else if (i == 0) layout = R.layout.settings_preference_top;
+            else if (i == count - 1) layout = R.layout.settings_preference_bottom;
+            else layout = R.layout.settings_preference_middle;
+            rows.get(i).setLayoutResource(layout);
+        }
     }
 
     @Override

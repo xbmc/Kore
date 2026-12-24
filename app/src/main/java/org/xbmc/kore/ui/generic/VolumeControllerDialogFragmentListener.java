@@ -16,6 +16,7 @@ import androidx.appcompat.app.AppCompatDialogFragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.preference.PreferenceManager;
 
+import org.xbmc.kore.R;
 import org.xbmc.kore.Settings;
 import org.xbmc.kore.databinding.VolumeControllerDialogBinding;
 import org.xbmc.kore.host.HostConnectionObserver;
@@ -69,6 +70,13 @@ public class VolumeControllerDialogFragmentListener extends AppCompatDialogFragm
             }
         }
     };
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // M3 dialog container (extra large corners, colorSurfaceContainerHigh)
+        setStyle(STYLE_NORMAL, R.style.ThemeOverlay_Kore_Playing_VolumeDialog);
+    }
 
     @Override
     public void onResume() {
@@ -137,6 +145,15 @@ public class VolumeControllerDialogFragmentListener extends AppCompatDialogFragm
                                                               defaultIntActionCallback, callbackHandler);
                 });
         binding.vcdVolumeLevelIndicator.setVolumeBarTouchTrackerListener(this);
+
+        binding.playingVolumeDown.setOnClickListener(v -> onVolumeStepClicked(GlobalType.IncrementDecrement.DECREMENT));
+        binding.playingVolumeUp.setOnClickListener(v -> onVolumeStepClicked(GlobalType.IncrementDecrement.INCREMENT));
+    }
+
+    private void onVolumeStepClicked(String step) {
+        cancelDismissDialog();
+        new Application.SetVolume(step).execute(hostManager.getConnection(), defaultIntActionCallback, callbackHandler);
+        delayedDismissDialog();
     }
 
     @Override

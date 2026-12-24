@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Queue row: rounded ripple, and a colorSecondaryContainer rounded highlight when the row is activated
+    (the ListView's checked item, i.e. the item currently playing)
+-->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/kore_corner_medium" />
+            <solid android:color="?attr/colorSurface" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/kore_corner_medium" />
+            <solid android:color="@color/playing_queue_item_fill" />
+        </shape>
+    </item>
+</ripple>

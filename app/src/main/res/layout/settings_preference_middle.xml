@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Middle row of a settings category group. SettingsFragment assigns the row layouts by position -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/settings_row_gap"
+    android:minHeight="@dimen/settings_row_min_height"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:baselineAligned="false"
+    android:paddingStart="@dimen/kore_list_item_padding_horizontal"
+    android:paddingEnd="@dimen/kore_list_item_padding_horizontal"
+    android:paddingTop="@dimen/settings_row_padding_vertical"
+    android:paddingBottom="@dimen/settings_row_padding_vertical"
+    android:background="@drawable/settings_preference_background_middle">
+
+    <include layout="@layout/settings_preference_content" />
+
+</LinearLayout>

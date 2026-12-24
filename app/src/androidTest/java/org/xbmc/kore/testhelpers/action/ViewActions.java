@@ -26,7 +26,9 @@ import androidx.test.espresso.util.HumanReadables;
 import androidx.test.espresso.util.TreeIterables;
 import androidx.viewpager2.widget.ViewPager2;
 
+import android.os.SystemClock;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.SeekBar;
 
 import org.hamcrest.Description;
@@ -149,7 +151,9 @@ public final class ViewActions {
                         MotionEvents.sendDown(uiController, startPos,
                                               Press.PINPOINT.describePrecision());
 
-                while(seekBar.getProgress() < progress) {
+                // Bounded, so a seek bar that does not respond fails the test instead of hanging it
+                float end = seekBarPos[0] + view.getWidth();
+                while(seekBar.getProgress() < progress && startPos[0] < end) {
                     startPos[0]++;
                     MotionEvents.sendMovement(uiController, downResultHolder.down, startPos);
                     uiController.loopMainThreadForAtLeast(10);
@@ -190,10 +194,36 @@ public final class ViewActions {
                 for(int i = 0; i < tabLayout.getTabCount(); i++) {
                     if (expectedTitle.contentEquals(tabLayout.getTabAt(i).getText())) {
                         tabLayout.getTabAt(i).select();
+                        waitForViewPagersToSettle(uiController, view.getRootView());
                         return;
                     }
                 }
             }
         };
+    }
+
+    /**
+     * Selecting a tab smooth scrolls the connected ViewPager2, which Espresso does not wait for.
+     * Loops the main thread until no ViewPager2 below root is scrolling, for at most 5 seconds.
+     */
+    private static void waitForViewPagersToSettle(UiController uiController, View root) {
+        long deadline = SystemClock.uptimeMillis() + 5000;
+        do {
+            uiController.loopMainThreadForAtLeast(50);
+        } while (isViewPagerScrolling(root) && SystemClock.uptimeMillis() < deadline);
+    }
+
+    private static boolean isViewPagerScrolling(View view) {
+        if (view instanceof ViewPager2 &&
+            ((ViewPager2) view).getScrollState() != ViewPager2.SCROLL_STATE_IDLE)
+            return true;
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                if (isViewPagerScrolling(group.getChildAt(i)))
+                    return true;
+            }
+        }
+        return false;
     }
 }

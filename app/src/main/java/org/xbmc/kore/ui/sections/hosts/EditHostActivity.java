@@ -98,6 +98,15 @@ public class EditHostActivity extends BaseActivity implements
         setupActionBar();
     }
 
+    /**
+     * The wizard pages draw edge-to-edge and apply the window insets themselves (see
+     * {@link HostsWizardUi#applyWindowInsets(android.view.View, android.view.View)})
+     */
+    @Override
+    protected boolean handlesWindowInsets() {
+        return true;
+    }
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         return super.onCreateOptionsMenu(menu);

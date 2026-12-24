@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navigation drawer (M3 modal navigation drawer + NavigationDrawerItem look) -->
+<resources>
+
+    <!-- Drawer sheet (the fragment's root ListView) -->
+    <style name="Widget.Kore.Drawer.Sheet" parent="">
+        <item name="android:background">@drawable/drawer_sheet_background</item>
+        <item name="android:choiceMode">singleChoice</item>
+        <item name="android:divider">@android:color/transparent</item>
+        <item name="android:dividerHeight">0dp</item>
+        <item name="android:listSelector">@drawable/drawer_list_selector</item>
+        <item name="android:drawSelectorOnTop">false</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:paddingBottom">@dimen/drawer_sheet_padding_bottom</item>
+        <item name="android:scrollbarStyle">outsideOverlay</item>
+    </style>
+
+    <!-- Item row: full width, the pill inside is inset so the icon sits 28dp from the sheet edge -->
+    <style name="Widget.Kore.Drawer.Item" parent="">
+        <item name="android:paddingStart">@dimen/drawer_item_inset_horizontal</item>
+        <item name="android:paddingEnd">@dimen/drawer_item_inset_horizontal</item>
+    </style>
+
+    <!-- The 56dp pill (active indicator when selected). Background is set from code -->
+    <style name="Widget.Kore.Drawer.Item.Indicator" parent="">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">@drawable/drawer_item_background</item>
+    </style>
+
+    <style name="Widget.Kore.Drawer.Item.Icon" parent="">
+        <item name="android:layout_marginStart">@dimen/drawer_item_icon_margin_start</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.Kore.Drawer.Item.Label" parent="">
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">@dimen/drawer_item_label_margin_start</item>
+        <item name="android:layout_marginEnd">@dimen/drawer_item_label_margin_end</item>
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Label</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- Host header block -->
+    <style name="Widget.Kore.Drawer.Header" parent="">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">@dimen/drawer_header_min_height</item>
+        <item name="android:background">@drawable/drawer_host_background</item>
+        <item name="android:paddingStart">@dimen/drawer_header_padding</item>
+        <item name="android:paddingEnd">@dimen/drawer_header_padding_end</item>
+        <item name="android:paddingTop">@dimen/drawer_header_padding</item>
+        <item name="android:paddingBottom">@dimen/drawer_header_padding</item>
+    </style>
+
+    <style name="Widget.Kore.Drawer.Header.Icon" parent="">
+        <item name="android:padding">@dimen/drawer_header_icon_padding</item>
+        <item name="android:background">@drawable/drawer_host_icon_background</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">?attr/colorOnPrimaryContainer</item>
+    </style>
+
+    <style name="Widget.Kore.Drawer.Header.Title" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Title.Medium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Widget.Kore.Drawer.Header.Status" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body.Small</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+</resources>

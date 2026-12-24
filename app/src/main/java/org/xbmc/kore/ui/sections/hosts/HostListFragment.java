@@ -32,6 +32,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 
@@ -111,6 +112,13 @@ public class HostListFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         setHasOptionsMenu(false);
+
+        // Edge-to-edge (HostManagerActivity handles insets itself): the list scrolls behind the navigation
+        // bar and the add host FAB is lifted above it
+        final int systemInsetTypes = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
+        UIUtils.applyInsetsAsPadding(binding.list, systemInsetTypes, true, false, true, true);
+        UIUtils.applyInsetsAsPadding(binding.empty, systemInsetTypes, true, false, true, true);
+        UIUtils.applyBottomInsetAsMargin(binding.fabAddHost, systemInsetTypes);
     }
 
     @Override
@@ -246,6 +254,11 @@ public class HostListFragment extends Fragment {
             }
 
             final HostInfoRow item = this.getItem(position);
+            // Mark the current host with the accent row colours
+            HostInfo currentHost = HostManager.getInstance(context).getHostInfo();
+            boolean isCurrentHost = (currentHost != null) && (currentHost.getId() == item.hostInfo.getId());
+            convertView.setActivated(isCurrentHost);
+
             ((TextView)convertView.findViewById(R.id.host_name)).setText(item.hostInfo.getName());
             String hostInfo = item.hostInfo.getAddress() + ":" + item.hostInfo.getHttpPort() + " - " +
                               item.hostInfo.getKodiVersionDesc();
@@ -269,6 +282,8 @@ public class HostListFragment extends Fragment {
                 default:
                     throw new RuntimeException("Invalid host status");
             }
+            statusIndicator.setImageResource(isCurrentHost ? R.drawable.ic_round_cast_connected_24
+                                                           : R.drawable.ic_round_devices_24);
             statusIndicator.setColorFilter(statusColor);
 
             TextView hostConnectionStatus = convertView.findViewById(R.id.host_connection_status);
@@ -276,7 +291,7 @@ public class HostListFragment extends Fragment {
             hostConnectionStatus.setTextColor(statusColor);
 
             // For the popupmenu
-            ImageView contextMenu = convertView.findViewById(R.id.list_context_menu);
+            View contextMenu = convertView.findViewById(R.id.list_context_menu);
             contextMenu.setTag(item.hostInfo);
             contextMenu.setOnClickListener(hostlistItemMenuClickListener);
 

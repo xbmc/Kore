@@ -33,6 +33,8 @@ import org.xbmc.kore.utils.Utils;
  */
 public abstract class BaseActivity extends AppCompatActivity {
 
+    private boolean defaultWindowInsetsApplied = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 //        StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder()
@@ -61,7 +63,29 @@ public abstract class BaseActivity extends AppCompatActivity {
         if (!TextUtils.isEmpty(preferredLocale))
             Utils.setLocale(this, preferredLocale);
 
-        UIUtils.tintSystemBars(this);
         super.onCreate(savedInstanceState);
+        // Draw every activity edge-to-edge, behind transparent system bars
+        UIUtils.setupEdgeToEdge(this);
+    }
+
+    /**
+     * Applies the default system bar insets to the standard layouts once the content view is set.
+     * See {@link UIUtils#applyDefaultWindowInsets(android.app.Activity)} and {@link #handlesWindowInsets()}
+     */
+    @Override
+    public void onContentChanged() {
+        super.onContentChanged();
+        if (!handlesWindowInsets() && !defaultWindowInsetsApplied) {
+            defaultWindowInsetsApplied = UIUtils.applyDefaultWindowInsets(this);
+        }
+    }
+
+    /**
+     * Subclasses that apply window insets to their own layout (e.g. the remote) should return true, so that
+     * the default inset handling doesn't apply them twice
+     * @return Whether this activity handles window insets itself
+     */
+    protected boolean handlesWindowInsets() {
+        return false;
     }
 }
