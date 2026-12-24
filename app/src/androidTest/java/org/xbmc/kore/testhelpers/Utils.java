@@ -21,6 +21,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.IBinder;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.Gravity;
 
@@ -29,6 +30,7 @@ import androidx.preference.PreferenceManager;
 import androidx.test.rule.ActivityTestRule;
 
 import org.xbmc.kore.R;
+import org.xbmc.kore.Settings;
 import org.xbmc.kore.host.HostInfo;
 import org.xbmc.kore.host.HostManager;
 import org.xbmc.kore.provider.MediaProvider;
@@ -66,9 +68,11 @@ public class Utils {
             }
         });
         DrawerLayout drawerLayout = (DrawerLayout) activityTestRule.getActivity().findViewById(R.id.drawer_layout);
-        while(true) {
-            if (drawerLayout.isDrawerOpen(Gravity.LEFT))
-                return;
+        long deadline = SystemClock.uptimeMillis() + 5000;
+        while (!drawerLayout.isDrawerOpen(Gravity.LEFT)) {
+            if (SystemClock.uptimeMillis() > deadline)
+                throw new AssertionError("Navigation drawer did not open");
+            SystemClock.sleep(50);
         }
     }
 
@@ -100,6 +104,11 @@ public class Utils {
         SharedPreferences.Editor editor = prefs.edit();
         editor.putBoolean(HostFragmentManualConfiguration.HOST_USE_EVENT_SERVER, use);
         editor.commit();
+    }
+
+    public static void setUseTouchpadPreference(Context context, boolean use) {
+        PreferenceManager.getDefaultSharedPreferences(context)
+                         .edit().putBoolean(Settings.KEY_PREF_REMOTE_TOUCHPAD, use).commit();
     }
 
     public static void setupMediaProvider(Context context) {

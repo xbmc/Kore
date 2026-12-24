@@ -15,14 +15,13 @@
    limitations under the License.
 -->
 
+<!-- Media list. The list draws behind the navigation bar (bottom inset applied as padding by AbstractListFragment).
+     The status panel is on top of the SwipeRefreshLayout so that its action button is clickable; touches elsewhere
+     on the panel fall through to the SwipeRefreshLayout, so pull to refresh keeps working on the empty view -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:transitionGroup="true">
-
-    <include
-        android:id="@+id/include_empty_view"
-        layout="@layout/list_status_panel"/>
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipe_refresh_layout"
@@ -31,8 +30,12 @@
         <org.xbmc.kore.ui.viewgroups.GridRecyclerView
             android:id="@+id/list"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            style="@style/Widget.Kore.Grid.Media"/>
+            android:layout_height="match_parent"
+            style="@style/Widget.Kore.List"/>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <include
+        android:id="@+id/include_empty_view"
+        layout="@layout/list_status_panel"/>
 
 </FrameLayout>

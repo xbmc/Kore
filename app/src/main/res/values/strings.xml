@@ -234,6 +234,10 @@
     <!-- Main view tabs -->
     <string name="now_playing">Now playing</string>
     <string name="remote">Remote</string>
+    <string name="remote_touchpad">Kodi touchpad</string>
+    <string name="remote_swipe">Swipe to move</string>
+    <string name="remote_hint">Tap to select · Hold for options</string>
+    <string name="remote_context">Context menu</string>
     <string name="playlist">Queue</string>
 
     <string name="season_episode_abbrev">s%1$02de%2$02d</string>
@@ -418,6 +422,8 @@
     <string name="show_now_playing_panel">Show now playing panel</string>
     <string name="show_now_playing_panel_summary">Display a panel at the bottom of the screen when media is playing</string>
     <string name="pause_during_calls">Pause during phone call</string>
+    <string name="use_remote_touchpad">Swipe remote</string>
+    <string name="use_remote_touchpad_summary">Replace the button pad with a touchpad. Swipe to move, tap to select and hold for options.</string>
     <string name="vibrate_on_remote">Vibrate on touch</string>
     <string name="always_sendtokodi_addon">Prefer SendToKodi addon</string>
     <string name="remote_bar_items">Bottom bar shortcuts</string>

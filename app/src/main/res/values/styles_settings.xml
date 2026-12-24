@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings screen styles: preference theme overlay, grouped rows, about and send text dialogs -->
+<resources>
+
+    <!-- Applied to the activity theme by SettingsFragment before the preferences are inflated -->
+    <style name="ThemeOverlay.Kore.Settings" parent="">
+        <item name="preferenceTheme">@style/PreferenceThemeOverlay.Kore.Settings</item>
+    </style>
+
+    <style name="PreferenceThemeOverlay.Kore.Settings" parent="PreferenceThemeOverlay">
+        <item name="preferenceStyle">@style/Preference.Kore.Settings</item>
+        <item name="dialogPreferenceStyle">@style/Preference.Kore.Settings.Dialog</item>
+        <item name="switchPreferenceCompatStyle">@style/Preference.Kore.Settings.Switch</item>
+        <item name="preferenceCategoryStyle">@style/Preference.Kore.Settings.Category</item>
+    </style>
+
+    <!-- Rows default to the middle row layout; SettingsFragment sets the first/last/single layouts by position -->
+    <style name="Preference.Kore.Settings" parent="Preference.Material">
+        <item name="android:layout">@layout/settings_preference_middle</item>
+        <item name="allowDividerAbove">false</item>
+        <item name="allowDividerBelow">false</item>
+        <item name="iconSpaceReserved">true</item>
+    </style>
+
+    <style name="Preference.Kore.Settings.Dialog" parent="Preference.DialogPreference.Material">
+        <item name="android:layout">@layout/settings_preference_middle</item>
+        <item name="allowDividerAbove">false</item>
+        <item name="allowDividerBelow">false</item>
+        <item name="iconSpaceReserved">true</item>
+    </style>
+
+    <style name="Preference.Kore.Settings.Switch" parent="Preference.SwitchPreferenceCompat.Material">
+        <item name="android:layout">@layout/settings_preference_middle</item>
+        <item name="android:widgetLayout">@layout/settings_preference_widget_switch</item>
+        <item name="allowDividerAbove">false</item>
+        <item name="allowDividerBelow">false</item>
+        <item name="iconSpaceReserved">true</item>
+    </style>
+
+    <style name="Preference.Kore.Settings.Category" parent="Preference.Category.Material">
+        <item name="android:layout">@layout/settings_preference_category</item>
+        <item name="allowDividerAbove">false</item>
+        <item name="allowDividerBelow">false</item>
+        <item name="iconSpaceReserved">false</item>
+    </style>
+
+    <!-- About dialog -->
+    <style name="Widget.Kore.TextView.SettingsAboutTitle" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Headline</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:gravity">center_horizontal</item>
+    </style>
+
+    <style name="Widget.Kore.TextView.SettingsAboutVersion" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:gravity">center_horizontal</item>
+    </style>
+
+    <style name="Widget.Kore.TextView.SettingsAboutCredits" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorLink">?attr/colorPrimary</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:background">@drawable/settings_about_container</item>
+        <item name="android:padding">@dimen/kore_card_padding</item>
+    </style>
+
+</resources>

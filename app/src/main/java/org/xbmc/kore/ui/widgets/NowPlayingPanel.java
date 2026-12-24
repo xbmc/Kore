@@ -73,6 +73,19 @@ public class NowPlayingPanel extends LinearLayout {
                 .execute(connection, null, null));
         binding.volumeMutedIndicator.setOnClickListener(v -> new Application.SetMute()
                 .execute(connection, null, null));
+        binding.playingPanelNext.setOnClickListener(v -> new Player.GoTo(activePlayerId, Player.GoTo.NEXT)
+                .execute(connection, null, null));
+        // Mirror the expanded progress slider on the slim progress bar shown in the collapsed panel
+        binding.progressInfo.setOnProgressChangedListener((progress, maxProgress) -> {
+            if (binding == null) return;
+            if (maxProgress > 0) {
+                binding.playingPanelProgress.setMax(maxProgress);
+                binding.playingPanelProgress.setProgressCompat(Math.min(progress, maxProgress), false);
+            } else {
+                binding.playingPanelProgress.setMax(1);
+                binding.playingPanelProgress.setProgressCompat(0, false);
+            }
+        });
         binding.getRoot().setOnClickListener(null);
         binding.collapsedView.setOnClickListener(v -> {
             if (bottomSheetBehavior == null) return;
@@ -120,6 +133,21 @@ public class NowPlayingPanel extends LinearLayout {
     public void completeSetup(final Context context, final FragmentManager fragmentManager, View dependentView) {
         bottomSheetBehavior = BottomSheetBehavior.from(this);
         bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HIDDEN);
+        if (expandedContentCallback == null) {
+            expandedContentCallback = new BottomSheetBehavior.BottomSheetCallback() {
+                @Override
+                public void onStateChanged(@NonNull View bottomSheet, int newState) {
+                    updateExpandedContent();
+                }
+
+                @Override
+                public void onSlide(@NonNull View bottomSheet, float slideOffset) {
+                    setExpandedContentAlpha(slideOffset);
+                }
+            };
+            bottomSheetBehavior.addBottomSheetCallback(expandedContentCallback);
+        }
+        updateExpandedContent();
 
         if (dependentView != null) {
             if (bottomSheetCallback != null) bottomSheetBehavior.removeBottomSheetCallback(bottomSheetCallback);
@@ -160,6 +188,54 @@ public class NowPlayingPanel extends LinearLayout {
             bottomSheetBehavior.removeBottomSheetCallback(bottomSheetCallback);
             bottomSheetCallback = null;
         }
+        if (bottomSheetBehavior != null && expandedContentCallback != null) {
+            bottomSheetBehavior.removeBottomSheetCallback(expandedContentCallback);
+            expandedContentCallback = null;
+        }
+    }
+
+    private BottomSheetBehavior.BottomSheetCallback expandedContentCallback;
+
+    /**
+     * The collapsed sheet's peek height includes the navigation bar inset (BottomSheetBehavior pads the sheet for
+     * it), so the top of the expanded content would show below the collapsed row, behind the navigation bar.
+     * Hide the expanded content while collapsed and fade it in as the sheet is dragged up.
+     */
+    private void updateExpandedContent() {
+        if (bottomSheetBehavior == null) return;
+        switch (bottomSheetBehavior.getState()) {
+            case BottomSheetBehavior.STATE_EXPANDED:
+                setExpandedContentAlpha(1);
+                break;
+            case BottomSheetBehavior.STATE_COLLAPSED:
+            case BottomSheetBehavior.STATE_HIDDEN:
+                setExpandedContentAlpha(0);
+                break;
+            default:
+                // Dragging or settling: onSlide sets it
+                break;
+        }
+    }
+
+    /**
+     * @param slideOffset Bottom sheet slide offset: 0 collapsed, 1 expanded, negative when hiding
+     */
+    private void setExpandedContentAlpha(float slideOffset) {
+        if (binding == null) return;
+        float alpha = Math.max(0, Math.min(1, slideOffset));
+        int visibility = (alpha > 0) ? View.VISIBLE : View.INVISIBLE;
+        View[] expandedViews = {binding.progressInfo, binding.mediaPlaybackBar, binding.mediaActionsBar};
+        for (View view : expandedViews) {
+            view.setAlpha(alpha);
+            if (view.getVisibility() != visibility) view.setVisibility(visibility);
+        }
+    }
+
+    @Override
+    protected void onLayout(boolean changed, int l, int t, int r, int b) {
+        super.onLayout(changed, l, t, r, b);
+        // A restored (e.g. after rotation) or programmatically set state doesn't always go through the callback
+        updateExpandedContent();
     }
 
     @Override
@@ -175,6 +251,9 @@ public class NowPlayingPanel extends LinearLayout {
     public void setPlaybackState(PlayerType.GetActivePlayersReturnType getActivePlayerResult,
                                  PlayerType.PropertyValue getPropertiesResult) {
         activePlayerId = getActivePlayerResult.playerid;
+        // Same rule as the compact media bar: next for audio, hidden for video
+        binding.playingPanelNext.setVisibility(
+                PlayerType.GetActivePlayersReturnType.VIDEO.equals(getActivePlayerResult.type) ? View.GONE : View.VISIBLE);
         binding.progressInfo.setPlaybackState(getActivePlayerResult.playerid,
                                               getPropertiesResult.speed,
                                               getPropertiesResult.time.toSeconds(),

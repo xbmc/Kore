@@ -22,14 +22,13 @@ import android.net.wifi.WifiManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.Html;
-import android.text.method.LinkMovementMethod;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.GridView;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -86,6 +85,7 @@ public class AddHostFragmentZeroconf extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        HostsWizardUi.applyWindowInsets(binding.getRoot(), binding.hostsWizardScroll);
         // Launch discovery thread
         startSearching();
     }
@@ -165,11 +165,11 @@ public class AddHostFragmentZeroconf extends Fragment {
         });
 
         binding.searchHostTitle.setText(R.string.searching);
-        binding.searchHostMessage.setText(Html.fromHtml(getString(R.string.wizard_search_message)));
-        binding.searchHostMessage.setMovementMethod(LinkMovementMethod.getInstance());
+        HostsWizardUi.setMessage(binding.searchHostMessage, binding.hostsWizardSteps,
+                                 getString(R.string.wizard_search_message));
 
         binding.progressBar.setVisibility(View.VISIBLE);
-        binding.list.setVisibility(View.GONE);
+        showHostList(false);
 
         // Setup buttons
         binding.includeWizardButtonBar.next.setVisibility(View.INVISIBLE);
@@ -192,11 +192,11 @@ public class AddHostFragmentZeroconf extends Fragment {
         if (!isAdded()) return;
 
         binding.searchHostTitle.setText(R.string.no_xbmc_found);
-        binding.searchHostMessage.setText(Html.fromHtml(getString(R.string.wizard_search_no_host_found)));
-        binding.searchHostMessage.setMovementMethod(LinkMovementMethod.getInstance());
+        HostsWizardUi.setMessage(binding.searchHostMessage, binding.hostsWizardSteps,
+                                 getString(R.string.wizard_search_no_host_found));
 
         binding.progressBar.setVisibility(View.GONE);
-        binding.list.setVisibility(View.GONE);
+        showHostList(false);
 
         binding.includeWizardButtonBar.next.setVisibility(View.VISIBLE);
         binding.includeWizardButtonBar.next.setText(R.string.next);
@@ -216,8 +216,8 @@ public class AddHostFragmentZeroconf extends Fragment {
 
         LogUtils.LOGD(TAG, "Found hosts: " + serviceInfos.length);
         binding.searchHostTitle.setText(R.string.xbmc_found);
-        binding.searchHostMessage.setText(Html.fromHtml(getString(R.string.wizard_search_host_found)));
-        binding.searchHostMessage.setMovementMethod(LinkMovementMethod.getInstance());
+        HostsWizardUi.setMessage(binding.searchHostMessage, binding.hostsWizardSteps,
+                                 getString(R.string.wizard_search_host_found));
 
         binding.includeWizardButtonBar.next.setVisibility(View.VISIBLE);
         binding.includeWizardButtonBar.next.setText(R.string.next);
@@ -228,7 +228,7 @@ public class AddHostFragmentZeroconf extends Fragment {
         binding.includeWizardButtonBar.previous.setOnClickListener(v -> startSearching());
 
         binding.progressBar.setVisibility(View.GONE);
-        binding.list.setVisibility(View.VISIBLE);
+        showHostList(true);
 
         HostListAdapter adapter = new HostListAdapter(getActivity(), R.layout.item_host, serviceInfos);
         binding.list.setAdapter(adapter);
@@ -254,17 +254,30 @@ public class AddHostFragmentZeroconf extends Fragment {
 
     private void noNetworkConnection() {
         binding.searchHostTitle.setText(R.string.no_network_connection);
-        binding.searchHostMessage.setText(Html.fromHtml(getString(R.string.wizard_search_no_network_connection)));
-        binding.searchHostMessage.setMovementMethod(LinkMovementMethod.getInstance());
+        HostsWizardUi.setMessage(binding.searchHostMessage, binding.hostsWizardSteps,
+                                 getString(R.string.wizard_search_no_network_connection));
 
         binding.progressBar.setVisibility(View.GONE);
-        binding.list.setVisibility(View.GONE);
+        showHostList(false);
 
         binding.includeWizardButtonBar.next.setVisibility(View.GONE);
 
         binding.includeWizardButtonBar.previous.setVisibility(View.VISIBLE);
         binding.includeWizardButtonBar.previous.setText(R.string.search_again);
         binding.includeWizardButtonBar.previous.setOnClickListener(v -> startSearching());
+    }
+
+    /**
+     * Shows or hides the list of found hosts. While it is hidden the header and messages fill the page,
+     * otherwise they wrap their content above the list
+     * @param show Whether to show the list
+     */
+    private void showHostList(boolean show) {
+        binding.list.setVisibility(show ? View.VISIBLE : View.GONE);
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) binding.hostsWizardScroll.getLayoutParams();
+        lp.height = show ? ViewGroup.LayoutParams.WRAP_CONTENT : 0;
+        lp.weight = show ? 0 : 1;
+        binding.hostsWizardScroll.setLayoutParams(lp);
     }
 
     private boolean isNetworkConnected() {
@@ -311,7 +324,7 @@ public class AddHostFragmentZeroconf extends Fragment {
             statusIndicator.setColorFilter(kodiStatusConnectedColor);
 
             // Remove context menu
-            ImageView contextMenu = convertView.findViewById(R.id.list_context_menu);
+            View contextMenu = convertView.findViewById(R.id.list_context_menu);
             contextMenu.setVisibility(View.GONE);
 
             return convertView;

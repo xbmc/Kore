@@ -16,77 +16,143 @@
 -->
 <resources xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!--
+    Every one of the eight colour themes defines the complete Material 3 colour role set, including the
+    surface container family (colorSurfaceContainerLowest..Highest, colorSurfaceDim/Bright) and the fixed
+    accent roles, so tonal layering never falls back to the library's baseline (purple-ish) neutrals.
+    The colours come from each theme's tonal palettes (see colors.xml). When the user picks "system colours",
+    DynamicColors overlays all of these roles at runtime (Android 12+).
+    -->
+
     <style name="Theme.Kore.Default.Auto" parent="Theme.Kore.Default.Light"/>
 
-    <style name="Theme.Kore.Default.Dark" parent="Theme.Material3.Dark.NoActionBar">
+    <!-- Shared, colour independent attributes for the dark themes -->
+    <style name="Theme.Kore.Base.Dark" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- Edge-to-edge: system bars are transparent; BaseActivity sets icon appearance and scrims at runtime -->
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
 
         <!-- Icons -->
         <item name="iconOverflow">@drawable/ic_round_more_vert_24</item>
         <item name="drawerArrowStyle">@style/Widget.Kore.DrawerArrowToggle</item>
 
-        <!-- Generated Theme Colors -->
-<!--        <item name="colorPrimary">@color/theme_kore_dark_primary</item>-->
-        <item name="colorOnPrimary">@color/theme_kore_dark_onPrimary</item>
-        <item name="colorPrimaryContainer">@color/theme_kore_dark_primaryContainer</item>
-        <item name="colorOnPrimaryContainer">@color/theme_kore_dark_onPrimaryContainer</item>
-        <item name="colorSecondary">@color/theme_kore_dark_secondary</item>
-        <item name="colorOnSecondary">@color/theme_kore_dark_onSecondary</item>
-        <item name="colorSecondaryContainer">@color/theme_kore_dark_secondaryContainer</item>
-        <item name="colorOnSecondaryContainer">@color/theme_kore_dark_onSecondaryContainer</item>
-<!--        <item name="colorTertiary">@color/theme_kore_dark_tertiary</item>-->
-        <item name="colorOnTertiary">@color/theme_kore_dark_onTertiary</item>
-        <item name="colorTertiaryContainer">@color/theme_kore_dark_tertiaryContainer</item>
-        <item name="colorOnTertiaryContainer">@color/theme_kore_dark_onTertiaryContainer</item>
-        <item name="colorError">@color/theme_kore_dark_error</item>
-        <item name="colorErrorContainer">@color/theme_kore_dark_errorContainer</item>
-        <item name="colorOnError">@color/theme_kore_dark_onError</item>
-        <item name="colorOnErrorContainer">@color/theme_kore_dark_onErrorContainer</item>
-        <item name="android:colorBackground">@color/theme_kore_dark_background</item>
-        <item name="colorOnBackground">@color/theme_kore_dark_onBackground</item>
-<!--        <item name="colorSurface">@color/theme_kore_dark_surface</item>-->
-        <item name="colorOnSurface">@color/theme_kore_dark_onSurface</item>
-<!--        <item name="colorSurfaceVariant">@color/theme_kore_dark_surfaceVariant</item>-->
-<!--        <item name="colorOnSurfaceVariant">@color/theme_kore_dark_onSurfaceVariant</item>-->
-        <item name="colorOutline">@color/theme_kore_dark_outline</item>
-        <item name="colorOnSurfaceInverse">@color/theme_kore_dark_inverseOnSurface</item>
-        <item name="colorSurfaceInverse">@color/theme_kore_dark_inverseSurface</item>
-        <item name="colorPrimaryInverse">@color/theme_kore_dark_inversePrimary</item>
+        <!-- Shape scale (larger, more modern radii than the M3 defaults) -->
+        <item name="shapeCornerSizeExtraSmall">@dimen/kore_corner_extra_small</item>
+        <item name="shapeCornerSizeSmall">@dimen/kore_corner_small</item>
+        <item name="shapeCornerSizeMedium">@dimen/kore_corner_medium</item>
+        <item name="shapeCornerSizeLarge">@dimen/kore_corner_large</item>
+        <item name="shapeCornerSizeLargeIncreased">@dimen/kore_corner_large_increased</item>
+        <item name="shapeCornerSizeExtraLarge">@dimen/kore_corner_extra_large</item>
+        <item name="shapeCornerSizeExtraLargeIncreased">@dimen/kore_corner_extra_large_increased</item>
+        <item name="shapeCornerSizeExtraExtraLarge">@dimen/kore_corner_extra_extra_large</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Kore.SmallComponent</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Kore.MediumComponent</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Kore.LargeComponent</item>
 
-        <!-- Customized Colors -->
-        <item name="colorPrimary">@color/theme_kore_blue_primaryTone70</item>
-        <item name="colorTertiary">@color/theme_kore_blue_tertiaryTone70</item>
-<!--        <item name="android:colorBackground">@color/theme_kore_blue_neutralTone20</item>-->
-        <item name="colorSurface">@color/theme_kore_blue_neutralTone20</item>
-        <item name="colorSurfaceVariant">@color/theme_kore_blue_neutralVariantTone25</item>
-        <item name="colorOnSurfaceVariant">@color/theme_kore_blue_neutralVariantTone90</item>
+        <!-- Component defaults -->
+        <item name="appBarLayoutStyle">@style/Widget.Kore.AppBarLayout</item>
 
         <item name="colorInProgress">?attr/colorTertiary</item>
         <item name="colorFinished">?attr/colorSecondary</item>
-        <item name="colorWizardTitleText">?attr/colorSecondary</item>
-        <item name="colorWizardTitleBackground">?attr/colorOnSecondary</item>
 
         <item name="kodiStatusConnected">?attr/colorPrimary</item>
         <item name="kodiStatusConnecting">?attr/colorTertiary</item>
         <item name="kodiStatusUnavailable">?attr/colorError</item>
     </style>
 
-    <!-- Base Light theme, allowing for customization based on the Android version -->
-    <style name="Theme.Kore.Default.LightBase" parent="Theme.Material3.Light.NoActionBar">
-    </style>
-
-    <style name="Theme.Kore.Default.Light" parent="Theme.Kore.Default.LightBase">
+    <!-- Shared, colour independent attributes for the light themes -->
+    <style name="Theme.Kore.Base.Light" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Edge-to-edge: system bars are transparent; BaseActivity sets icon appearance and scrims at runtime -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
 
         <!-- Icons -->
         <item name="iconOverflow">@drawable/ic_round_more_vert_24</item>
         <item name="drawerArrowStyle">@style/Widget.Kore.DrawerArrowToggle</item>
 
-        <!-- Generated Theme Colors -->
+        <!-- Shape scale (larger, more modern radii than the M3 defaults) -->
+        <item name="shapeCornerSizeExtraSmall">@dimen/kore_corner_extra_small</item>
+        <item name="shapeCornerSizeSmall">@dimen/kore_corner_small</item>
+        <item name="shapeCornerSizeMedium">@dimen/kore_corner_medium</item>
+        <item name="shapeCornerSizeLarge">@dimen/kore_corner_large</item>
+        <item name="shapeCornerSizeLargeIncreased">@dimen/kore_corner_large_increased</item>
+        <item name="shapeCornerSizeExtraLarge">@dimen/kore_corner_extra_large</item>
+        <item name="shapeCornerSizeExtraLargeIncreased">@dimen/kore_corner_extra_large_increased</item>
+        <item name="shapeCornerSizeExtraExtraLarge">@dimen/kore_corner_extra_extra_large</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Kore.SmallComponent</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Kore.MediumComponent</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Kore.LargeComponent</item>
+
+        <!-- Component defaults -->
+        <item name="appBarLayoutStyle">@style/Widget.Kore.AppBarLayout</item>
+
+        <item name="colorInProgress">?attr/colorTertiary</item>
+        <item name="colorFinished">?attr/colorSecondary</item>
+
+        <item name="kodiStatusConnected">?attr/colorPrimary</item>
+        <item name="kodiStatusConnecting">?attr/colorTertiary</item>
+        <item name="kodiStatusUnavailable">?attr/colorError</item>
+    </style>
+
+    <!-- Base Light theme, allowing for customization based on the Android version (see values-v23, values-v27) -->
+    <style name="Theme.Kore.Default.LightBase" parent="Theme.Kore.Base.Light"/>
+
+    <!-- Default (blue) theme. The dark variant keeps its customised, lighter primary and tertiary accents -->
+    <style name="Theme.Kore.Default.Dark" parent="Theme.Kore.Base.Dark">
+        <item name="colorPrimary">@color/theme_kore_blue_primaryTone70</item>
+        <item name="colorOnPrimary">@color/theme_kore_dark_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/theme_kore_dark_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/theme_kore_dark_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/theme_kore_dark_inversePrimary</item>
+        <item name="colorSecondary">@color/theme_kore_dark_secondary</item>
+        <item name="colorOnSecondary">@color/theme_kore_dark_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/theme_kore_dark_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/theme_kore_dark_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/theme_kore_blue_tertiaryTone70</item>
+        <item name="colorOnTertiary">@color/theme_kore_dark_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/theme_kore_dark_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/theme_kore_dark_onTertiaryContainer</item>
+        <item name="colorError">@color/theme_kore_dark_error</item>
+        <item name="colorOnError">@color/theme_kore_dark_onError</item>
+        <item name="colorErrorContainer">@color/theme_kore_dark_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/theme_kore_dark_onErrorContainer</item>
+        <item name="android:colorBackground">@color/theme_kore_dark_background</item>
+        <item name="colorOnBackground">@color/theme_kore_dark_onBackground</item>
+        <item name="colorSurface">@color/theme_kore_dark_surface</item>
+        <item name="colorOnSurface">@color/theme_kore_dark_onSurface</item>
+        <item name="colorSurfaceVariant">@color/theme_kore_dark_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/theme_kore_dark_onSurfaceVariant</item>
+        <item name="colorSurfaceInverse">@color/theme_kore_dark_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/theme_kore_dark_inverseOnSurface</item>
+        <item name="colorOutline">@color/theme_kore_dark_outline</item>
+        <item name="colorOutlineVariant">@color/theme_kore_dark_outlineVariant</item>
+        <item name="colorSurfaceDim">@color/theme_kore_dark_surfaceDim</item>
+        <item name="colorSurfaceBright">@color/theme_kore_dark_surfaceBright</item>
+        <item name="colorSurfaceContainerLowest">@color/theme_kore_dark_surfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">@color/theme_kore_dark_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/theme_kore_dark_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/theme_kore_dark_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/theme_kore_dark_surfaceContainerHighest</item>
+        <item name="colorPrimaryFixed">@color/theme_kore_primaryFixed</item>
+        <item name="colorPrimaryFixedDim">@color/theme_kore_primaryFixedDim</item>
+        <item name="colorOnPrimaryFixed">@color/theme_kore_onPrimaryFixed</item>
+        <item name="colorOnPrimaryFixedVariant">@color/theme_kore_onPrimaryFixedVariant</item>
+        <item name="colorSecondaryFixed">@color/theme_kore_secondaryFixed</item>
+        <item name="colorSecondaryFixedDim">@color/theme_kore_secondaryFixedDim</item>
+        <item name="colorOnSecondaryFixed">@color/theme_kore_onSecondaryFixed</item>
+        <item name="colorOnSecondaryFixedVariant">@color/theme_kore_onSecondaryFixedVariant</item>
+        <item name="colorTertiaryFixed">@color/theme_kore_tertiaryFixed</item>
+        <item name="colorTertiaryFixedDim">@color/theme_kore_tertiaryFixedDim</item>
+        <item name="colorOnTertiaryFixed">@color/theme_kore_onTertiaryFixed</item>
+        <item name="colorOnTertiaryFixedVariant">@color/theme_kore_onTertiaryFixedVariant</item>
+    </style>
+
+    <style name="Theme.Kore.Default.Light" parent="Theme.Kore.Default.LightBase">
         <item name="colorPrimary">@color/theme_kore_light_primary</item>
         <item name="colorOnPrimary">@color/theme_kore_light_onPrimary</item>
         <item name="colorPrimaryContainer">@color/theme_kore_light_primaryContainer</item>
         <item name="colorOnPrimaryContainer">@color/theme_kore_light_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/theme_kore_light_inversePrimary</item>
         <item name="colorSecondary">@color/theme_kore_light_secondary</item>
         <item name="colorOnSecondary">@color/theme_kore_light_onSecondary</item>
         <item name="colorSecondaryContainer">@color/theme_kore_light_secondaryContainer</item>
@@ -96,8 +162,8 @@
         <item name="colorTertiaryContainer">@color/theme_kore_light_tertiaryContainer</item>
         <item name="colorOnTertiaryContainer">@color/theme_kore_light_onTertiaryContainer</item>
         <item name="colorError">@color/theme_kore_light_error</item>
-        <item name="colorErrorContainer">@color/theme_kore_light_errorContainer</item>
         <item name="colorOnError">@color/theme_kore_light_onError</item>
+        <item name="colorErrorContainer">@color/theme_kore_light_errorContainer</item>
         <item name="colorOnErrorContainer">@color/theme_kore_light_onErrorContainer</item>
         <item name="android:colorBackground">@color/theme_kore_light_background</item>
         <item name="colorOnBackground">@color/theme_kore_light_onBackground</item>
@@ -105,27 +171,30 @@
         <item name="colorOnSurface">@color/theme_kore_light_onSurface</item>
         <item name="colorSurfaceVariant">@color/theme_kore_light_surfaceVariant</item>
         <item name="colorOnSurfaceVariant">@color/theme_kore_light_onSurfaceVariant</item>
-        <item name="colorOutline">@color/theme_kore_light_outline</item>
-        <item name="colorOnSurfaceInverse">@color/theme_kore_light_inverseOnSurface</item>
         <item name="colorSurfaceInverse">@color/theme_kore_light_inverseSurface</item>
-        <item name="colorPrimaryInverse">@color/theme_kore_light_inversePrimary</item>
-
-        <!-- Customized Colors -->
-<!--        <item name="android:colorBackground">@color/theme_kore_blue_neutralTone98</item>-->
-<!--        <item name="colorSurface">@color/theme_kore_blue_neutralTone95</item>-->
-<!--        <item name="colorSurfaceVariant">@color/theme_kore_blue_neutralVariantTone80</item>-->
-<!--        <item name="colorOnSurfaceVariant">@color/theme_kore_blue_neutralVariantTone25</item>-->
-
-        <item name="colorInProgress">?attr/colorTertiary</item>
-        <item name="colorFinished">?attr/colorSecondary</item>
-        <item name="colorWizardTitleText">?attr/colorOnSecondary</item>
-        <item name="colorWizardTitleBackground">?attr/colorSecondary</item>
-
-        <item name="kodiStatusConnected">?attr/colorPrimary</item>
-        <item name="kodiStatusConnecting">?attr/colorTertiary</item>
-        <item name="kodiStatusUnavailable">?attr/colorError</item>
+        <item name="colorOnSurfaceInverse">@color/theme_kore_light_inverseOnSurface</item>
+        <item name="colorOutline">@color/theme_kore_light_outline</item>
+        <item name="colorOutlineVariant">@color/theme_kore_light_outlineVariant</item>
+        <item name="colorSurfaceDim">@color/theme_kore_light_surfaceDim</item>
+        <item name="colorSurfaceBright">@color/theme_kore_light_surfaceBright</item>
+        <item name="colorSurfaceContainerLowest">@color/theme_kore_light_surfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">@color/theme_kore_light_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/theme_kore_light_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/theme_kore_light_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/theme_kore_light_surfaceContainerHighest</item>
+        <item name="colorPrimaryFixed">@color/theme_kore_primaryFixed</item>
+        <item name="colorPrimaryFixedDim">@color/theme_kore_primaryFixedDim</item>
+        <item name="colorOnPrimaryFixed">@color/theme_kore_onPrimaryFixed</item>
+        <item name="colorOnPrimaryFixedVariant">@color/theme_kore_onPrimaryFixedVariant</item>
+        <item name="colorSecondaryFixed">@color/theme_kore_secondaryFixed</item>
+        <item name="colorSecondaryFixedDim">@color/theme_kore_secondaryFixedDim</item>
+        <item name="colorOnSecondaryFixed">@color/theme_kore_onSecondaryFixed</item>
+        <item name="colorOnSecondaryFixedVariant">@color/theme_kore_onSecondaryFixedVariant</item>
+        <item name="colorTertiaryFixed">@color/theme_kore_tertiaryFixed</item>
+        <item name="colorTertiaryFixedDim">@color/theme_kore_tertiaryFixedDim</item>
+        <item name="colorOnTertiaryFixed">@color/theme_kore_onTertiaryFixed</item>
+        <item name="colorOnTertiaryFixedVariant">@color/theme_kore_onTertiaryFixedVariant</item>
     </style>
-
 
     <!-- Yellow theme -->
     <style name="Theme.Kore.Yellow.Auto" parent="Theme.Kore.Yellow.Light"/>
@@ -135,6 +204,7 @@
         <item name="colorOnPrimary">@color/theme_kore_yellow_light_onPrimary</item>
         <item name="colorPrimaryContainer">@color/theme_kore_yellow_light_primaryContainer</item>
         <item name="colorOnPrimaryContainer">@color/theme_kore_yellow_light_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/theme_kore_yellow_light_inversePrimary</item>
         <item name="colorSecondary">@color/theme_kore_yellow_light_secondary</item>
         <item name="colorOnSecondary">@color/theme_kore_yellow_light_onSecondary</item>
         <item name="colorSecondaryContainer">@color/theme_kore_yellow_light_secondaryContainer</item>
@@ -144,8 +214,8 @@
         <item name="colorTertiaryContainer">@color/theme_kore_yellow_light_tertiaryContainer</item>
         <item name="colorOnTertiaryContainer">@color/theme_kore_yellow_light_onTertiaryContainer</item>
         <item name="colorError">@color/theme_kore_yellow_light_error</item>
-        <item name="colorErrorContainer">@color/theme_kore_yellow_light_errorContainer</item>
         <item name="colorOnError">@color/theme_kore_yellow_light_onError</item>
+        <item name="colorErrorContainer">@color/theme_kore_yellow_light_errorContainer</item>
         <item name="colorOnErrorContainer">@color/theme_kore_yellow_light_onErrorContainer</item>
         <item name="android:colorBackground">@color/theme_kore_yellow_light_background</item>
         <item name="colorOnBackground">@color/theme_kore_yellow_light_onBackground</item>
@@ -153,10 +223,29 @@
         <item name="colorOnSurface">@color/theme_kore_yellow_light_onSurface</item>
         <item name="colorSurfaceVariant">@color/theme_kore_yellow_light_surfaceVariant</item>
         <item name="colorOnSurfaceVariant">@color/theme_kore_yellow_light_onSurfaceVariant</item>
-        <item name="colorOutline">@color/theme_kore_yellow_light_outline</item>
-        <item name="colorOnSurfaceInverse">@color/theme_kore_yellow_light_inverseOnSurface</item>
         <item name="colorSurfaceInverse">@color/theme_kore_yellow_light_inverseSurface</item>
-        <item name="colorPrimaryInverse">@color/theme_kore_yellow_light_inversePrimary</item>
+        <item name="colorOnSurfaceInverse">@color/theme_kore_yellow_light_inverseOnSurface</item>
+        <item name="colorOutline">@color/theme_kore_yellow_light_outline</item>
+        <item name="colorOutlineVariant">@color/theme_kore_yellow_light_outlineVariant</item>
+        <item name="colorSurfaceDim">@color/theme_kore_yellow_light_surfaceDim</item>
+        <item name="colorSurfaceBright">@color/theme_kore_yellow_light_surfaceBright</item>
+        <item name="colorSurfaceContainerLowest">@color/theme_kore_yellow_light_surfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">@color/theme_kore_yellow_light_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/theme_kore_yellow_light_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/theme_kore_yellow_light_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/theme_kore_yellow_light_surfaceContainerHighest</item>
+        <item name="colorPrimaryFixed">@color/theme_kore_yellow_primaryFixed</item>
+        <item name="colorPrimaryFixedDim">@color/theme_kore_yellow_primaryFixedDim</item>
+        <item name="colorOnPrimaryFixed">@color/theme_kore_yellow_onPrimaryFixed</item>
+        <item name="colorOnPrimaryFixedVariant">@color/theme_kore_yellow_onPrimaryFixedVariant</item>
+        <item name="colorSecondaryFixed">@color/theme_kore_yellow_secondaryFixed</item>
+        <item name="colorSecondaryFixedDim">@color/theme_kore_yellow_secondaryFixedDim</item>
+        <item name="colorOnSecondaryFixed">@color/theme_kore_yellow_onSecondaryFixed</item>
+        <item name="colorOnSecondaryFixedVariant">@color/theme_kore_yellow_onSecondaryFixedVariant</item>
+        <item name="colorTertiaryFixed">@color/theme_kore_yellow_tertiaryFixed</item>
+        <item name="colorTertiaryFixedDim">@color/theme_kore_yellow_tertiaryFixedDim</item>
+        <item name="colorOnTertiaryFixed">@color/theme_kore_yellow_onTertiaryFixed</item>
+        <item name="colorOnTertiaryFixedVariant">@color/theme_kore_yellow_onTertiaryFixedVariant</item>
     </style>
 
     <style name="Theme.Kore.Yellow.Dark" parent="Theme.Kore.Default.Dark">
@@ -164,6 +253,7 @@
         <item name="colorOnPrimary">@color/theme_kore_yellow_dark_onPrimary</item>
         <item name="colorPrimaryContainer">@color/theme_kore_yellow_dark_primaryContainer</item>
         <item name="colorOnPrimaryContainer">@color/theme_kore_yellow_dark_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/theme_kore_yellow_dark_inversePrimary</item>
         <item name="colorSecondary">@color/theme_kore_yellow_dark_secondary</item>
         <item name="colorOnSecondary">@color/theme_kore_yellow_dark_onSecondary</item>
         <item name="colorSecondaryContainer">@color/theme_kore_yellow_dark_secondaryContainer</item>
@@ -173,8 +263,8 @@
         <item name="colorTertiaryContainer">@color/theme_kore_yellow_dark_tertiaryContainer</item>
         <item name="colorOnTertiaryContainer">@color/theme_kore_yellow_dark_onTertiaryContainer</item>
         <item name="colorError">@color/theme_kore_yellow_dark_error</item>
-        <item name="colorErrorContainer">@color/theme_kore_yellow_dark_errorContainer</item>
         <item name="colorOnError">@color/theme_kore_yellow_dark_onError</item>
+        <item name="colorErrorContainer">@color/theme_kore_yellow_dark_errorContainer</item>
         <item name="colorOnErrorContainer">@color/theme_kore_yellow_dark_onErrorContainer</item>
         <item name="android:colorBackground">@color/theme_kore_yellow_dark_background</item>
         <item name="colorOnBackground">@color/theme_kore_yellow_dark_onBackground</item>
@@ -182,10 +272,29 @@
         <item name="colorOnSurface">@color/theme_kore_yellow_dark_onSurface</item>
         <item name="colorSurfaceVariant">@color/theme_kore_yellow_dark_surfaceVariant</item>
         <item name="colorOnSurfaceVariant">@color/theme_kore_yellow_dark_onSurfaceVariant</item>
-        <item name="colorOutline">@color/theme_kore_yellow_dark_outline</item>
-        <item name="colorOnSurfaceInverse">@color/theme_kore_yellow_dark_inverseOnSurface</item>
         <item name="colorSurfaceInverse">@color/theme_kore_yellow_dark_inverseSurface</item>
-        <item name="colorPrimaryInverse">@color/theme_kore_yellow_dark_inversePrimary</item>
+        <item name="colorOnSurfaceInverse">@color/theme_kore_yellow_dark_inverseOnSurface</item>
+        <item name="colorOutline">@color/theme_kore_yellow_dark_outline</item>
+        <item name="colorOutlineVariant">@color/theme_kore_yellow_dark_outlineVariant</item>
+        <item name="colorSurfaceDim">@color/theme_kore_yellow_dark_surfaceDim</item>
+        <item name="colorSurfaceBright">@color/theme_kore_yellow_dark_surfaceBright</item>
+        <item name="colorSurfaceContainerLowest">@color/theme_kore_yellow_dark_surfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">@color/theme_kore_yellow_dark_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/theme_kore_yellow_dark_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/theme_kore_yellow_dark_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/theme_kore_yellow_dark_surfaceContainerHighest</item>
+        <item name="colorPrimaryFixed">@color/theme_kore_yellow_primaryFixed</item>
+        <item name="colorPrimaryFixedDim">@color/theme_kore_yellow_primaryFixedDim</item>
+        <item name="colorOnPrimaryFixed">@color/theme_kore_yellow_onPrimaryFixed</item>
+        <item name="colorOnPrimaryFixedVariant">@color/theme_kore_yellow_onPrimaryFixedVariant</item>
+        <item name="colorSecondaryFixed">@color/theme_kore_yellow_secondaryFixed</item>
+        <item name="colorSecondaryFixedDim">@color/theme_kore_yellow_secondaryFixedDim</item>
+        <item name="colorOnSecondaryFixed">@color/theme_kore_yellow_onSecondaryFixed</item>
+        <item name="colorOnSecondaryFixedVariant">@color/theme_kore_yellow_onSecondaryFixedVariant</item>
+        <item name="colorTertiaryFixed">@color/theme_kore_yellow_tertiaryFixed</item>
+        <item name="colorTertiaryFixedDim">@color/theme_kore_yellow_tertiaryFixedDim</item>
+        <item name="colorOnTertiaryFixed">@color/theme_kore_yellow_onTertiaryFixed</item>
+        <item name="colorOnTertiaryFixedVariant">@color/theme_kore_yellow_onTertiaryFixedVariant</item>
     </style>
 
     <!-- Purple theme -->
@@ -196,6 +305,7 @@
         <item name="colorOnPrimary">@color/theme_kore_purple_light_onPrimary</item>
         <item name="colorPrimaryContainer">@color/theme_kore_purple_light_primaryContainer</item>
         <item name="colorOnPrimaryContainer">@color/theme_kore_purple_light_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/theme_kore_purple_light_inversePrimary</item>
         <item name="colorSecondary">@color/theme_kore_purple_light_secondary</item>
         <item name="colorOnSecondary">@color/theme_kore_purple_light_onSecondary</item>
         <item name="colorSecondaryContainer">@color/theme_kore_purple_light_secondaryContainer</item>
@@ -205,8 +315,8 @@
         <item name="colorTertiaryContainer">@color/theme_kore_purple_light_tertiaryContainer</item>
         <item name="colorOnTertiaryContainer">@color/theme_kore_purple_light_onTertiaryContainer</item>
         <item name="colorError">@color/theme_kore_purple_light_error</item>
-        <item name="colorErrorContainer">@color/theme_kore_purple_light_errorContainer</item>
         <item name="colorOnError">@color/theme_kore_purple_light_onError</item>
+        <item name="colorErrorContainer">@color/theme_kore_purple_light_errorContainer</item>
         <item name="colorOnErrorContainer">@color/theme_kore_purple_light_onErrorContainer</item>
         <item name="android:colorBackground">@color/theme_kore_purple_light_background</item>
         <item name="colorOnBackground">@color/theme_kore_purple_light_onBackground</item>
@@ -214,10 +324,29 @@
         <item name="colorOnSurface">@color/theme_kore_purple_light_onSurface</item>
         <item name="colorSurfaceVariant">@color/theme_kore_purple_light_surfaceVariant</item>
         <item name="colorOnSurfaceVariant">@color/theme_kore_purple_light_onSurfaceVariant</item>
-        <item name="colorOutline">@color/theme_kore_purple_light_outline</item>
-        <item name="colorOnSurfaceInverse">@color/theme_kore_purple_light_inverseOnSurface</item>
         <item name="colorSurfaceInverse">@color/theme_kore_purple_light_inverseSurface</item>
-        <item name="colorPrimaryInverse">@color/theme_kore_purple_light_inversePrimary</item>
+        <item name="colorOnSurfaceInverse">@color/theme_kore_purple_light_inverseOnSurface</item>
+        <item name="colorOutline">@color/theme_kore_purple_light_outline</item>
+        <item name="colorOutlineVariant">@color/theme_kore_purple_light_outlineVariant</item>
+        <item name="colorSurfaceDim">@color/theme_kore_purple_light_surfaceDim</item>
+        <item name="colorSurfaceBright">@color/theme_kore_purple_light_surfaceBright</item>
+        <item name="colorSurfaceContainerLowest">@color/theme_kore_purple_light_surfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">@color/theme_kore_purple_light_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/theme_kore_purple_light_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/theme_kore_purple_light_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/theme_kore_purple_light_surfaceContainerHighest</item>
+        <item name="colorPrimaryFixed">@color/theme_kore_purple_primaryFixed</item>
+        <item name="colorPrimaryFixedDim">@color/theme_kore_purple_primaryFixedDim</item>
+        <item name="colorOnPrimaryFixed">@color/theme_kore_purple_onPrimaryFixed</item>
+        <item name="colorOnPrimaryFixedVariant">@color/theme_kore_purple_onPrimaryFixedVariant</item>
+        <item name="colorSecondaryFixed">@color/theme_kore_purple_secondaryFixed</item>
+        <item name="colorSecondaryFixedDim">@color/theme_kore_purple_secondaryFixedDim</item>
+        <item name="colorOnSecondaryFixed">@color/theme_kore_purple_onSecondaryFixed</item>
+        <item name="colorOnSecondaryFixedVariant">@color/theme_kore_purple_onSecondaryFixedVariant</item>
+        <item name="colorTertiaryFixed">@color/theme_kore_purple_tertiaryFixed</item>
+        <item name="colorTertiaryFixedDim">@color/theme_kore_purple_tertiaryFixedDim</item>
+        <item name="colorOnTertiaryFixed">@color/theme_kore_purple_onTertiaryFixed</item>
+        <item name="colorOnTertiaryFixedVariant">@color/theme_kore_purple_onTertiaryFixedVariant</item>
     </style>
 
     <style name="Theme.Kore.Purple.Dark" parent="Theme.Kore.Default.Dark">
@@ -225,6 +354,7 @@
         <item name="colorOnPrimary">@color/theme_kore_purple_dark_onPrimary</item>
         <item name="colorPrimaryContainer">@color/theme_kore_purple_dark_primaryContainer</item>
         <item name="colorOnPrimaryContainer">@color/theme_kore_purple_dark_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/theme_kore_purple_dark_inversePrimary</item>
         <item name="colorSecondary">@color/theme_kore_purple_dark_secondary</item>
         <item name="colorOnSecondary">@color/theme_kore_purple_dark_onSecondary</item>
         <item name="colorSecondaryContainer">@color/theme_kore_purple_dark_secondaryContainer</item>
@@ -234,8 +364,8 @@
         <item name="colorTertiaryContainer">@color/theme_kore_purple_dark_tertiaryContainer</item>
         <item name="colorOnTertiaryContainer">@color/theme_kore_purple_dark_onTertiaryContainer</item>
         <item name="colorError">@color/theme_kore_purple_dark_error</item>
-        <item name="colorErrorContainer">@color/theme_kore_purple_dark_errorContainer</item>
         <item name="colorOnError">@color/theme_kore_purple_dark_onError</item>
+        <item name="colorErrorContainer">@color/theme_kore_purple_dark_errorContainer</item>
         <item name="colorOnErrorContainer">@color/theme_kore_purple_dark_onErrorContainer</item>
         <item name="android:colorBackground">@color/theme_kore_purple_dark_background</item>
         <item name="colorOnBackground">@color/theme_kore_purple_dark_onBackground</item>
@@ -243,10 +373,29 @@
         <item name="colorOnSurface">@color/theme_kore_purple_dark_onSurface</item>
         <item name="colorSurfaceVariant">@color/theme_kore_purple_dark_surfaceVariant</item>
         <item name="colorOnSurfaceVariant">@color/theme_kore_purple_dark_onSurfaceVariant</item>
-        <item name="colorOutline">@color/theme_kore_purple_dark_outline</item>
-        <item name="colorOnSurfaceInverse">@color/theme_kore_purple_dark_inverseOnSurface</item>
         <item name="colorSurfaceInverse">@color/theme_kore_purple_dark_inverseSurface</item>
-        <item name="colorPrimaryInverse">@color/theme_kore_purple_dark_inversePrimary</item>
+        <item name="colorOnSurfaceInverse">@color/theme_kore_purple_dark_inverseOnSurface</item>
+        <item name="colorOutline">@color/theme_kore_purple_dark_outline</item>
+        <item name="colorOutlineVariant">@color/theme_kore_purple_dark_outlineVariant</item>
+        <item name="colorSurfaceDim">@color/theme_kore_purple_dark_surfaceDim</item>
+        <item name="colorSurfaceBright">@color/theme_kore_purple_dark_surfaceBright</item>
+        <item name="colorSurfaceContainerLowest">@color/theme_kore_purple_dark_surfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">@color/theme_kore_purple_dark_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/theme_kore_purple_dark_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/theme_kore_purple_dark_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/theme_kore_purple_dark_surfaceContainerHighest</item>
+        <item name="colorPrimaryFixed">@color/theme_kore_purple_primaryFixed</item>
+        <item name="colorPrimaryFixedDim">@color/theme_kore_purple_primaryFixedDim</item>
+        <item name="colorOnPrimaryFixed">@color/theme_kore_purple_onPrimaryFixed</item>
+        <item name="colorOnPrimaryFixedVariant">@color/theme_kore_purple_onPrimaryFixedVariant</item>
+        <item name="colorSecondaryFixed">@color/theme_kore_purple_secondaryFixed</item>
+        <item name="colorSecondaryFixedDim">@color/theme_kore_purple_secondaryFixedDim</item>
+        <item name="colorOnSecondaryFixed">@color/theme_kore_purple_onSecondaryFixed</item>
+        <item name="colorOnSecondaryFixedVariant">@color/theme_kore_purple_onSecondaryFixedVariant</item>
+        <item name="colorTertiaryFixed">@color/theme_kore_purple_tertiaryFixed</item>
+        <item name="colorTertiaryFixedDim">@color/theme_kore_purple_tertiaryFixedDim</item>
+        <item name="colorOnTertiaryFixed">@color/theme_kore_purple_onTertiaryFixed</item>
+        <item name="colorOnTertiaryFixedVariant">@color/theme_kore_purple_onTertiaryFixedVariant</item>
     </style>
 
     <!-- Green theme -->
@@ -257,6 +406,7 @@
         <item name="colorOnPrimary">@color/theme_kore_green_light_onPrimary</item>
         <item name="colorPrimaryContainer">@color/theme_kore_green_light_primaryContainer</item>
         <item name="colorOnPrimaryContainer">@color/theme_kore_green_light_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/theme_kore_green_light_inversePrimary</item>
         <item name="colorSecondary">@color/theme_kore_green_light_secondary</item>
         <item name="colorOnSecondary">@color/theme_kore_green_light_onSecondary</item>
         <item name="colorSecondaryContainer">@color/theme_kore_green_light_secondaryContainer</item>
@@ -266,8 +416,8 @@
         <item name="colorTertiaryContainer">@color/theme_kore_green_light_tertiaryContainer</item>
         <item name="colorOnTertiaryContainer">@color/theme_kore_green_light_onTertiaryContainer</item>
         <item name="colorError">@color/theme_kore_green_light_error</item>
-        <item name="colorErrorContainer">@color/theme_kore_green_light_errorContainer</item>
         <item name="colorOnError">@color/theme_kore_green_light_onError</item>
+        <item name="colorErrorContainer">@color/theme_kore_green_light_errorContainer</item>
         <item name="colorOnErrorContainer">@color/theme_kore_green_light_onErrorContainer</item>
         <item name="android:colorBackground">@color/theme_kore_green_light_background</item>
         <item name="colorOnBackground">@color/theme_kore_green_light_onBackground</item>
@@ -275,10 +425,29 @@
         <item name="colorOnSurface">@color/theme_kore_green_light_onSurface</item>
         <item name="colorSurfaceVariant">@color/theme_kore_green_light_surfaceVariant</item>
         <item name="colorOnSurfaceVariant">@color/theme_kore_green_light_onSurfaceVariant</item>
-        <item name="colorOutline">@color/theme_kore_green_light_outline</item>
-        <item name="colorOnSurfaceInverse">@color/theme_kore_green_light_inverseOnSurface</item>
         <item name="colorSurfaceInverse">@color/theme_kore_green_light_inverseSurface</item>
-        <item name="colorPrimaryInverse">@color/theme_kore_green_light_inversePrimary</item>
+        <item name="colorOnSurfaceInverse">@color/theme_kore_green_light_inverseOnSurface</item>
+        <item name="colorOutline">@color/theme_kore_green_light_outline</item>
+        <item name="colorOutlineVariant">@color/theme_kore_green_light_outlineVariant</item>
+        <item name="colorSurfaceDim">@color/theme_kore_green_light_surfaceDim</item>
+        <item name="colorSurfaceBright">@color/theme_kore_green_light_surfaceBright</item>
+        <item name="colorSurfaceContainerLowest">@color/theme_kore_green_light_surfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">@color/theme_kore_green_light_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/theme_kore_green_light_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/theme_kore_green_light_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/theme_kore_green_light_surfaceContainerHighest</item>
+        <item name="colorPrimaryFixed">@color/theme_kore_green_primaryFixed</item>
+        <item name="colorPrimaryFixedDim">@color/theme_kore_green_primaryFixedDim</item>
+        <item name="colorOnPrimaryFixed">@color/theme_kore_green_onPrimaryFixed</item>
+        <item name="colorOnPrimaryFixedVariant">@color/theme_kore_green_onPrimaryFixedVariant</item>
+        <item name="colorSecondaryFixed">@color/theme_kore_green_secondaryFixed</item>
+        <item name="colorSecondaryFixedDim">@color/theme_kore_green_secondaryFixedDim</item>
+        <item name="colorOnSecondaryFixed">@color/theme_kore_green_onSecondaryFixed</item>
+        <item name="colorOnSecondaryFixedVariant">@color/theme_kore_green_onSecondaryFixedVariant</item>
+        <item name="colorTertiaryFixed">@color/theme_kore_green_tertiaryFixed</item>
+        <item name="colorTertiaryFixedDim">@color/theme_kore_green_tertiaryFixedDim</item>
+        <item name="colorOnTertiaryFixed">@color/theme_kore_green_onTertiaryFixed</item>
+        <item name="colorOnTertiaryFixedVariant">@color/theme_kore_green_onTertiaryFixedVariant</item>
     </style>
 
     <style name="Theme.Kore.Green.Dark" parent="Theme.Kore.Default.Dark">
@@ -286,6 +455,7 @@
         <item name="colorOnPrimary">@color/theme_kore_green_dark_onPrimary</item>
         <item name="colorPrimaryContainer">@color/theme_kore_green_dark_primaryContainer</item>
         <item name="colorOnPrimaryContainer">@color/theme_kore_green_dark_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/theme_kore_green_dark_inversePrimary</item>
         <item name="colorSecondary">@color/theme_kore_green_dark_secondary</item>
         <item name="colorOnSecondary">@color/theme_kore_green_dark_onSecondary</item>
         <item name="colorSecondaryContainer">@color/theme_kore_green_dark_secondaryContainer</item>
@@ -295,8 +465,8 @@
         <item name="colorTertiaryContainer">@color/theme_kore_green_dark_tertiaryContainer</item>
         <item name="colorOnTertiaryContainer">@color/theme_kore_green_dark_onTertiaryContainer</item>
         <item name="colorError">@color/theme_kore_green_dark_error</item>
-        <item name="colorErrorContainer">@color/theme_kore_green_dark_errorContainer</item>
         <item name="colorOnError">@color/theme_kore_green_dark_onError</item>
+        <item name="colorErrorContainer">@color/theme_kore_green_dark_errorContainer</item>
         <item name="colorOnErrorContainer">@color/theme_kore_green_dark_onErrorContainer</item>
         <item name="android:colorBackground">@color/theme_kore_green_dark_background</item>
         <item name="colorOnBackground">@color/theme_kore_green_dark_onBackground</item>
@@ -304,10 +474,29 @@
         <item name="colorOnSurface">@color/theme_kore_green_dark_onSurface</item>
         <item name="colorSurfaceVariant">@color/theme_kore_green_dark_surfaceVariant</item>
         <item name="colorOnSurfaceVariant">@color/theme_kore_green_dark_onSurfaceVariant</item>
-        <item name="colorOutline">@color/theme_kore_green_dark_outline</item>
-        <item name="colorOnSurfaceInverse">@color/theme_kore_green_dark_inverseOnSurface</item>
         <item name="colorSurfaceInverse">@color/theme_kore_green_dark_inverseSurface</item>
-        <item name="colorPrimaryInverse">@color/theme_kore_green_dark_inversePrimary</item>
+        <item name="colorOnSurfaceInverse">@color/theme_kore_green_dark_inverseOnSurface</item>
+        <item name="colorOutline">@color/theme_kore_green_dark_outline</item>
+        <item name="colorOutlineVariant">@color/theme_kore_green_dark_outlineVariant</item>
+        <item name="colorSurfaceDim">@color/theme_kore_green_dark_surfaceDim</item>
+        <item name="colorSurfaceBright">@color/theme_kore_green_dark_surfaceBright</item>
+        <item name="colorSurfaceContainerLowest">@color/theme_kore_green_dark_surfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">@color/theme_kore_green_dark_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/theme_kore_green_dark_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/theme_kore_green_dark_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/theme_kore_green_dark_surfaceContainerHighest</item>
+        <item name="colorPrimaryFixed">@color/theme_kore_green_primaryFixed</item>
+        <item name="colorPrimaryFixedDim">@color/theme_kore_green_primaryFixedDim</item>
+        <item name="colorOnPrimaryFixed">@color/theme_kore_green_onPrimaryFixed</item>
+        <item name="colorOnPrimaryFixedVariant">@color/theme_kore_green_onPrimaryFixedVariant</item>
+        <item name="colorSecondaryFixed">@color/theme_kore_green_secondaryFixed</item>
+        <item name="colorSecondaryFixedDim">@color/theme_kore_green_secondaryFixedDim</item>
+        <item name="colorOnSecondaryFixed">@color/theme_kore_green_onSecondaryFixed</item>
+        <item name="colorOnSecondaryFixedVariant">@color/theme_kore_green_onSecondaryFixedVariant</item>
+        <item name="colorTertiaryFixed">@color/theme_kore_green_tertiaryFixed</item>
+        <item name="colorTertiaryFixedDim">@color/theme_kore_green_tertiaryFixedDim</item>
+        <item name="colorOnTertiaryFixed">@color/theme_kore_green_onTertiaryFixed</item>
+        <item name="colorOnTertiaryFixedVariant">@color/theme_kore_green_onTertiaryFixedVariant</item>
     </style>
 
 </resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Connection status dot in the drawer header. Tinted from code -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <size
+        android:width="@dimen/drawer_header_status_indicator_size"
+        android:height="@dimen/drawer_header_status_indicator_size" />
+    <solid android:color="?attr/colorOutline" />
+</shape>

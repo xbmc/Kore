@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Filled (colorPrimary) circular icon button container, e.g. the large play/pause button -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/playing_ripple_on_primary">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="?attr/colorPrimary" />
+        </shape>
+    </item>
+</ripple>

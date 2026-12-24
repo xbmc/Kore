@@ -25,6 +25,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.preference.PreferenceManager;
 import androidx.test.espresso.IdlingRegistry;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.rule.ActivityTestRule;
 
 import org.junit.After;
@@ -35,11 +36,13 @@ import org.junit.Ignore;
 import org.junit.runner.RunWith;
 import org.xbmc.kore.host.HostInfo;
 import org.xbmc.kore.host.HostConnection;
+import org.xbmc.kore.host.HostManager;
 import org.xbmc.kore.testhelpers.LoaderIdlingResource;
 import org.xbmc.kore.testhelpers.Utils;
 import org.xbmc.kore.testutils.Database;
 import org.xbmc.kore.testutils.tcpserver.MockTcpServer;
 import org.xbmc.kore.testutils.tcpserver.handlers.AddonsHandler;
+import org.xbmc.kore.testutils.tcpserver.handlers.FilesHandler;
 import org.xbmc.kore.testutils.tcpserver.handlers.ApplicationHandler;
 import org.xbmc.kore.testutils.tcpserver.handlers.InputHandler;
 import org.xbmc.kore.testutils.tcpserver.handlers.JSONConnectionHandlerManager;
@@ -88,6 +91,7 @@ abstract public class AbstractTestClass<T extends AppCompatActivity> {
         manager.addHandler(applicationHandler);
         manager.addHandler(inputHandler);
         manager.addHandler(new AddonsHandler());
+        manager.addHandler(new FilesHandler());
         manager.addHandler(playlistHandler);
         manager.addHandler(new JSONRPCHandler());
         server = new MockTcpServer(manager);
@@ -99,9 +103,18 @@ abstract public class AbstractTestClass<T extends AppCompatActivity> {
 
         activityTestRule = getActivityTestRule();
 
-        final Context context = activityTestRule.getActivity();
-        if (context == null)
-            throw new RuntimeException("Could not get context. Maybe activity failed to start?");
+        // The activity under test is launched only after the host, preferences and database have been set up.
+        // Activities that show media expect a configured host, and tearDown removes all hosts, so subclasses
+        // must create their ActivityTestRule with launchActivity set to false.
+        if (activityTestRule.getActivity() != null)
+            throw new IllegalStateException("Create the ActivityTestRule with launchActivity = false");
+
+        // An expanded notification shade (e.g. left open by an edge swipe) takes window focus from the activity,
+        // which makes Espresso and the Compose touchpad ignore all input
+        InstrumentationRegistry.getInstrumentation().getUiAutomation()
+                               .executeShellCommand("cmd statusbar collapse").close();
+
+        final Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
 
         Utils.clearSharedPreferences(context);
         //Prevent drawer from opening when we start a new activity
@@ -116,20 +129,19 @@ abstract public class AbstractTestClass<T extends AppCompatActivity> {
                                     HostConnection.PROTOCOL_TCP, HostInfo.DEFAULT_HTTP_PORT,
                                     server.getPort(), useEventServer, kodiMajorVersion);
 
-        loaderIdlingResource = new LoaderIdlingResource(activityTestRule.getActivity().getSupportLoaderManager());
-        IdlingRegistry.getInstance().register(loaderIdlingResource);
-
         Utils.disableAnimations(context);
 
         Utils.setupMediaProvider(context);
 
         Database.fill(hostInfo, context, context.getContentResolver());
 
-        Utils.switchHost(context, activityTestRule.getActivity(), hostInfo);
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(
+                () -> HostManager.getInstance(context).switchHost(hostInfo));
 
-        //Relaunch the activity for the changes (Host selection, preference changes, and database fill) to take effect
-        activityTestRule.finishActivity();
         activityTestRule.launchActivity(new Intent());
+
+        loaderIdlingResource = new LoaderIdlingResource(activityTestRule.getActivity().getSupportLoaderManager());
+        IdlingRegistry.getInstance().register(loaderIdlingResource);
     }
 
     @After
@@ -137,10 +149,11 @@ abstract public class AbstractTestClass<T extends AppCompatActivity> {
         if ( loaderIdlingResource != null )
             IdlingRegistry.getInstance().unregister(loaderIdlingResource);
 
+        inputHandler.reset();
         applicationHandler.reset();
         playerHandler.reset();
 
-        Context context = activityTestRule.getActivity();
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         Database.flush(context.getContentResolver());
         Utils.enableAnimations(context);
     }

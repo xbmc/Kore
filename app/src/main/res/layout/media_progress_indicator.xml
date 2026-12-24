@@ -14,23 +14,25 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 -->
+<!-- Elapsed time, M3 slider styled SeekBar, total time -->
 <merge xmlns:android="http://schemas.android.com/apk/res/android">
     <TextView
         android:id="@+id/mpi_progress"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:text="@string/zeroprogress"
-        style="@style/Widget.Kore.TextView.SeekBar"/>
+        style="@style/Widget.Kore.Playing.TextView.Time"/>
     <SeekBar
         android:id="@+id/mpi_seek_bar"
         android:layout_width="0dp"
         android:layout_weight="1"
         android:layout_height="match_parent"
-        android:layout_margin="4dp"
-        style="@style/Widget.Kore.SeekBar" />
+        android:layout_marginStart="@dimen/kore_spacing_s"
+        android:layout_marginEnd="@dimen/kore_spacing_s"
+        style="@style/Widget.Kore.Playing.SeekBar" />
     <TextView
         android:id="@+id/mpi_duration"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
-        style="@style/Widget.Kore.TextView.SeekBar"/>
+        style="@style/Widget.Kore.Playing.TextView.Time"/>
 </merge>

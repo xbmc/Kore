@@ -16,9 +16,12 @@
 
 package org.xbmc.kore.testhelpers;
 
+import android.os.SystemClock;
+
 import org.xbmc.kore.testutils.tcpserver.handlers.InputHandler;
 
-import static junit.framework.Assert.assertTrue;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 import static org.xbmc.kore.tests.ui.AbstractTestClass.getInputHandler;
 
 public class TestUtils {
@@ -32,14 +35,19 @@ public class TestUtils {
         InputHandler inputHandler = getInputHandler();
         assertTrue(inputHandler != null);
 
+        // The transport runs on its own executor, outside Compose and Espresso idleness.
+        long deadline = SystemClock.uptimeMillis() + 2000;
+        while (inputHandler.getMethodName() == null && SystemClock.uptimeMillis() < deadline)
+            SystemClock.sleep(10);
+
         String methodNameReceived = inputHandler.getMethodName();
         assertTrue(methodNameReceived != null);
-        assertTrue(methodNameReceived.contentEquals(methodName));
+        assertEquals(methodName, methodNameReceived);
 
         if (executeAction != null) {
             String actionReceived = inputHandler.getAction();
             assertTrue(actionReceived != null);
-            assertTrue(actionReceived.contentEquals(executeAction));
+            assertEquals(executeAction, actionReceived);
         }
     }
 }
