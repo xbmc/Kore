@@ -48,8 +48,7 @@ public class TVShowsActivityTests extends AbstractTestClass<TVShowsActivity> {
     private final String EPISODE_TITLE = "The Rabbit Hole";
 
     @Rule
-    public ActivityTestRule<TVShowsActivity> mActivityRule = new ActivityTestRule<>(
-            TVShowsActivity.class);
+    public ActivityTestRule<TVShowsActivity> mActivityRule = new ActivityTestRule<>(TVShowsActivity.class, false, false);
 
     @Override
     protected ActivityTestRule<TVShowsActivity> getActivityTestRule() {

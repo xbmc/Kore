@@ -50,6 +50,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+        }
         release {
             if (System.getenv("KODI_ANDROID_STORE_FILE") != null) {
                 signingConfig signingConfigs.release
@@ -136,7 +139,7 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
     androidTestImplementation 'androidx.test.espresso:espresso-contrib:3.5.1'
     androidTestImplementation 'androidx.legacy:legacy-support-v13:1.0.0'
-    androidTestImplementation 'org.hamcrest:hamcrest-library:2.2'
+    androidTestImplementation('org.hamcrest:hamcrest-library') { version { strictly '1.3' } }
     androidTestImplementation 'junit:junit:4.13.2'
     androidTestUtil 'androidx.test:orchestrator:1.4.2'
 
@@ -147,12 +150,12 @@ dependencies {
 }
 
 def adb = android.getAdbExecutable().toString()
+def debugAppId = android.defaultConfig.applicationId + android.buildTypes.debug.applicationIdSuffix
 afterEvaluate {
     tasks.register('grantAnimationPermissionDev', Exec) {
         dependsOn installDebug
         doFirst {
-            println("Executing: $adb shell pm grant $android.defaultConfig.applicationId android.permission.SET_ANIMATION_SCALE")
-            commandLine "$adb shell pm grant $android.defaultConfig.applicationId android.permission.SET_ANIMATION_SCALE".split(' ')
+            commandLine adb, 'shell', 'pm', 'grant', debugAppId, 'android.permission.SET_ANIMATION_SCALE'
         }
     }
     tasks.each { task ->
