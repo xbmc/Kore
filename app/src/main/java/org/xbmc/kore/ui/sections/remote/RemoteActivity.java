@@ -28,9 +28,7 @@ import android.view.WindowManager;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.widget.Toolbar;
-import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.preference.PreferenceManager;
 import androidx.viewpager2.widget.ViewPager2;
@@ -105,9 +103,7 @@ public class RemoteActivity
         binding = ActivityRemoteBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Set activity to full screen and protect the top app bar and the content from the top/bottom insets
-        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-
+        // Protect the top app bar and the content from the top/bottom insets
         ViewCompat.setOnApplyWindowInsetsListener(binding.defaultToolbar, (v, windowInsets) -> {
             ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
             mlp.topMargin = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()).top;
@@ -115,15 +111,12 @@ public class RemoteActivity
             return windowInsets;
         });
 
-        OnApplyWindowInsetsListener bottomInsetsListener = (v, windowInsets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.pager, (v, windowInsets) -> {
             ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
             mlp.bottomMargin = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom;
             v.setLayoutParams(mlp);
             return windowInsets;
-        };
-
-        ViewCompat.setOnApplyWindowInsetsListener(binding.pager, bottomInsetsListener);
-        ViewCompat.setOnApplyWindowInsetsListener(binding.navigationDrawer, bottomInsetsListener);
+        });
 
         // Set up the drawer.
         navigationDrawerFragment = (NavigationDrawerFragment) getSupportFragmentManager()
@@ -147,6 +140,12 @@ public class RemoteActivity
 
         // Periodic Check of Kodi version
         hostManager.checkAndUpdateKodiVersion();
+    }
+
+    @Override
+    protected boolean handlesWindowInsets() {
+        // The app bar and pager apply the insets themselves, see onCreate
+        return true;
     }
 
     @Override

@@ -37,6 +37,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.core.view.GravityCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
@@ -59,6 +60,7 @@ import org.xbmc.kore.ui.sections.video.MoviesActivity;
 import org.xbmc.kore.ui.sections.video.PVRActivity;
 import org.xbmc.kore.ui.sections.video.TVShowsActivity;
 import org.xbmc.kore.utils.LogUtils;
+import org.xbmc.kore.utils.UIUtils;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -134,6 +136,11 @@ public class NavigationDrawerFragment extends Fragment {
                              Bundle savedInstanceState) {
         mDrawerListView = (ListView) inflater.inflate(R.layout.fragment_navigation_drawer,
                 container, false);
+        // The drawer covers the whole height of the screen, behind the system bars
+        mDrawerListView.setClipToPadding(false);
+        UIUtils.applyInsetsAsPadding(mDrawerListView,
+                                     WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout(),
+                                     true, true, false, true);
         mDrawerListView.setOnItemClickListener((parent, view, position, id) -> {
             DrawerItem item = (DrawerItem)parent.getItemAtPosition(position);
             selectItem(item, position);

@@ -31,7 +31,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/top_app_bar_layout"
-            style="@style/Widget.Kore.Toolbar">
+            style="@style/Widget.Kore.AppBarLayout">
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/default_toolbar"
                 android:layout_width="match_parent"
@@ -40,6 +40,9 @@
                 style="@style/Widget.Kore.Toolbar" />
         </com.google.android.material.appbar.AppBarLayout>
 
+        <!-- UIUtils.applyDefaultWindowInsets pads this container for the side insets and the IME only. The
+             hosted fragments add the navigation bar inset to their scrolling view (lists and detail screens
+             scroll behind the navigation bar); BaseMediaActivity pads any other fragment's root -->
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/fragment_container"
             android:layout_width="match_parent"
@@ -68,7 +71,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="bottom"
-            android:background="@drawable/background_round_top"
             style="@style/Widget.Kore.BottomPanel"
             app:behavior_hideable="true"
             app:behavior_peekHeight="@dimen/now_playing_panel_heigth"
