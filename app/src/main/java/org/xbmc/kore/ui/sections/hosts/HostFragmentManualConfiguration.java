@@ -15,7 +15,6 @@
  */
 package org.xbmc.kore.ui.sections.hosts;
 
-import android.app.ProgressDialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
@@ -28,7 +27,12 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
+import com.google.android.material.textfield.TextInputLayout;
 
 import org.xbmc.kore.R;
 import org.xbmc.kore.databinding.FragmentAddHostManualConfigurationBinding;
@@ -83,7 +87,7 @@ public class HostFragmentManualConfiguration extends Fragment {
 
     public static String CANCEL_BUTTON_LABEL_ARG = PREFIX + ".cancel_button_label";
     private HostManualConfigurationListener listener;
-    private ProgressDialog progressDialog;
+    private AlertDialog progressDialog;
 
     private FragmentAddHostManualConfigurationBinding binding;
 
@@ -95,10 +99,10 @@ public class HostFragmentManualConfiguration extends Fragment {
         binding = FragmentAddHostManualConfigurationBinding.inflate(inflater, container, false);
        // By default, use TCP
         binding.kodiUseTcp.setChecked(true);
-        binding.kodiUseTcp.setOnCheckedChangeListener((buttonView, isChecked) -> binding.kodiTcpPort.setEnabled(isChecked));
+        binding.kodiUseTcp.setOnCheckedChangeListener((buttonView, isChecked) -> binding.kodiTcpPortLayout.setEnabled(isChecked));
 
         binding.kodiUseEventServer.setChecked(true);
-        binding.kodiUseEventServer.setOnCheckedChangeListener((buttonView, isChecked) -> binding.kodiEventServerPort.setEnabled(isChecked));
+        binding.kodiUseEventServer.setOnCheckedChangeListener((buttonView, isChecked) -> binding.kodiEventServerPortLayout.setEnabled(isChecked));
 
         // Check if we were given a host info
         assert getArguments() != null;
@@ -129,7 +133,7 @@ public class HostFragmentManualConfiguration extends Fragment {
                 binding.kodiPassword.setText(hostPassword);
 
             binding.kodiUseTcp.setChecked(!(hostProtocol == HostConnection.PROTOCOL_HTTP));
-            binding.kodiTcpPort.setEnabled(binding.kodiUseTcp.isChecked());
+            binding.kodiTcpPortLayout.setEnabled(binding.kodiUseTcp.isChecked());
 
             if (hostTcpPort != HostInfo.DEFAULT_TCP_PORT)
                 binding.kodiTcpPort.setText(String.valueOf(hostTcpPort));
@@ -141,7 +145,7 @@ public class HostFragmentManualConfiguration extends Fragment {
             binding.kodiDirectShare.setChecked(directShare);
 
             binding.kodiUseEventServer.setChecked(hostUseEventServer);
-            binding.kodiEventServerPort.setEnabled(binding.kodiUseEventServer.isChecked());
+            binding.kodiEventServerPortLayout.setEnabled(binding.kodiUseEventServer.isChecked());
             if (hostEventServerPort != HostInfo.DEFAULT_EVENT_SERVER_PORT)
                 binding.kodiEventServerPort.setText(String.valueOf(hostEventServerPort));
         }
@@ -152,7 +156,7 @@ public class HostFragmentManualConfiguration extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        progressDialog = new ProgressDialog(requireContext());
+        HostsWizardUi.applyWindowInsets(binding.getRoot(), binding.hostsWizardScroll);
 
         // Next button
         binding.includeWizardButtonBar.next.setText(R.string.test_connection);
@@ -189,6 +193,10 @@ public class HostFragmentManualConfiguration extends Fragment {
         binding = null;
     }
 
+    private void dismissProgressDialog() {
+        if (progressDialog != null) progressDialog.dismiss();
+    }
+
     private static boolean isValidPort(int port) {
         return port > 0 && port <= 65535;
     }
@@ -199,12 +207,31 @@ public class HostFragmentManualConfiguration extends Fragment {
     }
 
     /**
+     * Shows a validation message, both as a snackbar and as the error text of the offending field
+     */
+    private void showFieldError(TextInputLayout fieldLayout, @StringRes int messageResId) {
+        fieldLayout.setError(getString(messageResId));
+        showMessage(messageResId);
+    }
+
+    private void clearFieldErrors() {
+        TextInputLayout[] fieldLayouts = {
+                binding.kodiNameLayout, binding.kodiIpAddressLayout, binding.kodiHttpPortLayout,
+                binding.kodiTcpPortLayout, binding.kodiEventServerPortLayout
+        };
+        for (TextInputLayout fieldLayout : fieldLayouts) {
+            fieldLayout.setError(null);
+        }
+    }
+
+    /**
      * Tests a connection with the values set in the UI.
      * Checks whether the values are correctly set, and then tries to make
      * a ping call. First through HTTP, and if it succeeds, through TCP to
      * check availability. Finally adds the host and advances the wizard
      */
     private void testConnection() {
+        clearFieldErrors();
         String kodiName = binding.kodiName.getText().toString();
 
         boolean isHttps = false;
@@ -245,14 +272,14 @@ public class HostFragmentManualConfiguration extends Fragment {
 
         if (implicitPort != null) {
             if (!isValidPort(implicitPort)) {
-                showMessage(R.string.wizard_invalid_http_port_specified);
+                showFieldError(binding.kodiHttpPortLayout, R.string.wizard_invalid_http_port_specified);
                 binding.kodiHttpPort.requestFocus();
                 return;
             }
             kodiHttpPort = implicitPort;
         } else if (explicitPort != null) {
             if (!isValidPort(explicitPort)) {
-                showMessage(R.string.wizard_invalid_http_port_specified);
+                showFieldError(binding.kodiHttpPortLayout, R.string.wizard_invalid_http_port_specified);
                 binding.kodiHttpPort.requestFocus();
                 return;
             }
@@ -292,19 +319,19 @@ public class HostFragmentManualConfiguration extends Fragment {
 
         // Check Kodi name and address
         if (TextUtils.isEmpty(kodiName)) {
-            showMessage(R.string.wizard_no_name_specified);
+            showFieldError(binding.kodiNameLayout, R.string.wizard_no_name_specified);
             binding.kodiName.requestFocus();
             return;
         } else if (TextUtils.isEmpty(kodiAddress)) {
-            showMessage(R.string.wizard_no_address_specified);
+            showFieldError(binding.kodiIpAddressLayout, R.string.wizard_no_address_specified);
             binding.kodiIpAddress.requestFocus();
             return;
         } else if (kodiTcpPort <= 0) {
-            showMessage(R.string.wizard_invalid_tcp_port_specified);
+            showFieldError(binding.kodiTcpPortLayout, R.string.wizard_invalid_tcp_port_specified);
             binding.kodiTcpPort.requestFocus();
             return;
         } else if (kodiEventServerPort <= 0) {
-            showMessage(R.string.wizard_invalid_tcp_port_specified);
+            showFieldError(binding.kodiEventServerPortLayout, R.string.wizard_invalid_tcp_port_specified);
             binding.kodiEventServerPort.requestFocus();
             return;
         }
@@ -325,10 +352,17 @@ public class HostFragmentManualConfiguration extends Fragment {
         checkedHostInfo.setWolPort(kodiWolPort);
         checkedHostInfo.setShowAsDirectShareTarget(binding.kodiDirectShare.isChecked());
 
-        progressDialog.setTitle(String.format(getResources().getString(R.string.wizard_connecting_to_xbmc_title), kodiName));
-        progressDialog.setMessage(getResources().getString(R.string.wizard_connecting_to_xbmc_message));
-        progressDialog.setCancelable(false);
-        progressDialog.setIndeterminate(true);
+        LinearProgressIndicator progressIndicator = new LinearProgressIndicator(requireContext());
+        progressIndicator.setIndeterminate(true);
+        int padding = getResources().getDimensionPixelSize(R.dimen.kore_spacing_xl);
+        progressIndicator.setPadding(padding, padding / 2, padding, 0);
+        dismissProgressDialog();
+        progressDialog = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(String.format(getResources().getString(R.string.wizard_connecting_to_xbmc_title), kodiName))
+                .setMessage(R.string.wizard_connecting_to_xbmc_message)
+                .setView(progressIndicator)
+                .setCancelable(false)
+                .create();
         progressDialog.setOnShowListener(dialog -> {
             // Let's ping the host through HTTP
             chainCallCheckHttpConnection(checkedHostInfo);
@@ -446,7 +480,7 @@ public class HostFragmentManualConfiguration extends Fragment {
                 hostInfo.setMacAddress(localMacAddress);
                 handler.post(() -> {
                     if (isAdded()) {
-                        progressDialog.dismiss();
+                        dismissProgressDialog();
                         listener.onHostManualConfigurationNext(hostInfo);
                     }
                 });
@@ -454,7 +488,7 @@ public class HostFragmentManualConfiguration extends Fragment {
         } else {
             // Mac address was supplied
             if (isAdded()) {
-                progressDialog.dismiss();
+                dismissProgressDialog();
                 listener.onHostManualConfigurationNext(hostInfo);
             }
         }
@@ -468,7 +502,7 @@ public class HostFragmentManualConfiguration extends Fragment {
     private void hostConnectionError(int errorCode, String description) {
         if (!isAdded()) return;
 
-        progressDialog.dismiss();
+        dismissProgressDialog();
         LogUtils.LOGD(TAG, "An error occurred during connection testint. Message: " + description);
         switch (errorCode) {
             case ApiException.HTTP_RESPONSE_CODE_UNAUTHORIZED:

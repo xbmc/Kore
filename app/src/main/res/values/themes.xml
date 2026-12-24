@@ -54,8 +54,6 @@
 
         <item name="colorInProgress">?attr/colorTertiary</item>
         <item name="colorFinished">?attr/colorSecondary</item>
-        <item name="colorWizardTitleText">?attr/colorSecondary</item>
-        <item name="colorWizardTitleBackground">?attr/colorOnSecondary</item>
 
         <item name="kodiStatusConnected">?attr/colorPrimary</item>
         <item name="kodiStatusConnecting">?attr/colorTertiary</item>
@@ -90,8 +88,6 @@
 
         <item name="colorInProgress">?attr/colorTertiary</item>
         <item name="colorFinished">?attr/colorSecondary</item>
-        <item name="colorWizardTitleText">?attr/colorOnSecondary</item>
-        <item name="colorWizardTitleBackground">?attr/colorSecondary</item>
 
         <item name="kodiStatusConnected">?attr/colorPrimary</item>
         <item name="kodiStatusConnecting">?attr/colorTertiary</item>

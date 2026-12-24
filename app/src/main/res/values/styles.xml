@@ -140,10 +140,6 @@
         <item name="android:stretchMode">columnWidth</item>
     </style>
 
-    <style name="Widget.Kore.Grid.Host" parent="Widget.Kore.Grid">
-        <item name="android:fastScrollEnabled">true</item>
-    </style>
-
     <style name="Widget.Kore.Grid.Media" parent="Widget.Kore.Grid">
         <item name="fastScrollPopupBgColor">?attr/colorOnSurfaceVariant</item>
         <item name="fastScrollPopupTextColor">?attr/colorSurfaceVariant</item>
@@ -309,24 +305,6 @@
     <style name="Widget.Kore.TextView" parent="Widget.Kore">
         <item name="android:gravity">start</item>
         <item name="android:ellipsize">end</item>
-    </style>
-
-    <style name="Widget.Kore.TextView.WizardTitle" parent="Widget.Kore.TextView">
-        <item name="android:textAppearance">@style/TextAppearance.Material3.HeadlineMedium</item>
-        <item name="android:textColor">?attr/colorWizardTitleText</item>
-        <item name="android:gravity">start|bottom</item>
-        <item name="android:padding">@dimen/large_padding</item>
-        <item name="android:maxLines">2</item>
-    </style>
-
-    <style name="Widget.Kore.TextView.WizardMessage" parent="Widget.Kore.TextView">
-        <item name="android:textAppearance">@style/TextAppearance.Material3.BodyLarge</item>
-        <item name="android:padding">@dimen/large_padding</item>
-    </style>
-
-    <style name="Widget.Kore.TextView.Edit" parent="Widget.Kore.TextView">
-        <item name="android:textAppearance">@style/TextAppearance.Material3.BodyMedium</item>
-        <item name="android:singleLine">true</item>
     </style>
 
     <style name="Widget.Kore.TextView.MediaTitle" parent="Widget.Kore.TextView">
