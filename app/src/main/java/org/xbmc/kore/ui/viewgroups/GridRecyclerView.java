@@ -112,7 +112,9 @@ public class GridRecyclerView extends FastScrollRecyclerView {
     protected void onMeasure(int widthSpec, int heightSpec) {
         super.onMeasure(widthSpec, heightSpec);
 
-        int spanCount = Math.max(1, getMeasuredWidth() / columnWidth);
+        // Columns share the width inside the padding (lists are padded to the screen margins)
+        int availableWidth = getMeasuredWidth() - getPaddingLeft() - getPaddingRight();
+        int spanCount = Math.max(1, availableWidth / columnWidth);
         multiColumnSupported = spanCount > 1;
 
         if (columnCount == AUTO_FIT) {

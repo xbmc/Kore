@@ -25,12 +25,14 @@ import android.os.Build;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.annotation.Config;
 import org.xbmc.kore.host.HostInfo;
+import org.xbmc.kore.provider.MediaContract;
 import org.xbmc.kore.provider.MediaProvider;
 import org.xbmc.kore.testutils.Database;
 
@@ -41,7 +43,7 @@ import org.xbmc.kore.testutils.Database;
 public class AbstractTestClass {
     protected static HostInfo hostInfo;
     private static ContentResolver contentResolver = ApplicationProvider.getApplicationContext().getContentResolver();
-    private static final String AUTHORITY = "org.xbmc.kore.provider";
+    private static final String AUTHORITY = MediaContract.CONTENT_AUTHORITY;
     ContentProviderClient client;
 
     @Before
@@ -58,5 +60,10 @@ public class AbstractTestClass {
         hostInfo = Database.addHost(ApplicationProvider.getApplicationContext());
 
         Database.fill(hostInfo, ApplicationProvider.getApplicationContext(), contentResolver);
+    }
+
+    @After
+    public void closeProviderClient() {
+        if (client != null) client.close();
     }
 }

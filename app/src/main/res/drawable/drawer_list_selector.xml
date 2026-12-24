@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawer list selector: only a keyboard/D-pad focus highlight in the item pill shape. Touch feedback comes
+     from the ripples in the item backgrounds. Uses layer offsets rather than an <inset>, because a list
+     selector's padding is added to the ListView's padding -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:state_pressed="false">
+        <layer-list>
+            <item
+                android:left="@dimen/drawer_item_inset_horizontal"
+                android:right="@dimen/drawer_item_inset_horizontal">
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/drawer_item_corner" />
+                    <solid android:color="?attr/colorControlHighlight" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

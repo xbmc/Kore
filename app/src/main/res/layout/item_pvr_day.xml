@@ -14,32 +14,22 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 -->
-
-<RelativeLayout
+<!-- PVR guide day header -->
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
     <TextView
         android:id="@+id/day"
+        style="@style/Widget.Kore.List.SectionHeader"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentStart="true"
-        android:textAppearance="@style/Widget.Kore.TextView.Day"
-        android:paddingTop="@dimen/small_padding"
-        android:paddingBottom="@dimen/tiny_padding"
-        android:paddingLeft="@dimen/small_padding"
-        android:paddingRight="@dimen/small_padding"/>
+        android:layout_height="wrap_content"/>
 
-    <!-- Simple separator -->
+    <!-- Kept (hidden) for compatibility. Section headers replace the old divider line -->
     <View
         android:id="@+id/separator"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_alignParentStart="true"
-        android:layout_below="@id/day"
-        android:layout_marginBottom="@dimen/tiny_padding"
-        android:layout_marginLeft="@dimen/small_padding"
-        android:layout_marginRight="@dimen/small_padding"
-        android:background="?attr/colorPrimary"/>
-</RelativeLayout>
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"/>
+</FrameLayout>

@@ -15,6 +15,43 @@
    limitations under the License.
 -->
 <resources>
+    <!--
+    Kore design tokens (Material 3 refresh). Prefer these over ad hoc values in new and restyled layouts.
+    -->
+    <!-- Spacing scale (4dp grid) -->
+    <dimen name="kore_spacing_xxs">2dp</dimen>
+    <dimen name="kore_spacing_xs">4dp</dimen>
+    <dimen name="kore_spacing_s">8dp</dimen>
+    <dimen name="kore_spacing_m">12dp</dimen>
+    <dimen name="kore_spacing_l">16dp</dimen>
+    <dimen name="kore_spacing_xl">24dp</dimen>
+    <dimen name="kore_spacing_xxl">32dp</dimen>
+    <!-- Semantic spacing -->
+    <dimen name="kore_screen_margin">16dp</dimen>
+    <dimen name="kore_list_item_padding_horizontal">16dp</dimen>
+    <dimen name="kore_list_item_padding_vertical">12dp</dimen>
+    <dimen name="kore_list_item_spacing">4dp</dimen>
+    <dimen name="kore_list_item_min_height">56dp</dimen>
+    <dimen name="kore_card_padding">16dp</dimen>
+    <dimen name="kore_card_spacing">8dp</dimen>
+    <dimen name="kore_section_header_padding_top">24dp</dimen>
+    <dimen name="kore_section_header_padding_bottom">8dp</dimen>
+    <dimen name="kore_icon_button_size">48dp</dimen>
+    <!-- Empty state (Widget.Kore.EmptyState): icon in an 88dp tonal circle, text kept to a readable width -->
+    <dimen name="kore_empty_state_icon_container_size">88dp</dimen>
+    <dimen name="kore_empty_state_icon_padding">24dp</dimen>
+    <dimen name="kore_empty_state_max_width">420dp</dimen>
+
+    <!-- Shape scale, wired to the theme's shapeCornerSize* attributes -->
+    <dimen name="kore_corner_extra_small">4dp</dimen>
+    <dimen name="kore_corner_small">12dp</dimen>
+    <dimen name="kore_corner_medium">16dp</dimen>
+    <dimen name="kore_corner_large">20dp</dimen>
+    <dimen name="kore_corner_large_increased">24dp</dimen>
+    <dimen name="kore_corner_extra_large">28dp</dimen>
+    <dimen name="kore_corner_extra_large_increased">32dp</dimen>
+    <dimen name="kore_corner_extra_extra_large">48dp</dimen>
+
     <dimen name="image_grid_margin">4dp</dimen>
 
     <dimen name="wizard_title">144dp</dimen>
@@ -31,8 +68,8 @@
     <dimen name="medium_icon_size">32dp</dimen>
     <dimen name="large_icon_size">64dp</dimen>
 
-    <dimen name="corner_radius_image_list">8dp</dimen>
-    <dimen name="corner_radius_image_poster">12dp</dimen>
+    <dimen name="corner_radius_image_list">@dimen/kore_corner_small</dimen>
+    <dimen name="corner_radius_image_poster">@dimen/kore_corner_medium</dimen>
 
     <dimen name="text_size_small">12sp</dimen>
     <dimen name="text_size_medium">14sp</dimen>
@@ -52,8 +89,6 @@
     <!-- Per the design guidelines, navigation drawers should be between 240dp and 320dp:
          https://developer.android.com/design/patterns/navigation-drawer.html -->
 	<dimen name="navigation_drawer_width">300dp</dimen>
-	<dimen name="navigation_drawer_item_height">48dp</dimen>
-    <dimen name="navigation_drawer_item_hosts_height">168dp</dimen>
 
     <!-- Image sizes on Kodi
     banner: 1000 x 185
@@ -121,8 +156,6 @@
 
     <dimen name="recordinglist_art_width">74dp</dimen>
     <dimen name="recordinglist_art_heigth">74dp</dimen>
-
-    <dimen name="epg_time_width">56dp</dimen>
 
     <dimen name="now_playing_panel_heigth">72dp</dimen>
     <dimen name="now_playing_panel_art_heigth">72dp</dimen>
