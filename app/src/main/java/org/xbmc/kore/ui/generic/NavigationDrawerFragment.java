@@ -53,6 +53,7 @@ import org.xbmc.kore.ui.sections.favourites.FavouritesActivity;
 import org.xbmc.kore.ui.sections.file.FileActivity;
 import org.xbmc.kore.ui.sections.hosts.HostManagerActivity;
 import org.xbmc.kore.ui.sections.localfile.LocalFileActivity;
+import org.xbmc.kore.ui.sections.musicvideos.MusicVideosActivity;
 import org.xbmc.kore.ui.sections.remote.RemoteActivity;
 import org.xbmc.kore.ui.sections.settings.SettingsActivity;
 import org.xbmc.kore.ui.sections.video.MoviesActivity;
@@ -84,6 +85,7 @@ public class NavigationDrawerFragment extends Fragment {
             ACTIVITY_MOVIES = 2,
             ACTIVITY_TVSHOWS = 3,
             ACTIVITY_MUSIC = 4,
+            ACTIVITY_MUSIC_VIDEOS = 12,
             ACTIVITY_PVR = 5,
             ACTIVITY_FILES = 6,
             ACTIVITY_ADDONS = 7,
@@ -162,6 +164,9 @@ public class NavigationDrawerFragment extends Fragment {
         if (shownItems.contains(String.valueOf(ACTIVITY_MUSIC)))
             items.add(new DrawerItem(DrawerItem.TYPE_NORMAL_ITEM, ACTIVITY_MUSIC,
                                      getString(R.string.music), R.drawable.ic_round_headphones_24));
+        if (addNewItem(hostId, ACTIVITY_MUSIC_VIDEOS) || shownItems.contains(String.valueOf(ACTIVITY_MUSIC_VIDEOS)))
+            items.add(new DrawerItem(DrawerItem.TYPE_NORMAL_ITEM, ACTIVITY_MUSIC_VIDEOS,
+                                     getString(R.string.section_music_videos), R.drawable.ic_music_video_24));
         if (shownItems.contains(String.valueOf(ACTIVITY_PVR)))
             items.add(new DrawerItem(DrawerItem.TYPE_NORMAL_ITEM, ACTIVITY_PVR,
                                      getString(R.string.pvr), R.drawable.ic_round_dvr_24));
@@ -317,6 +322,8 @@ public class NavigationDrawerFragment extends Fragment {
             return ACTIVITY_TVSHOWS;
         else if (activity instanceof MusicActivity)
             return ACTIVITY_MUSIC;
+        else if (activity instanceof MusicVideosActivity)
+            return ACTIVITY_MUSIC_VIDEOS;
         else if (activity instanceof PVRActivity)
             return ACTIVITY_PVR;
         else if (activity instanceof FavouritesActivity)
@@ -343,6 +350,7 @@ public class NavigationDrawerFragment extends Fragment {
         activityItemIdMap.put(ACTIVITY_REMOTE, RemoteActivity.class);
         activityItemIdMap.put(ACTIVITY_MOVIES, MoviesActivity.class);
         activityItemIdMap.put(ACTIVITY_MUSIC, MusicActivity.class);
+        activityItemIdMap.put(ACTIVITY_MUSIC_VIDEOS, MusicVideosActivity.class);
         activityItemIdMap.put(ACTIVITY_FAVOURITES, FavouritesActivity.class);
         activityItemIdMap.put(ACTIVITY_FILES, FileActivity.class);
         activityItemIdMap.put(ACTIVITY_LOCAL_FILES, LocalFileActivity.class);
@@ -352,6 +360,32 @@ public class NavigationDrawerFragment extends Fragment {
         activityItemIdMap.put(ACTIVITY_SETTINGS, SettingsActivity.class);
 
     }
+
+    /**
+     * Adds a section that came later than the host's saved side menu (the add host wizard saves one for every host).
+     * It happens only once, so hiding the section afterwards works
+     *
+     * @return Whether it was added now
+     */
+    private boolean addNewItem(int hostId, int itemId) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(requireContext());
+        String addedKey = "nav_drawer_item_added_" + itemId + "_" + hostId;
+        if (prefs.getBoolean(addedKey, false)) return false;
+
+        String itemsKey = Settings.getNavDrawerItemsPrefKey(hostId);
+        Set<String> savedItems = prefs.getStringSet(itemsKey, null);
+        // Nothing saved means the default, which has it
+        boolean add = savedItems != null && !savedItems.contains(String.valueOf(itemId));
+        SharedPreferences.Editor editor = prefs.edit().putBoolean(addedKey, true);
+        if (add) {
+            Set<String> items = new HashSet<>(savedItems);
+            items.add(String.valueOf(itemId));
+            editor.putStringSet(itemsKey, items);
+        }
+        editor.apply();
+        return add;
+    }
+
     private void selectItem(DrawerItem item, int position) {
         if (item.type == DrawerItem.TYPE_DIVIDER) return;
 
