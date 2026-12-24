@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navigation drawer sheet: colorSurfaceContainerLow with rounded end corners (LTR: right side).
+     The RTL twin lives in drawable-ldrtl -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/colorSurfaceContainerLow" />
+    <corners
+        android:topLeftRadius="0dp"
+        android:bottomLeftRadius="0dp"
+        android:topRightRadius="@dimen/drawer_sheet_corner"
+        android:bottomRightRadius="@dimen/drawer_sheet_corner" />
+</shape>

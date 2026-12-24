@@ -24,7 +24,6 @@
     Default color theme, generated on https://m3.material.io/theme-builder#/custom with seed #0f85a5
     Where appropriate colors where tweaked, changing their tone, using the tonal palletes provided by them theme builder
     -->
-    <color name="theme_kore_seed">#0f85a5</color>
     <color name="theme_kore_light_primary">#006781</color>
     <color name="theme_kore_light_onPrimary">#FFFFFF</color>
     <color name="theme_kore_light_primaryContainer">#B9EAFF</color>
@@ -41,9 +40,9 @@
     <color name="theme_kore_light_errorContainer">#FFDAD6</color>
     <color name="theme_kore_light_onError">#FFFFFF</color>
     <color name="theme_kore_light_onErrorContainer">#410002</color>
-    <color name="theme_kore_light_background">#FBFCFE</color>
+    <color name="theme_kore_light_background">#F8F9FB</color>
     <color name="theme_kore_light_onBackground">#191C1D</color>
-    <color name="theme_kore_light_surface">#FBFCFE</color>
+    <color name="theme_kore_light_surface">#F8F9FB</color>
     <color name="theme_kore_light_onSurface">#191C1D</color>
     <color name="theme_kore_light_surfaceVariant">#DCE4E8</color>
     <color name="theme_kore_light_onSurfaceVariant">#40484C</color>
@@ -51,9 +50,6 @@
     <color name="theme_kore_light_inverseOnSurface">#EFF1F2</color>
     <color name="theme_kore_light_inverseSurface">#2E3132</color>
     <color name="theme_kore_light_inversePrimary">#5FD4FD</color>
-    <color name="theme_kore_light_shadow">#000000</color>
-    <color name="theme_kore_light_surfaceTint">#006781</color>
-    <color name="theme_kore_light_surfaceTintColor">#006781</color>
     <color name="theme_kore_dark_primary">#5FD4FD</color>
     <color name="theme_kore_dark_onPrimary">#003544</color>
     <color name="theme_kore_dark_primaryContainer">#004D62</color>
@@ -70,19 +66,45 @@
     <color name="theme_kore_dark_errorContainer">#93000A</color>
     <color name="theme_kore_dark_onError">#690005</color>
     <color name="theme_kore_dark_onErrorContainer">#FFDAD6</color>
-    <color name="theme_kore_dark_background">#191C1D</color>
+    <color name="theme_kore_dark_background">#111415</color>
     <color name="theme_kore_dark_onBackground">#E1E3E4</color>
-    <color name="theme_kore_dark_surface">#191C1D</color>
+    <color name="theme_kore_dark_surface">#111415</color>
     <color name="theme_kore_dark_onSurface">#E1E3E4</color>
     <color name="theme_kore_dark_surfaceVariant">#40484C</color>
     <color name="theme_kore_dark_onSurfaceVariant">#C0C8CC</color>
     <color name="theme_kore_dark_outline">#8A9296</color>
-    <color name="theme_kore_dark_inverseOnSurface">#191C1D</color>
+    <color name="theme_kore_dark_inverseOnSurface">#2E3132</color>
     <color name="theme_kore_dark_inverseSurface">#E1E3E4</color>
     <color name="theme_kore_dark_inversePrimary">#006781</color>
-    <color name="theme_kore_dark_shadow">#000000</color>
-    <color name="theme_kore_dark_surfaceTint">#5FD4FD</color>
-    <color name="theme_kore_dark_surfaceTintColor">#5FD4FD</color>
+    <!-- Surface container family and fixed accent roles, from the same tonal palettes (M3 2023 tones) -->
+    <color name="theme_kore_light_surfaceDim">#D8DADC</color>
+    <color name="theme_kore_light_surfaceBright">#F8F9FB</color>
+    <color name="theme_kore_light_surfaceContainerLowest">#FFFFFF</color>
+    <color name="theme_kore_light_surfaceContainerLow">#F2F4F5</color>
+    <color name="theme_kore_light_surfaceContainer">#ECEEF0</color>
+    <color name="theme_kore_light_surfaceContainerHigh">#E7E8EA</color>
+    <color name="theme_kore_light_surfaceContainerHighest">#E1E3E4</color>
+    <color name="theme_kore_light_outlineVariant">#C0C8CC</color>
+    <color name="theme_kore_dark_surfaceDim">#111415</color>
+    <color name="theme_kore_dark_surfaceBright">#373A3B</color>
+    <color name="theme_kore_dark_surfaceContainerLowest">#0C0F10</color>
+    <color name="theme_kore_dark_surfaceContainerLow">#191C1D</color>
+    <color name="theme_kore_dark_surfaceContainer">#1D2022</color>
+    <color name="theme_kore_dark_surfaceContainerHigh">#272A2C</color>
+    <color name="theme_kore_dark_surfaceContainerHighest">#323537</color>
+    <color name="theme_kore_dark_outlineVariant">#40484C</color>
+    <color name="theme_kore_primaryFixed">#B9EAFF</color>
+    <color name="theme_kore_primaryFixedDim">#5FD4FD</color>
+    <color name="theme_kore_onPrimaryFixed">#001F29</color>
+    <color name="theme_kore_onPrimaryFixedVariant">#004D62</color>
+    <color name="theme_kore_secondaryFixed">#CFE6F1</color>
+    <color name="theme_kore_secondaryFixedDim">#B3CAD5</color>
+    <color name="theme_kore_onSecondaryFixed">#071E26</color>
+    <color name="theme_kore_onSecondaryFixedVariant">#354A53</color>
+    <color name="theme_kore_tertiaryFixed">#E1DFFF</color>
+    <color name="theme_kore_tertiaryFixedDim">#C4C3EB</color>
+    <color name="theme_kore_onTertiaryFixed">#181837</color>
+    <color name="theme_kore_onTertiaryFixedVariant">#434465</color>
 
     <!-- Tonal variations on palette generated with seed #0f85a5 -->
     <!-- Primary -->
@@ -155,9 +177,9 @@
     <color name="theme_kore_yellow_light_errorContainer">#FFDAD6</color>
     <color name="theme_kore_yellow_light_onError">#FFFFFF</color>
     <color name="theme_kore_yellow_light_onErrorContainer">#410002</color>
-    <color name="theme_kore_yellow_light_background">#FFFBFF</color>
+    <color name="theme_kore_yellow_light_background">#FFF8F3</color>
     <color name="theme_kore_yellow_light_onBackground">#1F1B16</color>
-    <color name="theme_kore_yellow_light_surface">#FFFBFF</color>
+    <color name="theme_kore_yellow_light_surface">#FFF8F3</color>
     <color name="theme_kore_yellow_light_onSurface">#1F1B16</color>
     <color name="theme_kore_yellow_light_surfaceVariant">#EEE1CF</color>
     <color name="theme_kore_yellow_light_onSurfaceVariant">#4E4639</color>
@@ -165,9 +187,6 @@
     <color name="theme_kore_yellow_light_inverseOnSurface">#F8EFE7</color>
     <color name="theme_kore_yellow_light_inverseSurface">#34302A</color>
     <color name="theme_kore_yellow_light_inversePrimary">#FFBA27</color>
-    <color name="theme_kore_yellow_light_shadow">#000000</color>
-    <color name="theme_kore_yellow_light_surfaceTint">#7D5800</color>
-    <color name="theme_kore_yellow_light_surfaceTintColor">#7D5800</color>
     <color name="theme_kore_yellow_dark_primary">#FFBA27</color>
     <color name="theme_kore_yellow_dark_onPrimary">#422C00</color>
     <color name="theme_kore_yellow_dark_primaryContainer">#5E4100</color>
@@ -184,19 +203,45 @@
     <color name="theme_kore_yellow_dark_errorContainer">#93000A</color>
     <color name="theme_kore_yellow_dark_onError">#690005</color>
     <color name="theme_kore_yellow_dark_onErrorContainer">#FFDAD6</color>
-    <color name="theme_kore_yellow_dark_background">#1F1B16</color>
+    <color name="theme_kore_yellow_dark_background">#16130E</color>
     <color name="theme_kore_yellow_dark_onBackground">#EAE1D9</color>
-    <color name="theme_kore_yellow_dark_surface">#1F1B16</color>
+    <color name="theme_kore_yellow_dark_surface">#16130E</color>
     <color name="theme_kore_yellow_dark_onSurface">#EAE1D9</color>
     <color name="theme_kore_yellow_dark_surfaceVariant">#4E4639</color>
     <color name="theme_kore_yellow_dark_onSurfaceVariant">#D1C5B4</color>
     <color name="theme_kore_yellow_dark_outline">#9A8F80</color>
-    <color name="theme_kore_yellow_dark_inverseOnSurface">#1F1B16</color>
+    <color name="theme_kore_yellow_dark_inverseOnSurface">#34302A</color>
     <color name="theme_kore_yellow_dark_inverseSurface">#EAE1D9</color>
     <color name="theme_kore_yellow_dark_inversePrimary">#7D5800</color>
-    <color name="theme_kore_yellow_dark_shadow">#000000</color>
-    <color name="theme_kore_yellow_dark_surfaceTint">#FFBA27</color>
-    <color name="theme_kore_yellow_dark_surfaceTintColor">#FFBA27</color>
+    <!-- Surface container family and fixed accent roles, from the same tonal palettes (M3 2023 tones) -->
+    <color name="theme_kore_yellow_light_surfaceDim">#E1D9D0</color>
+    <color name="theme_kore_yellow_light_surfaceBright">#FFF8F3</color>
+    <color name="theme_kore_yellow_light_surfaceContainerLowest">#FFFFFF</color>
+    <color name="theme_kore_yellow_light_surfaceContainerLow">#FBF2E9</color>
+    <color name="theme_kore_yellow_light_surfaceContainer">#F5ECE4</color>
+    <color name="theme_kore_yellow_light_surfaceContainerHigh">#EFE7DE</color>
+    <color name="theme_kore_yellow_light_surfaceContainerHighest">#EAE1D9</color>
+    <color name="theme_kore_yellow_light_outlineVariant">#D1C5B4</color>
+    <color name="theme_kore_yellow_dark_surfaceDim">#16130E</color>
+    <color name="theme_kore_yellow_dark_surfaceBright">#3D3833</color>
+    <color name="theme_kore_yellow_dark_surfaceContainerLowest">#110E09</color>
+    <color name="theme_kore_yellow_dark_surfaceContainerLow">#1F1B16</color>
+    <color name="theme_kore_yellow_dark_surfaceContainer">#231F1A</color>
+    <color name="theme_kore_yellow_dark_surfaceContainerHigh">#2D2924</color>
+    <color name="theme_kore_yellow_dark_surfaceContainerHighest">#38342E</color>
+    <color name="theme_kore_yellow_dark_outlineVariant">#4E4639</color>
+    <color name="theme_kore_yellow_primaryFixed">#FFDEA9</color>
+    <color name="theme_kore_yellow_primaryFixedDim">#FFBA27</color>
+    <color name="theme_kore_yellow_onPrimaryFixed">#271900</color>
+    <color name="theme_kore_yellow_onPrimaryFixedVariant">#5E4100</color>
+    <color name="theme_kore_yellow_secondaryFixed">#F7DFBB</color>
+    <color name="theme_kore_yellow_secondaryFixedDim">#DAC3A1</color>
+    <color name="theme_kore_yellow_onSecondaryFixed">#251A04</color>
+    <color name="theme_kore_yellow_onSecondaryFixedVariant">#54442A</color>
+    <color name="theme_kore_yellow_tertiaryFixed">#CFEBC0</color>
+    <color name="theme_kore_yellow_tertiaryFixedDim">#B3CEA6</color>
+    <color name="theme_kore_yellow_onTertiaryFixed">#0B2006</color>
+    <color name="theme_kore_yellow_onTertiaryFixedVariant">#364D2E</color>
 
     <!-- Purple color theme, seed #2e294e -->
     <color name="theme_kore_purple_light_primary">#5E52A7</color>
@@ -215,9 +260,9 @@
     <color name="theme_kore_purple_light_errorContainer">#FFDAD6</color>
     <color name="theme_kore_purple_light_onError">#FFFFFF</color>
     <color name="theme_kore_purple_light_onErrorContainer">#410002</color>
-    <color name="theme_kore_purple_light_background">#FFFBFF</color>
+    <color name="theme_kore_purple_light_background">#FDF8FD</color>
     <color name="theme_kore_purple_light_onBackground">#1C1B1F</color>
-    <color name="theme_kore_purple_light_surface">#FFFBFF</color>
+    <color name="theme_kore_purple_light_surface">#FDF8FD</color>
     <color name="theme_kore_purple_light_onSurface">#1C1B1F</color>
     <color name="theme_kore_purple_light_surfaceVariant">#E5E0EC</color>
     <color name="theme_kore_purple_light_onSurfaceVariant">#48454F</color>
@@ -225,9 +270,6 @@
     <color name="theme_kore_purple_light_inverseOnSurface">#F4EFF4</color>
     <color name="theme_kore_purple_light_inverseSurface">#313033</color>
     <color name="theme_kore_purple_light_inversePrimary">#C8BFFF</color>
-    <color name="theme_kore_purple_light_shadow">#000000</color>
-    <color name="theme_kore_purple_light_surfaceTint">#5E52A7</color>
-    <color name="theme_kore_purple_light_surfaceTintColor">#5E52A7</color>
     <color name="theme_kore_purple_dark_primary">#C8BFFF</color>
     <color name="theme_kore_purple_dark_onPrimary">#2F2175</color>
     <color name="theme_kore_purple_dark_primaryContainer">#463A8D</color>
@@ -244,21 +286,47 @@
     <color name="theme_kore_purple_dark_errorContainer">#93000A</color>
     <color name="theme_kore_purple_dark_onError">#690005</color>
     <color name="theme_kore_purple_dark_onErrorContainer">#FFDAD6</color>
-    <color name="theme_kore_purple_dark_background">#1C1B1F</color>
+    <color name="theme_kore_purple_dark_background">#141316</color>
     <color name="theme_kore_purple_dark_onBackground">#E5E1E6</color>
-    <color name="theme_kore_purple_dark_surface">#1C1B1F</color>
+    <color name="theme_kore_purple_dark_surface">#141316</color>
     <color name="theme_kore_purple_dark_onSurface">#E5E1E6</color>
     <color name="theme_kore_purple_dark_surfaceVariant">#48454F</color>
     <color name="theme_kore_purple_dark_onSurfaceVariant">#C9C5D0</color>
     <color name="theme_kore_purple_dark_outline">#928F99</color>
-    <color name="theme_kore_purple_dark_inverseOnSurface">#1C1B1F</color>
+    <color name="theme_kore_purple_dark_inverseOnSurface">#313033</color>
     <color name="theme_kore_purple_dark_inverseSurface">#E5E1E6</color>
     <color name="theme_kore_purple_dark_inversePrimary">#5E52A7</color>
-    <color name="theme_kore_purple_dark_shadow">#000000</color>
-    <color name="theme_kore_purple_dark_surfaceTint">#C8BFFF</color>
-    <color name="theme_kore_purple_dark_surfaceTintColor">#C8BFFF</color>
+    <!-- Surface container family and fixed accent roles, from the same tonal palettes (M3 2023 tones) -->
+    <color name="theme_kore_purple_light_surfaceDim">#DDD9DD</color>
+    <color name="theme_kore_purple_light_surfaceBright">#FDF8FD</color>
+    <color name="theme_kore_purple_light_surfaceContainerLowest">#FFFFFF</color>
+    <color name="theme_kore_purple_light_surfaceContainerLow">#F7F2F7</color>
+    <color name="theme_kore_purple_light_surfaceContainer">#F1ECF1</color>
+    <color name="theme_kore_purple_light_surfaceContainerHigh">#EBE7EC</color>
+    <color name="theme_kore_purple_light_surfaceContainerHighest">#E5E1E6</color>
+    <color name="theme_kore_purple_light_outlineVariant">#C9C5D0</color>
+    <color name="theme_kore_purple_dark_surfaceDim">#141316</color>
+    <color name="theme_kore_purple_dark_surfaceBright">#3A383C</color>
+    <color name="theme_kore_purple_dark_surfaceContainerLowest">#0E0E11</color>
+    <color name="theme_kore_purple_dark_surfaceContainerLow">#1C1B1F</color>
+    <color name="theme_kore_purple_dark_surfaceContainer">#201F23</color>
+    <color name="theme_kore_purple_dark_surfaceContainerHigh">#2B292D</color>
+    <color name="theme_kore_purple_dark_surfaceContainerHighest">#353438</color>
+    <color name="theme_kore_purple_dark_outlineVariant">#48454F</color>
+    <color name="theme_kore_purple_primaryFixed">#E5DEFF</color>
+    <color name="theme_kore_purple_primaryFixedDim">#C8BFFF</color>
+    <color name="theme_kore_purple_onPrimaryFixed">#190261</color>
+    <color name="theme_kore_purple_onPrimaryFixedVariant">#463A8D</color>
+    <color name="theme_kore_purple_secondaryFixed">#E5DFF9</color>
+    <color name="theme_kore_purple_secondaryFixedDim">#C9C3DC</color>
+    <color name="theme_kore_purple_onSecondaryFixed">#1C192B</color>
+    <color name="theme_kore_purple_onSecondaryFixedVariant">#474459</color>
+    <color name="theme_kore_purple_tertiaryFixed">#FFD8E7</color>
+    <color name="theme_kore_purple_tertiaryFixedDim">#ECB8CD</color>
+    <color name="theme_kore_purple_onTertiaryFixed">#301121</color>
+    <color name="theme_kore_purple_onTertiaryFixedVariant">#613B4D</color>
 
-    <!-- Purple color theme, seed #93b1a7 -->
+    <!-- Green color theme, seed #93b1a7 -->
     <color name="theme_kore_green_light_primary">#006B59</color>
     <color name="theme_kore_green_light_onPrimary">#FFFFFF</color>
     <color name="theme_kore_green_light_primaryContainer">#7BF8D9</color>
@@ -275,9 +343,9 @@
     <color name="theme_kore_green_light_errorContainer">#FFDAD6</color>
     <color name="theme_kore_green_light_onError">#FFFFFF</color>
     <color name="theme_kore_green_light_onErrorContainer">#410002</color>
-    <color name="theme_kore_green_light_background">#FAFDFA</color>
+    <color name="theme_kore_green_light_background">#F8FAF7</color>
     <color name="theme_kore_green_light_onBackground">#191C1B</color>
-    <color name="theme_kore_green_light_surface">#FAFDFA</color>
+    <color name="theme_kore_green_light_surface">#F8FAF7</color>
     <color name="theme_kore_green_light_onSurface">#191C1B</color>
     <color name="theme_kore_green_light_surfaceVariant">#DBE5E0</color>
     <color name="theme_kore_green_light_onSurfaceVariant">#3F4945</color>
@@ -285,9 +353,6 @@
     <color name="theme_kore_green_light_inverseOnSurface">#EFF1EE</color>
     <color name="theme_kore_green_light_inverseSurface">#2E3130</color>
     <color name="theme_kore_green_light_inversePrimary">#5CDBBE</color>
-    <color name="theme_kore_green_light_shadow">#000000</color>
-    <color name="theme_kore_green_light_surfaceTint">#006B59</color>
-    <color name="theme_kore_green_light_surfaceTintColor">#006B59</color>
     <color name="theme_kore_green_dark_primary">#5CDBBE</color>
     <color name="theme_kore_green_dark_onPrimary">#00382D</color>
     <color name="theme_kore_green_dark_primaryContainer">#005142</color>
@@ -304,112 +369,43 @@
     <color name="theme_kore_green_dark_errorContainer">#93000A</color>
     <color name="theme_kore_green_dark_onError">#690005</color>
     <color name="theme_kore_green_dark_onErrorContainer">#FFDAD6</color>
-    <color name="theme_kore_green_dark_background">#191C1B</color>
+    <color name="theme_kore_green_dark_background">#111413</color>
     <color name="theme_kore_green_dark_onBackground">#E1E3E0</color>
-    <color name="theme_kore_green_dark_surface">#191C1B</color>
+    <color name="theme_kore_green_dark_surface">#111413</color>
     <color name="theme_kore_green_dark_onSurface">#E1E3E0</color>
     <color name="theme_kore_green_dark_surfaceVariant">#3F4945</color>
     <color name="theme_kore_green_dark_onSurfaceVariant">#BFC9C4</color>
     <color name="theme_kore_green_dark_outline">#89938F</color>
-    <color name="theme_kore_green_dark_inverseOnSurface">#191C1B</color>
+    <color name="theme_kore_green_dark_inverseOnSurface">#2E3130</color>
     <color name="theme_kore_green_dark_inverseSurface">#E1E3E0</color>
     <color name="theme_kore_green_dark_inversePrimary">#006B59</color>
-    <color name="theme_kore_green_dark_shadow">#000000</color>
-    <color name="theme_kore_green_dark_surfaceTint">#5CDBBE</color>
-    <color name="theme_kore_green_dark_surfaceTintColor">#5CDBBE</color>
-
-    <!-- Other colors, not used -->
-    <color name="kore_blue_dark_background">#363640</color>
-    <color name="kore_blue_dark_surface">#363640</color>
-    <color name="kore_blue_dark_surface_variant">#3D3D4D</color>
-
-    <!-- Night Theme colors -->
-    <color name="dark_background">#ff1b1b1b</color>
-    <color name="dark_content_background">#ff333333</color>
-    <color name="dark_content_background_dim">#b4333333</color>
-    <color name="dark_selected_content_background">#ff404040</color>
-
-    <color name="default_accent_lighter">#FFB05F</color>
-    <color name="default_accent_light">#FF9A34</color>
-    <color name="default_accent">#FF8100</color>
-    <color name="default_accent_dark">#C66400</color>
-    <color name="default_accent_darker">#9C4F00</color>
-
-    <color name="estuary_blue_lighter">#499FB8</color>
-    <color name="estuary_blue_light">#278BA8</color>
-    <color name="estuary_blue">#0f85a5</color>
-        <color name="estuary_blue_dark">#04617B</color>
-    <color name="estuary_blue_darker">#024C61</color>
-
-    <!-- Day Theme colors -->
-    <color name="light_background">#ffebebeb</color>
-    <color name="light_content_background">#ffffffff</color>
-    <color name="light_content_background_dim">#c4ffffff</color>
-    <color name="light_selected_content_background">#fff3f3f3</color>
-
-    <color name="day_accent_lighter">#69BD57</color>
-    <color name="day_accent_light">#449F31</color>
-    <color name="day_accent">#2B8519</color>
-    <color name="day_accent_dark">#156604</color>
-    <color name="day_accent_darker">#0C4300</color>
-
-    <color name="day_primary_lighter">#DB6470</color>
-    <color name="day_primary_light">#B83945</color>
-    <color name="day_primary">#9A1C28</color>
-    <color name="day_primary_darker">#76040F</color>
-    <color name="day_primary_dark">#4D0007</color>
-
-    <!-- Mist Theme colors -->
-    <color name="mist_background">#ff192227</color>
-    <color name="mist_content_background">#ff263238</color>
-    <color name="mist_content_background_dim">#b4263238</color>
-    <color name="mist_selected_content_background">#ff43575d</color>
-
-    <color name="mist_accent_lighter">#FFE9CF</color>
-    <color name="mist_accent_light">#DEBC96</color>
-    <color name="mist_accent">#B99163</color>
-    <color name="mist_accent_dark">#966E40</color>
-    <color name="mist_accent_darker">#7A5021</color>
-
-    <color name="mist_primary_lighter">#8CA1AB</color>
-    <color name="mist_primary_light">#617E8C</color>
-    <color name="mist_primary">#416475</color>
-    <color name="mist_primary_dark">#2B4E5F</color>
-    <color name="mist_primary_darker">#173C4D</color>
-
-    <!-- Sunrise Theme colors -->
-    <color name="sunrise_background">#ffededed</color>
-    <color name="sunrise_content_background">#fffefefe</color>
-    <color name="sunrise_content_background_dim">#c4fefefe</color>
-    <color name="sunrise_selected_content_background">#fffefefe</color>
-
-    <color name="sunrise_primary">#FF813A</color>
-    <color name="sunrise_primary_dark">#ED5B09</color>
-    <color name="sunrise_accent_light">#44BA99</color>
-    <color name="sunrise_accent">#26A783</color>
-    <color name="sunrise_accent_dark">#069C72</color>
-
-    <!-- Sunset Theme colors -->
-    <color name="sunset_background">#ff1D2126</color>
-    <color name="sunset_content_background">#ff262C33</color>
-    <color name="sunset_content_background_dim">#b4262C33</color>
-    <color name="sunset_selected_content_background">#ff303740</color>
-
-    <color name="sunset_primary">#995AC7</color>
-    <color name="sunset_primary_dark">#7E3AAF</color>
-
-    <color name="sunset_accent_light">#B3CB65</color>
-    <color name="sunset_accent">#89A236</color>
-    <color name="sunset_accent_dark">#627A14</color>
-
-    <!-- General colors -->
-    <color name="white">@android:color/white</color>
-    <color name="white_dim_26pct">#43ffffff</color>
-    <color name="white_dim_50pct">#88ffffff</color>
-    <color name="white_dim_70pct">#b4ffffff</color>
-    <color name="white_dim_87pct">#deffffff</color>
-    <color name="black_dim_87pct">#de000000</color>
-    <color name="black_dim_54pct">#8a000000</color>
-    <color name="black_dim_26pct">#43000000</color>
-
+    <!-- Surface container family and fixed accent roles, from the same tonal palettes (M3 2023 tones) -->
+    <color name="theme_kore_green_light_surfaceDim">#D8DBD8</color>
+    <color name="theme_kore_green_light_surfaceBright">#F8FAF7</color>
+    <color name="theme_kore_green_light_surfaceContainerLowest">#FFFFFF</color>
+    <color name="theme_kore_green_light_surfaceContainerLow">#F2F4F1</color>
+    <color name="theme_kore_green_light_surfaceContainer">#ECEEEC</color>
+    <color name="theme_kore_green_light_surfaceContainerHigh">#E6E9E6</color>
+    <color name="theme_kore_green_light_surfaceContainerHighest">#E1E3E0</color>
+    <color name="theme_kore_green_light_outlineVariant">#BFC9C4</color>
+    <color name="theme_kore_green_dark_surfaceDim">#111413</color>
+    <color name="theme_kore_green_dark_surfaceBright">#363A38</color>
+    <color name="theme_kore_green_dark_surfaceContainerLowest">#0B0F0E</color>
+    <color name="theme_kore_green_dark_surfaceContainerLow">#191C1B</color>
+    <color name="theme_kore_green_dark_surfaceContainer">#1D201F</color>
+    <color name="theme_kore_green_dark_surfaceContainerHigh">#272B29</color>
+    <color name="theme_kore_green_dark_surfaceContainerHighest">#323634</color>
+    <color name="theme_kore_green_dark_outlineVariant">#3F4945</color>
+    <color name="theme_kore_green_primaryFixed">#7BF8D9</color>
+    <color name="theme_kore_green_primaryFixedDim">#5CDBBE</color>
+    <color name="theme_kore_green_onPrimaryFixed">#002019</color>
+    <color name="theme_kore_green_onPrimaryFixedVariant">#005142</color>
+    <color name="theme_kore_green_secondaryFixed">#CDE9DF</color>
+    <color name="theme_kore_green_secondaryFixedDim">#B1CCC3</color>
+    <color name="theme_kore_green_onSecondaryFixed">#07201A</color>
+    <color name="theme_kore_green_onSecondaryFixedVariant">#334B44</color>
+    <color name="theme_kore_green_tertiaryFixed">#C6E7FF</color>
+    <color name="theme_kore_green_tertiaryFixedDim">#AACBE3</color>
+    <color name="theme_kore_green_onTertiaryFixed">#001E2D</color>
+    <color name="theme_kore_green_onTertiaryFixedVariant">#294A5F</color>
 </resources>

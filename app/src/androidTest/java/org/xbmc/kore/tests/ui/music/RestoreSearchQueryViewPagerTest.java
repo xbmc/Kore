@@ -49,8 +49,7 @@ public class RestoreSearchQueryViewPagerTest extends AbstractTestClass<MusicActi
     private LoaderIdlingResource loaderIdlingResource;
 
     @Rule
-    public ActivityTestRule<MusicActivity> mActivityRule = new ActivityTestRule<>(
-            MusicActivity.class);
+    public ActivityTestRule<MusicActivity> mActivityRule = new ActivityTestRule<>(MusicActivity.class, false, false);
 
     @Override
     protected ActivityTestRule<MusicActivity> getActivityTestRule() {

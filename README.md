@@ -17,11 +17,17 @@ Kore is the official remote for [Kodi](http://kodi.tv/), and aims to be a simple
 
 ## Building
 
-1. Make sure you have a working [Android build system](http://developer.android.com/sdk/installing/studio-build.html);
-2. The version of Android SDK and Build Tools needed is specified in app/build.gradle. Make sure you have them installed;
-3. Install the version of [Android support library](http://developer.android.com/tools/support-library/setup.html) that is specified in app/gradle (dependencies section);
-4. Git pull
-5. Gradle should be able to fetch all the other needed libraries.
+Install JDK 17, Android SDK Platform 36, Build Tools 35.0.0 and Android SDK Platform
+Tools. Point `ANDROID_HOME` or `sdk.dir` in `local.properties` at the SDK.
+Run these commands from the checkout with a phone connected over ADB.
+
+```sh
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+The debug build appears as **Kore Debug** (`org.xbmc.kore.debug`). It has its own
+settings and media database, so you can keep the regular Kore installation.
 
 ## Testing
 

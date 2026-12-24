@@ -15,31 +15,49 @@
    limitations under the License.
 -->
 
-<!-- For when no results were found or an error occurred -->
+<!-- For when no results were found, while connecting / loading, or when an error occurred.
+     Centred on the plain surface: optional icon in a tonal circle, title, message and an optional tonal action.
+     The icon and the action are set up (and shown) by AbstractListFragment -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/status_panel"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:paddingTop="@dimen/default_padding"
-    android:layout_marginLeft="@dimen/small_padding"
-    android:layout_marginRight="@dimen/small_padding"
-    android:gravity="center_horizontal"
+    android:gravity="center"
+    android:paddingStart="@dimen/kore_spacing_xl"
+    android:paddingEnd="@dimen/kore_spacing_xl"
+    android:paddingTop="@dimen/kore_spacing_xl"
+    android:paddingBottom="@dimen/kore_spacing_xxl"
     android:visibility="gone">
+
+    <ImageView
+        android:id="@+id/status_icon"
+        style="@style/Widget.Kore.EmptyState.Icon"
+        android:layout_marginBottom="@dimen/kore_spacing_xl"
+        android:importantForAccessibility="no"
+        android:visibility="gone"
+        android:src="@drawable/ic_round_search_24"/>
 
     <TextView
         android:id="@+id/status_title"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        style="@style/Widget.Kore.TextView.InfoTitle"/>
+        style="@style/Widget.Kore.EmptyState.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
 
     <TextView
         android:id="@+id/status_message"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="3"
-        style="@style/Widget.Kore.TextView.InfoDetails"
-        android:gravity="top|center_horizontal"/>
+        style="@style/Widget.Kore.EmptyState.Message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/kore_spacing_s"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/status_action"
+        style="@style/Widget.Kore.Button.Tonal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/kore_spacing_xl"
+        android:text="@string/refresh"
+        android:visibility="gone"/>
 </LinearLayout>
