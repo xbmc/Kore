@@ -203,7 +203,7 @@
         <!-- Providers -->
         <provider
             android:name=".provider.MediaProvider"
-            android:authorities="org.xbmc.kore.provider"
+            android:authorities="${applicationId}.provider"
             android:exported="false" />
 
         <!-- Services -->

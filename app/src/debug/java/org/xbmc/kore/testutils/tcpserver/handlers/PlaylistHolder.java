@@ -40,6 +40,10 @@ public class PlaylistHolder {
         return items.get(currentIndex);
     }
 
+    public int getPlaylistIndex() {
+        return currentIndex;
+    }
+
     public int getPlaylistSize() {
         return items.size();
     }

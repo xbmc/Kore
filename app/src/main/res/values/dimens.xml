@@ -15,6 +15,39 @@
    limitations under the License.
 -->
 <resources>
+    <!--
+    Kore design tokens (Material 3 refresh). Prefer these over ad hoc values in new and restyled layouts.
+    -->
+    <!-- Spacing scale (4dp grid) -->
+    <dimen name="kore_spacing_xxs">2dp</dimen>
+    <dimen name="kore_spacing_xs">4dp</dimen>
+    <dimen name="kore_spacing_s">8dp</dimen>
+    <dimen name="kore_spacing_m">12dp</dimen>
+    <dimen name="kore_spacing_l">16dp</dimen>
+    <dimen name="kore_spacing_xl">24dp</dimen>
+    <dimen name="kore_spacing_xxl">32dp</dimen>
+    <!-- Semantic spacing -->
+    <dimen name="kore_screen_margin">16dp</dimen>
+    <dimen name="kore_list_item_padding_horizontal">16dp</dimen>
+    <dimen name="kore_list_item_padding_vertical">12dp</dimen>
+    <dimen name="kore_list_item_spacing">4dp</dimen>
+    <dimen name="kore_list_item_min_height">56dp</dimen>
+    <dimen name="kore_card_padding">16dp</dimen>
+    <dimen name="kore_card_spacing">8dp</dimen>
+    <dimen name="kore_section_header_padding_top">24dp</dimen>
+    <dimen name="kore_section_header_padding_bottom">8dp</dimen>
+    <dimen name="kore_icon_button_size">48dp</dimen>
+
+    <!-- Shape scale, wired to the theme's shapeCornerSize* attributes -->
+    <dimen name="kore_corner_extra_small">4dp</dimen>
+    <dimen name="kore_corner_small">12dp</dimen>
+    <dimen name="kore_corner_medium">16dp</dimen>
+    <dimen name="kore_corner_large">20dp</dimen>
+    <dimen name="kore_corner_large_increased">24dp</dimen>
+    <dimen name="kore_corner_extra_large">28dp</dimen>
+    <dimen name="kore_corner_extra_large_increased">32dp</dimen>
+    <dimen name="kore_corner_extra_extra_large">48dp</dimen>
+
     <dimen name="image_grid_margin">4dp</dimen>
 
     <dimen name="wizard_title">144dp</dimen>
@@ -31,8 +64,8 @@
     <dimen name="medium_icon_size">32dp</dimen>
     <dimen name="large_icon_size">64dp</dimen>
 
-    <dimen name="corner_radius_image_list">8dp</dimen>
-    <dimen name="corner_radius_image_poster">12dp</dimen>
+    <dimen name="corner_radius_image_list">@dimen/kore_corner_small</dimen>
+    <dimen name="corner_radius_image_poster">@dimen/kore_corner_medium</dimen>
 
     <dimen name="text_size_small">12sp</dimen>
     <dimen name="text_size_medium">14sp</dimen>
