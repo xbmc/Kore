@@ -14,15 +14,12 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 -->
-
-<shape
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <solid android:color="@color/background_drawable_color" />
-    <corners
-        android:topLeftRadius="@dimen/corner_radius_image_poster"
-        android:topRightRadius="@dimen/corner_radius_image_poster"
-        android:bottomLeftRadius="0dp"
-        android:bottomRightRadius="0dp"/>
-</shape>
-
+<resources>
+    <!-- Wider gutters between columns on tablets. list_padding_horizontal + list_item_margin_horizontal must equal
+         kore_screen_margin (24dp on sw600dp) -->
+    <dimen name="list_item_margin_horizontal">6dp</dimen>
+    <dimen name="list_item_margin_vertical">3dp</dimen>
+    <dimen name="list_padding_horizontal">18dp</dimen>
+    <dimen name="list_padding_top">9dp</dimen>
+    <dimen name="list_padding_bottom">21dp</dimen>
+</resources>

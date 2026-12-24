@@ -18,8 +18,6 @@
     <!-- Custom color resources -->
     <attr name="colorInProgress" format="reference|color" />
     <attr name="colorFinished" format="reference|color" />
-    <attr name="colorWizardTitleText" format="reference|color" />
-    <attr name="colorWizardTitleBackground" format="reference|color" />
 
     <attr name="kodiStatusConnecting" format="reference|color" />
     <attr name="kodiStatusConnected" format="reference|color" />
