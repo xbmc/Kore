@@ -97,18 +97,6 @@
         <item name="android:tint">?attr/colorOnSurfaceVariant</item>
     </style>
 
-    <style name="Widget.Kore.Button.InfoAction" parent="@style/Widget.Material3.Button.TextButton.Icon">
-        <item name="android:checkable">true</item>
-        <item name="backgroundTint">@color/info_action_button_background_selector</item>
-        <item name="iconGravity">textTop</item>
-        <item name="iconSize">@dimen/small_icon_size</item>
-        <item name="iconPadding">@dimen/default_icon_padding</item>
-        <item name="iconTint">@color/info_action_button_foreground_selector</item>
-        <item name="android:textColor">@color/info_action_button_foreground_selector</item>
-        <item name="android:maxLines">1</item>
-        <item name="android:ellipsize">marquee</item>
-    </style>
-
     <!-- Icon buttons (MaterialButton). Use with android:icon / app:icon and no text -->
     <style name="Widget.Kore.Button.Icon" parent="Widget.Material3.Button.IconButton">
         <item name="iconTint">?attr/colorOnSurfaceVariant</item>
@@ -271,12 +259,6 @@
         <item name="tint">?attr/colorOnSurfaceVariant</item>
     </style>
 
-    <style name="Widget.Kore.Divider.InfoSections" parent="Widget.Kore">
-<!--        <item name="dividerColor">?attr/colorOnSurfaceVariant</item>-->
-        <item name="dividerInsetEnd">@dimen/default_padding</item>
-        <item name="dividerInsetStart">@dimen/default_padding</item>
-    </style>
-
     <!-- Legacy component shape family, kept in step with the theme corner scale -->
     <style name="ShapeAppearance.Kore.SmallComponent" parent="">
         <item name="cornerFamily">rounded</item>
@@ -393,26 +375,10 @@
         <item name="android:singleLine">true</item>
     </style>
 
-    <style name="Widget.Kore.TextView.MediaCast" parent="Widget.Kore.TextView">
-        <item name="android:background">@drawable/background_square_alpha</item>
-        <item name="android:backgroundTint">?attr/colorSurfaceVariant</item>
-        <item name="android:textAppearance">@style/TextAppearance.Material3.LabelMedium</item>
-        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
-        <item name="android:paddingStart">@dimen/small_padding</item>
-        <item name="android:paddingEnd">@dimen/small_padding</item>
-        <item name="android:singleLine">true</item>
-    </style>
-
     <style name="Widget.Kore.TextView.MediaInfo" parent="Widget.Kore.TextView">
         <item name="android:textAppearance">@style/TextAppearance.Material3.BodyMedium</item>
         <item name="android:paddingTop">@dimen/default_padding</item>
         <item name="android:paddingBottom">@dimen/default_padding</item>
-    </style>
-
-    <style name="Widget.Kore.TextView.SectionTitle" parent="Widget.Kore.TextView.MediaTitle">
-        <item name="android:paddingTop">@dimen/small_padding</item>
-        <item name="android:paddingStart">@dimen/small_padding</item>
-        <item name="android:paddingEnd">@dimen/small_padding</item>
     </style>
 
     <style name="Widget.Kore.SeekBar" parent="Widget.Kore">

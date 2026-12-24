@@ -31,15 +31,24 @@
             android:id="@+id/include_empty_view"
             layout="@layout/list_status_panel"/>
 
+        <!-- Same rounded portrait cards as the cast section of the info screens. The cards draw their own
+             ripple, so the list selector is off -->
         <GridView
             android:id="@+id/cast_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_margin="@dimen/small_padding"
+            android:paddingStart="@dimen/kore_screen_margin"
+            android:paddingEnd="@dimen/kore_screen_margin"
+            android:paddingTop="@dimen/kore_spacing_s"
+            android:paddingBottom="@dimen/kore_spacing_l"
+            android:clipToPadding="false"
+            android:scrollbarStyle="outsideOverlay"
             android:stretchMode="columnWidth"
             android:numColumns="@integer/cast_grid_view_columns"
-            android:horizontalSpacing="@dimen/small_padding"
-            android:verticalSpacing="@dimen/small_padding" />
+            android:horizontalSpacing="@dimen/info_cast_tile_spacing"
+            android:verticalSpacing="@dimen/info_cast_tile_spacing"
+            android:listSelector="@android:color/transparent"
+            android:drawSelectorOnTop="false" />
     </LinearLayout>
 
     <androidx.fragment.app.FragmentContainerView android:id="@+id/navigation_drawer"

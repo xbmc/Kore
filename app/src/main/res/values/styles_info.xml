@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Copyright 2026 Kore contributors. All rights reserved.
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
+<!-- Media detail (info) screens: movie, TV show, episode, album, artist, music video, add-on, cast -->
+<resources>
+
+    <!-- Hero ===================================================================================== -->
+
+    <!-- Hero scrim over the lower part of the fanart. The background is an alpha mask, tinted with the window
+         background colour so the art fades seamlessly into the screen -->
+    <style name="Widget.Kore.Info.HeroScrim" parent="Widget.Kore">
+        <item name="android:background">@drawable/info_hero_scrim</item>
+        <item name="android:backgroundTint">?android:attr/colorBackground</item>
+        <item name="android:backgroundTintMode">src_in</item>
+    </style>
+
+    <style name="Widget.Kore.Info.Title" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Headline</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:maxLines">3</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Widget.Kore.Info.Undertitle" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:maxLines">3</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- Rating shown as a tonal pill with a star -->
+    <style name="Widget.Kore.Info.Rating" parent="Widget.Kore.TextView">
+        <item name="android:background">@drawable/info_rating_background</item>
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Label</item>
+        <item name="android:textColor">?attr/colorOnSecondaryContainer</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">@dimen/info_rating_height</item>
+        <item name="android:paddingStart">@dimen/info_rating_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/info_rating_padding_horizontal</item>
+        <item name="android:drawablePadding">@dimen/kore_spacing_xs</item>
+        <item name="drawableStartCompat">@drawable/info_rating_star</item>
+        <item name="drawableTint">?attr/colorOnSecondaryContainer</item>
+    </style>
+
+    <style name="Widget.Kore.Info.RatingVotes" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Label.Medium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <!-- Supporting metadata under the hero (year, runtime, genres, director...) -->
+    <style name="Widget.Kore.Info.Details" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:lineSpacingExtra">@dimen/kore_spacing_xxs</item>
+    </style>
+
+    <!-- Actions =================================================================================== -->
+
+    <!-- Prominent play action, leading the actions row -->
+    <style name="Widget.Kore.Info.Button.Play" parent="Widget.Kore.Button.Filled">
+        <item name="android:minHeight">@dimen/info_action_play_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/info_action_play_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/info_action_play_padding_horizontal</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">@dimen/kore_spacing_s</item>
+    </style>
+
+    <!-- Tonal icon button for the other actions (queue, download, watched, pin...). Checkable: the checked
+         state switches to secondaryContainer -->
+    <style name="Widget.Kore.Info.Button.Action" parent="Widget.Kore.Button.Icon.Tonal">
+        <item name="android:checkable">true</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:minWidth">@dimen/kore_icon_button_size</item>
+        <item name="android:minHeight">@dimen/kore_icon_button_size</item>
+        <!-- Centre the 24dp icon in the 48dp button -->
+        <item name="android:padding">@dimen/kore_spacing_m</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="backgroundTint">@color/info_action_toggle_background</item>
+        <item name="iconTint">@color/info_action_toggle_foreground</item>
+    </style>
+
+    <!-- Sections ================================================================================== -->
+
+    <!-- Section header for the info sections, whose container is already inset from the screen edge -->
+    <style name="Widget.Kore.Info.SectionHeader" parent="Widget.Kore.TextView.SectionHeader">
+        <item name="android:paddingStart">@dimen/info_section_header_inset</item>
+        <item name="android:paddingEnd">@dimen/info_section_header_inset</item>
+    </style>
+
+    <!-- Rounded tonal container for the description -->
+    <style name="Widget.Kore.Info.Card" parent="Widget.Kore.Card.Tonal" />
+
+    <style name="Widget.Kore.Info.Description" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body.Large</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- Expand/collapse toggle under the description -->
+    <style name="Widget.Kore.Info.ExpandButton" parent="Widget.Kore.Button.Borderless">
+        <item name="android:padding">@dimen/kore_spacing_m</item>
+        <item name="android:scaleType">centerInside</item>
+    </style>
+
+    <!-- Cast ====================================================================================== -->
+
+    <!-- Same corners as the other cards (Widget.Kore.Card.*) -->
+    <style name="Widget.Kore.Info.CastCard" parent="Widget.Kore.Card.Tonal">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerHigh</item>
+    </style>
+
+    <style name="Widget.Kore.Info.CastName" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Material3.TitleSmall</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:paddingStart">@dimen/info_cast_text_padding</item>
+        <item name="android:paddingEnd">@dimen/info_cast_text_padding</item>
+        <item name="android:paddingTop">@dimen/info_cast_text_padding</item>
+    </style>
+
+    <style name="Widget.Kore.Info.CastRole" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body.Small</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:paddingStart">@dimen/info_cast_text_padding</item>
+        <item name="android:paddingEnd">@dimen/info_cast_text_padding</item>
+        <item name="android:paddingBottom">@dimen/info_cast_text_padding</item>
+    </style>
+
+    <!-- "+N more" tile that opens the full cast -->
+    <style name="Widget.Kore.Info.CastMore" parent="Widget.Kore.TextView">
+        <item name="android:background">?attr/colorSecondaryContainer</item>
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Title.Medium</item>
+        <item name="android:textColor">?attr/colorOnSecondaryContainer</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">@dimen/info_cast_text_padding</item>
+        <item name="android:drawablePadding">@dimen/kore_spacing_s</item>
+        <item name="drawableTint">?attr/colorOnSecondaryContainer</item>
+    </style>
+
+</resources>

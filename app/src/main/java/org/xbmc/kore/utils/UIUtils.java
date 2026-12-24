@@ -45,6 +45,7 @@ import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.GridLayout;
+import android.widget.Space;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -183,6 +184,33 @@ public class UIUtils {
         }
     }
 
+    /**
+     * Loads an image into an imageview, reporting whether it could be loaded. An empty url is reported as an
+     * error without trying to load it. The view must be measured or the size given, as with
+     * {@link #loadImageIntoImageview(HostManager, String, ImageView, int, int)}.
+     * @param callback Called on the main thread once the image is loaded, or couldn't be
+     */
+    public static void loadImageIntoImageview(HostManager hostManager,
+                                              String imageUrl, ImageView imageView,
+                                              int imageWidth, int imageHeight,
+                                              @NonNull com.squareup.picasso.Callback callback) {
+        if (TextUtils.isEmpty(imageUrl)) {
+            hostManager.getPicasso().cancelRequest(imageView);
+            imageView.setImageDrawable(null);
+            callback.onError(null);
+            return;
+        }
+
+        com.squareup.picasso.RequestCreator request =
+                hostManager.getPicasso().load(hostManager.getHostInfo().getImageUrl(imageUrl));
+        if ((imageWidth) > 0 && (imageHeight > 0)) {
+            request = request.resize(imageWidth, imageHeight);
+        } else {
+            request = request.fit();
+        }
+        request.centerCrop().into(imageView, callback);
+    }
+
     private static TypedArray characterAvatarColors = null;
 //    private static Random randomGenerator = new Random();
 
@@ -282,9 +310,9 @@ public class UIUtils {
         int numRows = resources.getInteger(R.integer.cast_grid_view_rows);
         int maxCastPictures = numColumns * numRows;
 
-        // Calculate image size. Note: we're assuming that the Grid fills the entire screen, otherwise this won't work
-        // Furthermore, we need to make sure that the image size is less than the one available on the grid, including
-        // any margins that are set, so we scale the size by a factor. This is fixed when placed on the View
+        // The cards share the grid width evenly (layout_columnWeight in item_cast) and take their height from the
+        // 2:3 picture plus name and role. The image size here is only used to load the pictures, and assumes that
+        // the grid fills the screen width
         DisplayMetrics displayMetrics = new DisplayMetrics();
         ((WindowManager)activity.getSystemService(Context.WINDOW_SERVICE)).getDefaultDisplay().getMetrics(displayMetrics);
         int imageMarginPx = resources.getDimensionPixelSize(R.dimen.small_padding);
@@ -297,8 +325,6 @@ public class UIUtils {
             ItemCastBinding binding = ItemCastBinding.inflate(LayoutInflater.from(activity), castListView, false);
             View castView = binding.getRoot();
 
-            castView.getLayoutParams().width = (int)(imageWidth * 0.9f);
-            castView.getLayoutParams().height = (int)(imageHeight * 0.9f);
             castView.setTag(actor.name);
 
             loadImageWithCharacterAvatar(activity, hostManager,
@@ -321,6 +347,21 @@ public class UIUtils {
             }
 
             castListView.addView(castView);
+        }
+
+        // With fewer cast members than columns, pad the row with empty weighted cells so the cards keep the size
+        // they'd have in a full row instead of stretching over the whole width
+        int count = castListView.getChildCount();
+        if (count > 0 && count < numColumns) {
+            int margin = resources.getDimensionPixelSize(R.dimen.info_cast_tile_margin);
+            for (int i = count; i < numColumns; i++) {
+                GridLayout.LayoutParams lp = new GridLayout.LayoutParams(GridLayout.spec(GridLayout.UNDEFINED),
+                                                                         GridLayout.spec(GridLayout.UNDEFINED, 1f));
+                lp.width = 0;
+                lp.height = 0;
+                lp.setMargins(margin, margin, margin, margin);
+                castListView.addView(new Space(activity), lp);
+            }
         }
     }
 
