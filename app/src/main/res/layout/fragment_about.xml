@@ -1,61 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:orientation="vertical"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent">
+<!-- About dialog content: app icon, name and version, then the credits/links in a tonal container -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
 
     <LinearLayout
-        android:layout_height="wrap_content"
         android:layout_width="match_parent"
-        android:orientation="horizontal"
-        android:paddingTop="@dimen/small_padding"
-        android:paddingBottom="@dimen/small_padding"
-        android:paddingStart="@dimen/small_padding"
-        android:paddingEnd="0dp">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingStart="@dimen/kore_spacing_xl"
+        android:paddingEnd="@dimen/kore_spacing_xl"
+        android:paddingTop="@dimen/kore_spacing_xl"
+        android:paddingBottom="@dimen/kore_spacing_s">
 
         <ImageView
-            android:layout_height="wrap_content"
-            android:layout_width="wrap_content"
+            android:layout_width="@dimen/settings_about_icon_size"
+            android:layout_height="@dimen/settings_about_icon_size"
             android:src="@mipmap/ic_launcher"
-            android:contentDescription="@string/app_name"/>
+            android:importantForAccessibility="no"
+            android:contentDescription="@null"/>
 
         <TextView
-            android:layout_height="wrap_content"
             android:layout_width="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:paddingStart="@dimen/default_padding"
-            android:paddingEnd="@dimen/small_padding"
-            android:fontFamily="sans-serif"
-            android:textSize="20sp"
-            android:text="@string/app_name"/>
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/kore_spacing_l"
+            android:text="@string/app_name"
+            style="@style/Widget.Kore.TextView.SettingsAboutTitle"/>
 
         <TextView
             android:id="@+id/app_version"
-            android:layout_height="wrap_content"
             android:layout_width="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:fontFamily="sans-serif-light"
-            android:textSize="18sp"/>
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/kore_spacing_xs"
+            style="@style/Widget.Kore.TextView.SettingsAboutVersion"/>
 
-    </LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?android:attr/listDivider"/>
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
         <TextView
             android:id="@+id/about_desc"
-            android:layout_height="wrap_content"
             android:layout_width="match_parent"
-            android:gravity="center_horizontal"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/kore_spacing_xl"
+            style="@style/Widget.Kore.TextView.SettingsAboutCredits"/>
 
-            android:padding="@dimen/default_padding"
-            android:fontFamily="sans-serif-light"
-            android:textSize="16sp"/>
-    </ScrollView>
-</LinearLayout>
+    </LinearLayout>
+</ScrollView>

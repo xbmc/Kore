@@ -66,13 +66,16 @@ public class RatingBar extends LinearLayoutCompat {
     }
 
     private void initializeView(Context context, AttributeSet attrs, int defStyle) {
-        TypedArray a = context.getTheme().obtainStyledAttributes(attrs, R.styleable.RatingBar, 0, 0);
+        // Colours come from the theme: the layout's style (e.g. Widget.Kore.RatingBar) if set, otherwise
+        // Widget.Kore.RatingBar (primary stars on surfaceContainerHighest)
+        TypedArray a = context.getTheme().obtainStyledAttributes(attrs, R.styleable.RatingBar, defStyle,
+                                                                 R.style.Widget_Kore_RatingBar);
 
         try {
             backgroundColor = a.getColor(R.styleable.RatingBar_backgroundColor,
-                                         MaterialColors.getColor(context, R.attr.colorSurfaceVariant, null));
+                                         MaterialColors.getColor(context, R.attr.colorSurfaceContainerHighest, null));
             foregroundColor = a.getColor(R.styleable.RatingBar_foregroundColor,
-                                         MaterialColors.getColor(context, R.attr.colorOnSurfaceVariant, null));
+                                         MaterialColors.getColor(context, R.attr.colorPrimary, null));
             iconCount = a.getInteger(R.styleable.RatingBar_iconCount, 5);
             iconResourceId = a.getResourceId(R.styleable.RatingBar_icon, R.drawable.ic_round_star_rate_24);
         } finally {
@@ -83,7 +86,7 @@ public class RatingBar extends LinearLayoutCompat {
         ratingScaleFactor = maxTotalClipLevel / maxRating;
 
         for(int i = 0; i < iconCount; i++) {
-            View star = createStar(context, attrs, defStyle);
+            View star = createStar(context);
             addView(star);
         }
     }
@@ -115,11 +118,11 @@ public class RatingBar extends LinearLayoutCompat {
         ratingScaleFactor = maxTotalClipLevel / maxRating;
     }
 
-    private FrameLayout createStar(Context context, AttributeSet attrs, int defStyle) {
+    private FrameLayout createStar(Context context) {
         FrameLayout frameLayout = new FrameLayout(getContext());
         frameLayout.setLayoutParams(new LayoutParams(WRAP_CONTENT, MATCH_PARENT));
 
-        AppCompatImageView ivStarBackground = new AppCompatImageView(context, attrs, defStyle);
+        AppCompatImageView ivStarBackground = new AppCompatImageView(context);
         ivStarBackground.setLayoutParams(new LayoutParams(WRAP_CONTENT, MATCH_PARENT));
         ivStarBackground.setImageResource(iconResourceId);
         ivStarBackground.setAdjustViewBounds(true);
@@ -127,11 +130,11 @@ public class RatingBar extends LinearLayoutCompat {
         frameLayout.addView(ivStarBackground);
 
         ClipDrawable clipDrawable = new ClipDrawable(
-                ContextCompat.getDrawable(context, iconResourceId),
+                ContextCompat.getDrawable(context, iconResourceId).mutate(),
                 Gravity.START,
                 ClipDrawable.HORIZONTAL);
 
-        AppCompatImageView ivStarForeground = new AppCompatImageView(context, attrs, defStyle);
+        AppCompatImageView ivStarForeground = new AppCompatImageView(context);
         ivStarForeground.setLayoutParams(new LayoutParams(WRAP_CONTENT, MATCH_PARENT));
         ivStarForeground.setImageDrawable(clipDrawable);
         ivStarForeground.setAdjustViewBounds(true);

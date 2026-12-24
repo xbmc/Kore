@@ -373,6 +373,7 @@ public abstract class AbstractCursorListFragment
 	public void onConnectionStatusError(int errorCode, String description) {
 		lastConnectionStatusResult = CONNECTION_ERROR;
 		binding.swipeRefreshLayout.setEnabled(false);
+		updateStatusActionVisibility();
 	}
 
 	@Override
@@ -381,6 +382,7 @@ public abstract class AbstractCursorListFragment
 		// If transitioning from Sucess or No results the enabled UI is already being shown
 		if (lastConnectionStatusResult == CONNECTION_ERROR) {
 			binding.swipeRefreshLayout.setEnabled(true);
+			updateStatusActionVisibility();
 		}
 		lastConnectionStatusResult = CONNECTION_SUCCESS;
 	}

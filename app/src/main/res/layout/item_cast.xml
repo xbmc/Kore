@@ -14,59 +14,67 @@
    limitations under the License.
 -->
 
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Cast member: rounded tonal portrait card with the picture on top and name and role below.
+     Used in the cast section of the media info screens (GridLayout, sized in CastFragment) and in the
+     all cast screen (GridView). Not clickable by itself, so the GridView item click keeps working; the
+     click listeners set in code make it clickable and show the card ripple -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Kore.Info.CastCard"
     android:layout_width="0dp"
     android:layout_height="wrap_content"
     android:layout_columnWeight="1"
     android:layout_gravity="fill"
-    android:elevation="@dimen/kore_elevation_level1"
-    android:foreground="?android:selectableItemBackground">
+    android:layout_margin="@dimen/info_cast_tile_margin"
+    android:clickable="false"
+    android:focusable="false">
 
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/picture"
+    <!-- match_parent so the "+N more" overlay fills the card when the grid row stretches it -->
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:adjustViewBounds="true"
-        android:contentDescription="@string/poster"
-        android:scaleType="centerCrop"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Kore.Image.Poster"/>
+        android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/role"
-        style="@style/Widget.Kore.TextView.MediaCast"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingTop="@dimen/tiny_padding"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@id/name"
-        app:layout_constraintStart_toStartOf="parent" />
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/picture"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="@string/poster"
+            android:scaleType="centerCrop"
+            app:layout_constraintDimensionRatio="H,2:3"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/name"
-        style="@style/Widget.Kore.TextView.MediaCast"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/background_round_bottom_alpha"
-        android:paddingBottom="@dimen/tiny_padding"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        <TextView
+            android:id="@+id/name"
+            style="@style/Widget.Kore.Info.CastName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/picture" />
 
-    <TextView
-        android:id="@+id/remaining_cast_count"
-        style="@style/Widget.Kore.TextView.MediaInfo"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/background_round_alpha"
-        android:backgroundTint="?attr/colorSurfaceVariant"
-        android:textStyle="bold"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        android:gravity="center"
-        android:visibility="gone"
-        android:paddingTop="48dp"
-        app:drawableTopCompat="@drawable/ic_round_open_in_new_24"
-        app:drawableTint="?attr/colorOnSurfaceVariant" />
+        <TextView
+            android:id="@+id/role"
+            style="@style/Widget.Kore.Info.CastRole"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/name" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- "+N more" overlay on the last tile, which opens the all cast screen -->
+        <TextView
+            android:id="@+id/remaining_cast_count"
+            style="@style/Widget.Kore.Info.CastMore"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            app:drawableTopCompat="@drawable/ic_round_open_in_new_24"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

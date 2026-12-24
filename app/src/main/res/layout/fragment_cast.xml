@@ -15,16 +15,18 @@
    limitations under the License.
 -->
 
+<!-- Cast section: header and a grid of rounded portrait cards (item_cast). Each card has a 4dp margin, so
+     the cards line up with the header text and the other sections -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              android:orientation="vertical">
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
 
     <TextView
         android:id="@+id/casts_title"
+        style="@style/Widget.Kore.Info.SectionHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        style="@style/Widget.Kore.TextView.SectionTitle"
         android:text="@string/cast"/>
 
     <GridLayout
@@ -32,7 +34,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:useDefaultMargins="true"
-        android:columnCount="@integer/cast_grid_view_columns">
-    </GridLayout>
+        android:useDefaultMargins="false"
+        android:columnCount="@integer/cast_grid_view_columns" />
 </LinearLayout>
