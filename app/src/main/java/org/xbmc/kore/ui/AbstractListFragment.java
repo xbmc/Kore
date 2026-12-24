@@ -40,6 +40,7 @@ import org.xbmc.kore.host.HostInfo;
 import org.xbmc.kore.host.HostManager;
 import org.xbmc.kore.ui.viewgroups.GridRecyclerView;
 import org.xbmc.kore.utils.LogUtils;
+import org.xbmc.kore.utils.UIUtils;
 
 public abstract class AbstractListFragment
 		extends AbstractFragment
@@ -81,6 +82,7 @@ public abstract class AbstractListFragment
 
 		binding.swipeRefreshLayout.setOnRefreshListener(this);
 		binding.list.setEmptyView(binding.includeEmptyView.statusPanel);
+		setupEdgeToEdge();
 		binding.list.setOnItemClickListener((v, position) -> {
 			hasNavigatedToDetail = true;
 			onListItemClicked(v, position);
@@ -119,6 +121,18 @@ public abstract class AbstractListFragment
 	public void onDestroyView() {
 		super.onDestroyView();
 		binding = null;
+	}
+
+	/**
+	 * Lets the list scroll behind the navigation bar: fragment_container leaves the bottom system bar inset to its
+	 * content (see UIUtils.applyDefaultWindowInsets), so the list (clipToPadding off) and the status panel add it
+	 * to their bottom padding. This applies wherever the list is hosted in fragment_container, directly or as a
+	 * page of a tabs fragment.
+	 */
+	private void setupEdgeToEdge() {
+		binding.list.setClipToPadding(false);
+		UIUtils.applyBottomSystemBarInsetAsPadding(binding.list);
+		UIUtils.applyBottomSystemBarInsetAsPadding(binding.includeEmptyView.statusPanel);
 	}
 
 	@Override

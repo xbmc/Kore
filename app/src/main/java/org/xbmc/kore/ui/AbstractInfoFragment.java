@@ -195,6 +195,18 @@ abstract public class AbstractInfoFragment
         /* Setup dim the fanart when scroll changes */
         onScrollChangedListener = UIUtils.createInfoPanelScrollChangedListener(requireContext(), binding.mediaPanel, binding.mediaArt, binding.mediaPanelGroup);
         binding.mediaPanel.getViewTreeObserver().addOnScrollChangedListener(onScrollChangedListener);
+
+        setupEdgeToEdge();
+    }
+
+    /**
+     * Lets the content scroll behind the navigation bar: fragment_container leaves the bottom system bar inset to its
+     * content (see UIUtils.applyDefaultWindowInsets), so the scroll view (clipToPadding off) adds it to its bottom
+     * padding. This applies whether this fragment is hosted in fragment_container directly or as a tab page.
+     */
+    private void setupEdgeToEdge() {
+        binding.mediaPanel.setClipToPadding(false);
+        UIUtils.applyBottomSystemBarInsetAsPadding(binding.mediaPanel);
     }
 
     @Override

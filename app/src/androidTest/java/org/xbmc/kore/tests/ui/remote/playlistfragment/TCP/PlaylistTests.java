@@ -58,7 +58,7 @@ public class PlaylistTests extends AbstractTestClass<RemoteActivity> {
 
     @Rule
     public ActivityTestRule<RemoteActivity> remoteActivityActivityTestRule =
-            new ActivityTestRule<>(RemoteActivity.class);
+            new ActivityTestRule<>(RemoteActivity.class, false, false);
 
     @Override
     protected ActivityTestRule<RemoteActivity> getActivityTestRule() {
