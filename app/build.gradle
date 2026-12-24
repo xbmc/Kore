@@ -19,6 +19,13 @@ android {
         versionCode 33
         versionName = getVersionName()
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        // The screenshot capture is opt-in: -PscreenshotTests runs only it, otherwise it is excluded
+        if (project.hasProperty('screenshotTests')) {
+            testInstrumentationRunnerArgument 'package', 'org.xbmc.kore.tests.screenshots'
+            testInstrumentationRunnerArgument 'screenshots', 'true'
+        } else {
+            testInstrumentationRunnerArgument 'notPackage', 'org.xbmc.kore.tests.screenshots'
+        }
 
         def supportedLocales = ["en",
                 "af-za", "ast", "be-by", "bg", "ca", "cs", "da-dk", "de",

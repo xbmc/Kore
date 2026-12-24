@@ -32,3 +32,31 @@ or `-Pandroid.testInstrumentationRunnerArguments.class=org.xbmc.kore.tests.ui.mu
 Subclasses of `AbstractTestClass` must create their `ActivityTestRule` with
 `launchActivity` set to `false`: `AbstractTestClass.setUp()` adds the test host,
 fills the database and only then launches the activity.
+
+### Screenshots
+
+`org.xbmc.kore.tests.screenshots.ScreenshotTest` opens every main screen,
+populated by the mock server and database fixtures, and saves a PNG per screen
+for the dark (`dark`) and light (`light`) theme variants. It is excluded from
+the normal run and only runs when the `screenshotTests` property is set:
+
+    ./gradlew connectedDebugAndroidTest -PscreenshotTests -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true
+    adb pull /sdcard/Android/data/org.xbmc.kore.debug/files/screenshots/dark  <destination>/
+    adb pull /sdcard/Android/data/org.xbmc.kore.debug/files/screenshots/light <destination>/
+
+The `leaveApksInstalledAfterRun` property is required, as uninstalling the app
+deletes the images. Without Gradle, with both APKs installed
+(`./gradlew installDebug installDebugAndroidTest`), run each variant in its own
+process, then pull as above:
+
+    for v in dark light; do
+      adb shell am instrument -w -e screenshots true -e class org.xbmc.kore.tests.screenshots.ScreenshotTest#$v \
+          org.xbmc.kore.debug.test/androidx.test.runner.AndroidJUnitRunner
+    done
+
+PVR and Favourites show their empty state, as the mock server has no handlers
+for them. Each variant must run in its own process (the orchestrator does this
+for Gradle runs). The test is skipped unless the runner argument
+`screenshots=true` is given, which `-PscreenshotTests` sets, so a whole-suite
+`am instrument` run reports it as skipped; add
+`-e notPackage org.xbmc.kore.tests.screenshots` to leave it out entirely.
