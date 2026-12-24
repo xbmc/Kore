@@ -13,11 +13,11 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 -->
-
+<!-- TV show row: rounded poster, title, details, premiered | genres and a thin watched progress track -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/container"
-    style="@style/Widget.Kore.ListItem"
+    style="@style/Widget.Kore.List.Item"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
@@ -26,46 +26,55 @@
         android:layout_width="@dimen/tvshowlist_art_width"
         android:layout_height="@dimen/tvshowlist_art_heigth"
         android:contentDescription="@string/poster"
+        android:scaleType="centerCrop"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Kore.Image.List"/>
 
     <TextView
         android:id="@+id/title"
-        style="@style/Widget.Kore.TextView.MediaList.Title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/small_padding"
-        app:layout_constraintStart_toEndOf="@id/art"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <ProgressBar
-        android:id="@+id/tv_shows_progress_bar"
-        style="?android:attr/progressBarStyleHorizontal"
+        style="@style/Widget.Kore.List.Title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/small_padding"
-        android:layout_marginStart="@dimen/default_padding"
-        android:layout_marginEnd="@dimen/default_padding"
-        app:layout_constraintStart_toStartOf="@id/title"
-        app:layout_constraintTop_toBottomOf="@id/title"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        android:layout_marginStart="@dimen/list_item_text_margin"
+        app:layout_constraintStart_toEndOf="@id/art"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/details"
+        app:layout_constraintVertical_chainStyle="packed"/>
 
     <TextView
         android:id="@+id/details"
-        style="@style/Widget.Kore.TextView.MediaList.Details"
-        android:layout_width="wrap_content"
+        style="@style/Widget.Kore.List.Subtitle"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/list_item_line_spacing"
         app:layout_constraintStart_toStartOf="@id/title"
-        app:layout_constraintTop_toBottomOf="@id/tv_shows_progress_bar" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintBottom_toTopOf="@id/other_info"/>
 
     <TextView
         android:id="@+id/other_info"
-        style="@style/Widget.Kore.TextView.MediaList.Info"
-        android:layout_width="wrap_content"
+        style="@style/Widget.Kore.List.Meta"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/small_padding"
+        android:layout_marginTop="@dimen/list_item_meta_spacing"
         app:layout_constraintStart_toStartOf="@id/title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/details"
+        app:layout_constraintBottom_toTopOf="@id/tv_shows_progress_bar"/>
+
+    <ProgressBar
+        android:id="@+id/tv_shows_progress_bar"
+        style="@style/Widget.Kore.List.Progress"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/list_item_progress_height"
+        android:layout_marginTop="@dimen/kore_spacing_m"
+        android:layout_marginEnd="@dimen/kore_spacing_xs"
+        app:layout_constraintStart_toStartOf="@id/title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/other_info"
         app:layout_constraintBottom_toBottomOf="parent"/>
 </androidx.constraintlayout.widget.ConstraintLayout>
-

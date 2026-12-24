@@ -14,46 +14,53 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 -->
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- PVR guide broadcast row: start time and duration column, title and plot -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Kore.List.Item.Text"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:paddingTop="@dimen/tiny_padding"
-    android:paddingBottom="@dimen/tiny_padding">
+    android:layout_height="wrap_content">
 
     <TextView
         android:id="@+id/start_time"
+        style="@style/Widget.Kore.List.Time"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentStart="true"
-        android:minWidth="@dimen/epg_time_width"
-        android:gravity="end"
-        android:textAppearance="@style/TextAppearance.Kore.Title.Small"/>
+        android:minWidth="@dimen/list_epg_time_width"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
 
     <TextView
         android:id="@+id/end_time"
-        android:layout_width="wrap_content"
+        style="@style/Widget.Kore.List.Meta"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:minWidth="@dimen/epg_time_width"
-        android:gravity="end"
-        android:layout_below="@id/start_time"
-        android:layout_alignEnd="@id/start_time"
-        android:textAppearance="@style/TextAppearance.Kore.Body"/>
+        android:layout_marginTop="@dimen/list_item_line_spacing"
+        app:layout_constraintStart_toStartOf="@id/start_time"
+        app:layout_constraintEnd_toEndOf="@id/start_time"
+        app:layout_constraintTop_toBottomOf="@id/start_time"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="0"/>
 
     <TextView
         android:id="@+id/title"
-        android:layout_width="match_parent"
+        style="@style/Widget.Kore.List.Title"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_toEndOf="@+id/start_time"
-        android:layout_alignTop="@id/start_time"
-        style="@style/Widget.Kore.TextView.MediaList.Title"
-        android:paddingTop="0dp"/>
+        android:layout_marginStart="@dimen/kore_spacing_m"
+        app:layout_constraintStart_toEndOf="@id/start_time"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
     <TextView
         android:id="@+id/details"
-        android:layout_width="match_parent"
+        style="@style/Widget.Kore.List.Subtitle"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_alignStart="@id/title"
-        android:layout_below="@id/title"
-        android:layout_toEndOf="@id/end_time"
-        style="@style/Widget.Kore.TextView.MediaList.Details"/>
-</RelativeLayout>
+        android:layout_marginTop="@dimen/list_item_line_spacing"
+        app:layout_constraintStart_toStartOf="@id/title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="0"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

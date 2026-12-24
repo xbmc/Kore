@@ -17,7 +17,10 @@
 package org.xbmc.kore.ui;
 
 import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -25,11 +28,17 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+
+import com.google.android.material.appbar.AppBarLayout;
+import com.google.android.material.color.MaterialColors;
+import com.google.android.material.shape.MaterialShapeDrawable;
 
 import org.greenrobot.eventbus.EventBus;
 import org.xbmc.kore.R;
@@ -60,6 +69,11 @@ public abstract class AbstractListFragment
 	abstract protected GridRecyclerView.Adapter<?> createAdapter();
 	abstract protected String getEmptyResultsTitle();
 
+	// Listener that tints the tabs (if any) with the app bar's lift-on-scroll colour while this list is shown
+	private AppBarLayout.LiftOnScrollListener appBarLiftListener;
+	// Whether the status panel currently shows the "no results, pull to refresh" message
+	private boolean statusShowsEmptyResults = false;
+
 	@Override
 	public void onCreate(@Nullable Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
@@ -81,7 +95,17 @@ public abstract class AbstractListFragment
 		setHasOptionsMenu(true);
 
 		binding.swipeRefreshLayout.setOnRefreshListener(this);
+		binding.swipeRefreshLayout.setColorSchemeColors(
+				MaterialColors.getColor(view, androidx.appcompat.R.attr.colorPrimary));
+		binding.swipeRefreshLayout.setProgressBackgroundColorSchemeColor(
+				MaterialColors.getColor(view, com.google.android.material.R.attr.colorSurfaceContainerHigh));
 		binding.list.setEmptyView(binding.includeEmptyView.statusPanel);
+		// The status panel's action is the same as pulling to refresh, and is only shown when that is possible
+		binding.includeEmptyView.statusAction.setOnClickListener(v -> {
+			if (binding == null || !binding.swipeRefreshLayout.isEnabled()) return;
+			binding.swipeRefreshLayout.setRefreshing(true);
+			onRefresh();
+		});
 		setupEdgeToEdge();
 		binding.list.setOnItemClickListener((v, position) -> {
 			hasNavigatedToDetail = true;
@@ -118,6 +142,18 @@ public abstract class AbstractListFragment
 	}
 
 	@Override
+	public void onResume() {
+		super.onResume();
+		attachToAppBar();
+	}
+
+	@Override
+	public void onPause() {
+		detachFromAppBar();
+		super.onPause();
+	}
+
+	@Override
 	public void onDestroyView() {
 		super.onDestroyView();
 		binding = null;
@@ -133,6 +169,59 @@ public abstract class AbstractListFragment
 		binding.list.setClipToPadding(false);
 		UIUtils.applyBottomSystemBarInsetAsPadding(binding.list);
 		UIUtils.applyBottomSystemBarInsetAsPadding(binding.includeEmptyView.statusPanel);
+	}
+
+	@Nullable
+	private AppBarLayout getAppBarLayout() {
+		View appBar = (getActivity() == null) ? null : getActivity().findViewById(R.id.top_app_bar_layout);
+		return (appBar instanceof AppBarLayout) ? (AppBarLayout) appBar : null;
+	}
+
+	@Nullable
+	private View getTabLayout() {
+		Fragment parent = getParentFragment();
+		View parentView = (parent == null) ? null : parent.getView();
+		return (parentView == null) ? null : parentView.findViewById(R.id.tab_layout);
+	}
+
+	/**
+	 * Makes the app bar lift on scroll based on this list (with tabs, each page has its own list, and the default
+	 * lookup would only see fragment_container), and tints the tabs with the app bar's surface colour so they read as
+	 * part of the app bar. Called when this list becomes the visible one (with tabs, only the current page is resumed)
+	 */
+	private void attachToAppBar() {
+		AppBarLayout appBar = getAppBarLayout();
+		if (appBar == null || binding == null) return;
+		appBar.setTag(R.id.list, this);
+		appBar.setLiftOnScrollTargetView(binding.list);
+		appBar.setLifted(binding.list.canScrollVertically(-1));
+
+		final View tabLayout = getTabLayout();
+		if (tabLayout != null) {
+			Drawable background = appBar.getBackground();
+			if (background instanceof MaterialShapeDrawable &&
+				((MaterialShapeDrawable) background).getFillColor() != null) {
+				tabLayout.setBackgroundColor(((MaterialShapeDrawable) background).getFillColor().getDefaultColor());
+			}
+			appBarLiftListener = (elevation, backgroundColor) -> tabLayout.setBackgroundColor(backgroundColor);
+			appBar.addLiftOnScrollListener(appBarLiftListener);
+		}
+	}
+
+	private void detachFromAppBar() {
+		AppBarLayout appBar = getAppBarLayout();
+		if (appBar == null) return;
+		if (appBarLiftListener != null) {
+			appBar.removeLiftOnScrollListener(appBarLiftListener);
+			appBarLiftListener = null;
+		}
+		// Only undo our changes if another list hasn't taken over the app bar in the meantime
+		if (appBar.getTag(R.id.list) == this) {
+			appBar.setTag(R.id.list, null);
+			appBar.setLiftOnScrollTargetView(null);
+			View tabLayout = getTabLayout();
+			if (tabLayout != null) tabLayout.setBackgroundColor(Color.TRANSPARENT);
+		}
 	}
 
 	@Override
@@ -212,7 +301,44 @@ public abstract class AbstractListFragment
 	 */
 	protected void setupEmptyView(String title, String message) {
 		binding.includeEmptyView.statusTitle.setText(title);
+		binding.includeEmptyView.statusTitle.setVisibility(TextUtils.isEmpty(title) ? View.GONE : View.VISIBLE);
 		binding.includeEmptyView.statusMessage.setText(message);
+		binding.includeEmptyView.statusMessage.setVisibility(TextUtils.isEmpty(message) ? View.GONE : View.VISIBLE);
+
+		// Pick an icon and action for the kind of message: no results (offer a refresh), an error / information
+		// (message only), or a transient state like connecting / loading (title only, no icon)
+		statusShowsEmptyResults = getString(R.string.pull_to_refresh).equals(message);
+		if (statusShowsEmptyResults) {
+			setupStatusIcon(R.drawable.ic_round_search_24);
+		} else if (!TextUtils.isEmpty(message)) {
+			setupStatusIcon(R.drawable.ic_round_info_24);
+		} else {
+			setupStatusIcon(0);
+		}
+		updateStatusActionVisibility();
+	}
+
+	/**
+	 * Shows the status panel's refresh action only when it shows the empty results message and refreshing is
+	 * possible. Call after enabling / disabling the SwipeRefreshLayout
+	 */
+	protected void updateStatusActionVisibility() {
+		if (binding == null) return;
+		binding.includeEmptyView.statusAction.setVisibility(
+				(statusShowsEmptyResults && binding.swipeRefreshLayout.isEnabled()) ? View.VISIBLE : View.GONE);
+	}
+
+	/**
+	 * Sets the icon shown on the status panel
+	 * @param iconRes Icon, or 0 to hide it
+	 */
+	private void setupStatusIcon(@DrawableRes int iconRes) {
+		if (iconRes == 0) {
+			binding.includeEmptyView.statusIcon.setVisibility(View.GONE);
+		} else {
+			binding.includeEmptyView.statusIcon.setImageResource(iconRes);
+			binding.includeEmptyView.statusIcon.setVisibility(View.VISIBLE);
+		}
 	}
 
 	/**
@@ -245,6 +371,7 @@ public abstract class AbstractListFragment
 		HostInfo hostInfo = HostManager.getInstance(requireContext()).getHostInfo();
 		showStatusMessage(getString(R.string.not_connected),
 						  String.format(getString(R.string.connecting_to), hostInfo.getName(), hostInfo.getAddress()));
+		setupStatusIcon(R.drawable.ic_round_devices_24);
 	}
 
 	/**

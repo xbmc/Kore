@@ -14,10 +14,11 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 -->
+<!-- Episode row: rounded thumbnail, title, episode number, runtime | first aired; watched check above the overflow -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/container"
-    style="@style/Widget.Kore.ListItem"
+    style="@style/Widget.Kore.List.Item"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
@@ -26,64 +27,62 @@
         android:layout_width="@dimen/episodelist_art_width"
         android:layout_height="@dimen/episodelist_art_heigth"
         android:contentDescription="@string/poster"
+        android:scaleType="centerCrop"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Kore.Image.List"/>
 
     <TextView
         android:id="@+id/title"
-        style="@style/Widget.Kore.TextView.MediaList.Title"
+        style="@style/Widget.Kore.List.Title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toStartOf="@id/list_context_menu"
+        android:layout_marginStart="@dimen/list_item_text_margin"
         app:layout_constraintStart_toEndOf="@id/art"
+        app:layout_constraintEnd_toStartOf="@id/list_context_menu"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/details"
-        app:layout_constraintVertical_chainStyle="packed" />
+        app:layout_constraintVertical_chainStyle="packed"/>
 
     <TextView
         android:id="@+id/details"
-        style="@style/Widget.Kore.TextView.MediaList.Details"
+        style="@style/Widget.Kore.List.Subtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toStartOf="@id/list_context_menu"
+        android:layout_marginTop="@dimen/list_item_line_spacing"
         app:layout_constraintStart_toStartOf="@id/title"
+        app:layout_constraintEnd_toStartOf="@id/list_context_menu"
         app:layout_constraintTop_toBottomOf="@id/title"
         app:layout_constraintBottom_toTopOf="@id/duration"/>
 
     <TextView
         android:id="@+id/duration"
-        style="@style/Widget.Kore.TextView.MediaList.Info"
+        style="@style/Widget.Kore.List.Meta"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toStartOf="@id/list_context_menu"
+        android:layout_marginTop="@dimen/list_item_meta_spacing"
         app:layout_constraintStart_toStartOf="@id/title"
+        app:layout_constraintEnd_toStartOf="@id/list_context_menu"
         app:layout_constraintTop_toBottomOf="@id/details"
         app:layout_constraintBottom_toBottomOf="parent"/>
 
     <ImageView
-        android:id="@+id/list_context_menu"
-        style="@style/Widget.Kore.Button.Borderless"
-        android:layout_width="@dimen/default_icon_size"
-        android:layout_height="@dimen/default_icon_size"
-        android:contentDescription="@string/action_options"
-        android:padding="@dimen/default_icon_padding"
-        android:src="?attr/iconOverflow"
-        app:layout_constraintVertical_chainStyle="packed"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/watched_check"/>
-
-    <ImageView
         android:id="@+id/watched_check"
-        style="@style/Widget.Kore.Button.Borderless"
-        android:layout_width="@dimen/default_icon_size"
-        android:layout_height="@dimen/small_icon_size"
-        android:background="@null"
+        style="@style/Widget.Kore.List.StatusIcon"
         android:contentDescription="@string/watched_status"
         android:src="@drawable/ic_round_check_24"
-        app:layout_constraintBottom_toTopOf="@+id/list_context_menu"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintStart_toStartOf="@id/list_context_menu"
+        app:layout_constraintEnd_toEndOf="@id/list_context_menu"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/list_context_menu"
+        app:layout_constraintVertical_chainStyle="packed"/>
 
+    <ImageView
+        android:id="@+id/list_context_menu"
+        style="@style/Widget.Kore.List.Overflow"
+        android:contentDescription="@string/action_options"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/watched_check"
+        app:layout_constraintBottom_toBottomOf="parent"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

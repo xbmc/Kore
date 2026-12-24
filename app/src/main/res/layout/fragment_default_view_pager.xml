@@ -15,6 +15,8 @@
    limitations under the License.
 -->
 
+<!-- Tabs + pager. The tabs are flat (transparent); AbstractListFragment tints them with the app bar's lift colour
+     while one of its lists is shown, so app bar and tabs read as one surface -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
@@ -24,16 +26,11 @@
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tab_layout"
+        style="@style/Widget.Kore.TabLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:tabMode="auto"
-        app:tabIndicatorFullWidth="true"
-        android:background="@android:color/transparent"
         android:elevation="@dimen/kore_elevation_level0"
-        app:tabTextAppearance="@style/TextAppearance.Kore.TabLayout" />
-    <!--        android:elevation="@dimen/kore_elevation_level2"-->
-    <!--        android:outlineAmbientShadowColor="@android:color/transparent"-->
-    <!--        android:outlineSpotShadowColor="@android:color/transparent"-->
+        app:tabMode="auto"/>
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/pager"

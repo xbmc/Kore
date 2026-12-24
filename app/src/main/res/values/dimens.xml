@@ -37,6 +37,10 @@
     <dimen name="kore_section_header_padding_top">24dp</dimen>
     <dimen name="kore_section_header_padding_bottom">8dp</dimen>
     <dimen name="kore_icon_button_size">48dp</dimen>
+    <!-- Empty state (Widget.Kore.EmptyState): icon in an 88dp tonal circle, text kept to a readable width -->
+    <dimen name="kore_empty_state_icon_container_size">88dp</dimen>
+    <dimen name="kore_empty_state_icon_padding">24dp</dimen>
+    <dimen name="kore_empty_state_max_width">420dp</dimen>
 
     <!-- Shape scale, wired to the theme's shapeCornerSize* attributes -->
     <dimen name="kore_corner_extra_small">4dp</dimen>
@@ -152,8 +156,6 @@
 
     <dimen name="recordinglist_art_width">74dp</dimen>
     <dimen name="recordinglist_art_heigth">74dp</dimen>
-
-    <dimen name="epg_time_width">56dp</dimen>
 
     <dimen name="now_playing_panel_heigth">72dp</dimen>
     <dimen name="now_playing_panel_art_heigth">72dp</dimen>

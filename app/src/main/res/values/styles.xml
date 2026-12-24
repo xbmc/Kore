@@ -205,6 +205,33 @@
         <item name="android:paddingEnd">@dimen/kore_list_item_padding_horizontal</item>
     </style>
 
+    <!-- Empty state, shared by the media lists, the queue and the host manager: an icon in a tonal circle, a
+         title and an optional message, centred on the plain surface -->
+    <style name="Widget.Kore.EmptyState.Icon" parent="Widget.Kore">
+        <item name="android:layout_width">@dimen/kore_empty_state_icon_container_size</item>
+        <item name="android:layout_height">@dimen/kore_empty_state_icon_container_size</item>
+        <item name="android:padding">@dimen/kore_empty_state_icon_padding</item>
+        <item name="android:background">@drawable/background_kore_empty_state_icon</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">?attr/colorOnSecondaryContainer</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="Widget.Kore.EmptyState.Title" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Title.Medium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:maxWidth">@dimen/kore_empty_state_max_width</item>
+    </style>
+
+    <style name="Widget.Kore.EmptyState.Message" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxWidth">@dimen/kore_empty_state_max_width</item>
+    </style>
+
     <style name="Widget.Kore.InfoPanel" parent="Widget.Kore">
         <item name="android:background">@drawable/background_round_bottom_alpha</item>
         <item name="android:backgroundTint">?attr/colorSurfaceContainerHigh</item>
@@ -442,12 +469,6 @@
         <!--<item name="android:maxLines">2</item>-->
         <item name="android:ellipsize">end</item>
         <item name="android:gravity">center</item>
-    </style>
-
-    <style name="Widget.Kore.TextView.Day" parent="Widget.Kore.TextView">
-        <item name="android:textAppearance">@style/TextAppearance.Material3.BodyMedium</item>
-        <item name="android:textColor">?attr/colorPrimary</item>
-        <item name="android:textSize">@dimen/text_size_xlarge</item>
     </style>
 
 </resources>
