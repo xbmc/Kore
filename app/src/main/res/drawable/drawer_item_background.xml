@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unselected drawer item: no fill, pill-shaped ripple. Must not define padding (it is set from code) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/drawer_item_corner" />
+            <solid android:color="?attr/colorOnSurface" />
+        </shape>
+    </item>
+</ripple>

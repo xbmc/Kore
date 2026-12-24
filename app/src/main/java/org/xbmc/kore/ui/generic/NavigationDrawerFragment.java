@@ -20,6 +20,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.util.SparseArray;
@@ -38,6 +39,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.core.view.GravityCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.widget.ImageViewCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
@@ -46,6 +48,7 @@ import com.google.android.material.color.MaterialColors;
 
 import org.xbmc.kore.R;
 import org.xbmc.kore.Settings;
+import org.xbmc.kore.host.HostConnectionObserver;
 import org.xbmc.kore.host.HostInfo;
 import org.xbmc.kore.host.HostManager;
 import org.xbmc.kore.ui.sections.addon.AddonsActivity;
@@ -111,6 +114,30 @@ public class NavigationDrawerFragment extends Fragment {
 
     private boolean mUserLearnedDrawer;
 
+    private DrawerItemAdapter mDrawerAdapter;
+
+    /**
+     * Connection status shown in the host header. Registered while the fragment is started
+     */
+    private HostConnectionObserver mHostConnectionObserver;
+    private final HostConnectionObserver.ConnectionStatusObserver mConnectionStatusObserver =
+            new HostConnectionObserver.ConnectionStatusObserver() {
+                @Override
+                public void onConnectionStatusNoResultsYet() {
+                    setConnectionStatus(CONNECTION_NO_RESULT);
+                }
+
+                @Override
+                public void onConnectionStatusSuccess() {
+                    setConnectionStatus(CONNECTION_SUCCESS);
+                }
+
+                @Override
+                public void onConnectionStatusError(int errorCode, String description) {
+                    setConnectionStatus(CONNECTION_ERROR);
+                }
+            };
+
     public NavigationDrawerFragment() {
     }
 
@@ -136,15 +163,11 @@ public class NavigationDrawerFragment extends Fragment {
                              Bundle savedInstanceState) {
         mDrawerListView = (ListView) inflater.inflate(R.layout.fragment_navigation_drawer,
                 container, false);
-        // The drawer covers the whole height of the screen, behind the system bars
-        mDrawerListView.setClipToPadding(false);
-        UIUtils.applyInsetsAsPadding(mDrawerListView,
-                                     WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout(),
-                                     true, true, false, true);
         mDrawerListView.setOnItemClickListener((parent, view, position, id) -> {
             DrawerItem item = (DrawerItem)parent.getItemAtPosition(position);
             selectItem(item, position);
         });
+        applySystemBarInsets(mDrawerListView);
 
         HostInfo hostInfo = HostManager.getInstance(requireContext()).getHostInfo();
         String hostName = (hostInfo != null) ? hostInfo.getName() : getString(R.string.xbmc_media_center);
@@ -188,12 +211,45 @@ public class NavigationDrawerFragment extends Fragment {
         items.add(new DrawerItem()); // Divider
         items.add(new DrawerItem(DrawerItem.TYPE_NORMAL_ITEM, ACTIVITY_SETTINGS,
                                  getString(R.string.settings), R.drawable.ic_round_settings_24));
-        mDrawerListView.setAdapter(new DrawerItemAdapter(
+        mDrawerAdapter = new DrawerItemAdapter(
                 getActivity(),
                 R.layout.item_navigation_drawer,
-                items.toArray(new DrawerItem[items.size()])));
+                items.toArray(new DrawerItem[items.size()]));
+        mDrawerAdapter.setHasHost(hostInfo != null);
+        mDrawerListView.setAdapter(mDrawerAdapter);
 
         return mDrawerListView;
+    }
+
+    /**
+     * Pads the drawer sheet for the system bars, so that it can draw behind them (edge-to-edge) while its
+     * content stays clear of them. The activities don't pad the drawer container, so this applies the full insets.
+     */
+    private static void applySystemBarInsets(View sheet) {
+        UIUtils.applyInsetsAsPadding(sheet, WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout(),
+                                     false, true, false, true);
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        mHostConnectionObserver = HostManager.getInstance(requireContext()).getHostConnectionObserver();
+        if (mHostConnectionObserver != null) {
+            mHostConnectionObserver.registerConnectionStatusObserver(mConnectionStatusObserver);
+        }
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        if (mHostConnectionObserver != null) {
+            mHostConnectionObserver.unregisterConnectionStatusObserver(mConnectionStatusObserver);
+            mHostConnectionObserver = null;
+        }
+    }
+
+    private void setConnectionStatus(int status) {
+        if (mDrawerAdapter != null) mDrawerAdapter.setConnectionStatus(status);
     }
 
     @Override
@@ -211,9 +267,6 @@ public class NavigationDrawerFragment extends Fragment {
     public void setUp(int fragmentId, DrawerLayout drawerLayout) {
         mFragmentContainerView = requireActivity().findViewById(fragmentId);
         mDrawerLayout = drawerLayout;
-
-        // set a custom shadow that overlays the main content when the drawer opens
-        mDrawerLayout.setDrawerShadow(R.drawable.drawer_shadow, GravityCompat.START);
 
         mDrawerToggle = new ActionBarDrawerToggle(
                 getActivity(),                    /* host Activity */
@@ -438,15 +491,49 @@ public class NavigationDrawerFragment extends Fragment {
 
     public static class DrawerItemAdapter extends ArrayAdapter<DrawerItem> {
 
-        private final int itemBackgroundColor, itemColor, hostBackgroundColor, hostColor;
+        private final ColorStateList itemColor, selectedItemColor,
+                hostTitleColor, hostSecondaryColor, selectedHostColor,
+                statusSuccessColor, statusErrorColor, statusUnknownColor;
+        private final LayoutInflater inflater;
+
+        private boolean hasHost = true;
+        private int connectionStatus = HostConnectionObserver.ConnectionStatusObserver.CONNECTION_NO_RESULT;
 
         public DrawerItemAdapter(Context context, int layoutId, DrawerItem[] objects) {
             super(context, layoutId, objects);
+            inflater = LayoutInflater.from(context);
 
-            itemBackgroundColor = MaterialColors.getColor(context, R.attr.colorPrimaryContainer, null);
-            itemColor = MaterialColors.getColor(context, R.attr.colorOnPrimaryContainer, null);
-            hostBackgroundColor = MaterialColors.getColor(context, R.attr.colorPrimaryContainer, null);
-            hostColor = MaterialColors.getColor(context, R.attr.colorOnPrimaryContainer, null);
+            itemColor = colorFor(context, R.attr.colorOnSurfaceVariant);
+            selectedItemColor = colorFor(context, R.attr.colorOnSecondaryContainer);
+            hostTitleColor = colorFor(context, R.attr.colorOnSurface);
+            hostSecondaryColor = itemColor;
+            selectedHostColor = selectedItemColor;
+            statusSuccessColor = colorFor(context, R.attr.colorPrimary);
+            statusErrorColor = colorFor(context, R.attr.colorError);
+            statusUnknownColor = colorFor(context, R.attr.colorOutline);
+        }
+
+        private static ColorStateList colorFor(Context context, int attr) {
+            return ColorStateList.valueOf(MaterialColors.getColor(context, attr, TAG));
+        }
+
+        /**
+         * Sets whether there's a configured host, which changes the status shown in the host header
+         */
+        public void setHasHost(boolean hasHost) {
+            if (this.hasHost == hasHost) return;
+            this.hasHost = hasHost;
+            notifyDataSetChanged();
+        }
+
+        /**
+         * Sets the connection status shown in the host header
+         * @param connectionStatus One of the {@link HostConnectionObserver.ConnectionStatusObserver} constants
+         */
+        public void setConnectionStatus(int connectionStatus) {
+            if (this.connectionStatus == connectionStatus) return;
+            this.connectionStatus = connectionStatus;
+            notifyDataSetChanged();
         }
 
         @Override
@@ -459,53 +546,92 @@ public class NavigationDrawerFragment extends Fragment {
             return getItem(position).type;
         }
 
-        public View getView(int position, View convertView, ViewGroup parent) {
+        @NonNull
+        @Override
+        public View getView(int position, View convertView, @NonNull ViewGroup parent) {
             DrawerItem item = getItem(position);
+            boolean selected = selectedItemId == item.id;
 
-            ImageView icon;
-            TextView desc;
             switch (item.type) {
                 case DrawerItem.TYPE_DIVIDER:
                     if (convertView == null) {
-                        convertView = ((LayoutInflater)getContext()
-                                .getSystemService(Context.LAYOUT_INFLATER_SERVICE))
-                                .inflate(R.layout.item_divider, parent, false);
+                        convertView = inflater.inflate(R.layout.item_navigation_drawer_divider, parent, false);
                     }
+                    // Only show the rule between groups of entries, not right below the host header
+                    boolean afterHeader = position > 0 && getItem(position - 1).type == DrawerItem.TYPE_HOST;
+                    convertView.findViewById(R.id.drawer_divider_line)
+                               .setVisibility(afterHeader ? View.GONE : View.VISIBLE);
                     break;
                 case DrawerItem.TYPE_NORMAL_ITEM:
                     if (convertView == null) {
-                        convertView = ((LayoutInflater)getContext()
-                                .getSystemService(Context.LAYOUT_INFLATER_SERVICE))
-                                .inflate(R.layout.item_navigation_drawer, parent, false);
+                        convertView = inflater.inflate(R.layout.item_navigation_drawer, parent, false);
                     }
-                    icon = convertView.findViewById(R.id.drawer_item_icon);
-                    icon.setImageResource(item.iconResourceId);
-                    desc = convertView.findViewById(R.id.drawer_item_title);
-                    desc.setText(item.desc);
-                    if (selectedItemId == item.id) {
-                        convertView.setBackgroundColor(itemBackgroundColor);
-                        icon.setColorFilter(itemColor);
-                        desc.setTextColor(itemColor);
-                    }
+                    bindNormalItem(convertView, item, selected);
                     break;
                 case DrawerItem.TYPE_HOST:
                     if (convertView == null) {
-                        convertView = ((LayoutInflater)getContext()
-                                .getSystemService(Context.LAYOUT_INFLATER_SERVICE))
-                                .inflate(R.layout.item_navigation_drawer_host, parent, false);
+                        convertView = inflater.inflate(R.layout.item_navigation_drawer_host, parent, false);
                     }
-                    icon = convertView.findViewById(R.id.drawer_item_icon);
-                    icon.setImageResource(item.iconResourceId);
-                    desc = convertView.findViewById(R.id.drawer_item_title);
-                    desc.setText(item.desc);
-                    if (selectedItemId == item.id) {
-                        convertView.setBackgroundColor(hostBackgroundColor);
-                        icon.setColorFilter(hostColor);
-                        desc.setTextColor(hostColor);
-                    }
+                    bindHostItem(convertView, item, selected);
                     break;
             }
             return convertView;
+        }
+
+        private void bindNormalItem(View view, DrawerItem item, boolean selected) {
+            View indicator = view.findViewById(R.id.drawer_item_indicator);
+            ImageView icon = view.findViewById(R.id.drawer_item_icon);
+            TextView desc = view.findViewById(R.id.drawer_item_title);
+
+            icon.setImageResource(item.iconResourceId);
+            desc.setText(item.desc);
+
+            // Bind both states explicitly: rows are recycled, and the ListView manages the activated state
+            ColorStateList color = selected ? selectedItemColor : itemColor;
+            indicator.setBackgroundResource(selected ? R.drawable.drawer_item_background_selected
+                                                     : R.drawable.drawer_item_background);
+            ImageViewCompat.setImageTintList(icon, color);
+            desc.setTextColor(color);
+        }
+
+        private void bindHostItem(View view, DrawerItem item, boolean selected) {
+            View container = view.findViewById(R.id.drawer_host_container);
+            ImageView icon = view.findViewById(R.id.drawer_item_icon);
+            TextView desc = view.findViewById(R.id.drawer_item_title);
+            ImageView statusIndicator = view.findViewById(R.id.drawer_host_status_indicator);
+            TextView status = view.findViewById(R.id.drawer_host_status);
+            ImageView chevron = view.findViewById(R.id.drawer_host_chevron);
+
+            icon.setImageResource(item.iconResourceId);
+            desc.setText(item.desc);
+
+            container.setBackgroundResource(selected ? R.drawable.drawer_host_background_selected
+                                                     : R.drawable.drawer_host_background);
+            desc.setTextColor(selected ? selectedHostColor : hostTitleColor);
+            status.setTextColor(selected ? selectedHostColor : hostSecondaryColor);
+            ImageViewCompat.setImageTintList(chevron, selected ? selectedHostColor : hostSecondaryColor);
+
+            ColorStateList statusColor;
+            if (!hasHost) {
+                status.setText(R.string.no_xbmc_configured);
+                statusColor = statusUnknownColor;
+            } else {
+                switch (connectionStatus) {
+                    case HostConnectionObserver.ConnectionStatusObserver.CONNECTION_SUCCESS:
+                        status.setText(R.string.connected_to_xbmc);
+                        statusColor = statusSuccessColor;
+                        break;
+                    case HostConnectionObserver.ConnectionStatusObserver.CONNECTION_ERROR:
+                        status.setText(R.string.not_connected);
+                        statusColor = statusErrorColor;
+                        break;
+                    default:
+                        status.setText(R.string.connecting_to_xbmc);
+                        statusColor = statusUnknownColor;
+                        break;
+                }
+            }
+            ImageViewCompat.setImageTintList(statusIndicator, statusColor);
         }
     }
 }

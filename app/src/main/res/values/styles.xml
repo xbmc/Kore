@@ -19,7 +19,6 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Text Appearance styles only -->
-    <style name="TextAppearance.Kore.NavDrawerItem" parent="TextAppearance.Material3.LabelLarge" />
 
     <style name="TextAppearance.Kore.Title" parent="TextAppearance.Material3.TitleLarge" />
 
