@@ -23,6 +23,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -132,6 +133,18 @@ public class RemoteFragment extends Fragment
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        // The pager extends behind the transparent navigation bar, keep the remote and its buttons above it
+        ViewGroup.LayoutParams buttonBarParams = binding.sectionsButtonBar.getLayoutParams();
+        if (binding.sectionsButtonBar.getOrientation() == LinearLayout.HORIZONTAL && buttonBarParams.height > 0) {
+            // Portrait: the bottom button bar grows by the inset and pads its buttons above the navigation bar, so
+            // its background extends behind the navigation bar while the buttons and the control pad (constrained
+            // above the bar) stay above it
+            UIUtils.applyBottomSystemBarInsetAsPadding(binding.sectionsButtonBar, true);
+        } else {
+            // Landscape: the button bar runs along the side, keep the whole layout above the navigation bar
+            UIUtils.applyBottomSystemBarInsetAsPadding(view);
+        }
+
         // Setup view
         binding.remote.setOnPadButtonsListener(this);
         binding.mediaActionsBar.completeSetup(requireContext(), this.getParentFragmentManager());
@@ -168,7 +181,6 @@ public class RemoteFragment extends Fragment
                 buttons[i].setOnClickListener(v -> action.execute(hostManager.getConnection(), defaultActionCallback, callbackHandler));
             }
         }
-        UIUtils.tintElevatedView(binding.sectionsButtonBar);
         binding.title.setClickable(true);
         binding.title.setOnClickListener(v -> v.setSelected(!v.isSelected()));
         binding.includeInfoPanel.infoPanel.setVisibility(View.VISIBLE);
@@ -245,15 +257,15 @@ public class RemoteFragment extends Fragment
 
     public void onPlayerStop() {
         stopNowPlayingInfo();
-        switchToPanel(R.id.info_panel);
-        HostInfo hostInfo = hostManager.getHostInfo();
+        showPlayer(false);
+        // The toolbar already identifies the active host
         binding.includeInfoPanel.infoTitle.setText(R.string.nothing_playing);
-        binding.includeInfoPanel.infoMessage.setText(String.format(getString(R.string.connected_to), hostInfo.getName()));
+        binding.includeInfoPanel.infoMessage.setText(null);
     }
 
     public void onPlayerConnectionError(int errorCode, String description) {
         stopNowPlayingInfo();
-        switchToPanel(R.id.info_panel);
+        showPlayer(false);
         HostInfo hostInfo = hostManager.getHostInfo();
         if (hostInfo != null) {
             binding.includeInfoPanel.infoTitle.setText(R.string.not_connected);
@@ -267,7 +279,7 @@ public class RemoteFragment extends Fragment
 
     public void onPlayerNoResultsYet() {
         // Initialize info panel
-        switchToPanel(R.id.info_panel);
+        showPlayer(false);
         HostInfo hostInfo = hostManager.getHostInfo();
         if (hostInfo != null) {
             binding.includeInfoPanel.infoTitle.setText(R.string.connecting);
@@ -300,7 +312,7 @@ public class RemoteFragment extends Fragment
                                    ListType.ItemsAll getItemResult) {
         String title, underTitle, thumbnailUrl;
 
-        switchToPanel(R.id.media_panel);
+        showPlayer(true);
         switch (getItemResult.type) {
             case ListType.ItemsAll.TYPE_MOVIE:
                 title = getItemResult.title;
@@ -370,23 +382,13 @@ public class RemoteFragment extends Fragment
         binding.sectionsButtonBar.setVisibility(View.VISIBLE);
     }
 
-    private int shortAnimationDuration = -1;
-
     /**
-     * Switches the info panel shown (they are exclusive)
-     * @param newPanelId The panel to show
+     * Switches between the panel with the item playing and the info panel (they are exclusive)
+     * @param playing Whether to show the item playing
      */
-    private void switchToPanel(int newPanelId) {
-        if (shortAnimationDuration == -1)
-            shortAnimationDuration = getResources().getInteger(android.R.integer.config_shortAnimTime);
-
-        if (newPanelId == R.id.info_panel && binding.includeInfoPanel.infoPanel.getVisibility() != View.VISIBLE) {
-            UIUtils.fadeOutView(binding.mediaPanel, shortAnimationDuration, 0);
-            UIUtils.fadeInView(binding.includeInfoPanel.infoPanel, shortAnimationDuration, shortAnimationDuration);
-        } else if (newPanelId == R.id.media_panel && binding.mediaPanel.getVisibility() != View.VISIBLE) {
-            UIUtils.fadeOutView(binding.includeInfoPanel.infoPanel, shortAnimationDuration, 0);
-            UIUtils.fadeInView(binding.mediaPanel, shortAnimationDuration, shortAnimationDuration);
-        }
+    private void showPlayer(boolean playing) {
+        binding.mediaPanel.setVisibility(playing ? View.VISIBLE : View.GONE);
+        binding.includeInfoPanel.infoPanel.setVisibility(playing ? View.GONE : View.VISIBLE);
     }
 
     @Override

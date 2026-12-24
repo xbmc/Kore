@@ -25,6 +25,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.Matchers.allOf;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeTrue;
@@ -55,6 +56,7 @@ import androidx.test.runner.lifecycle.Stage;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.tabs.TabLayout;
 
 import org.hamcrest.Matcher;
 import org.junit.Test;
@@ -170,10 +172,10 @@ public class ScreenshotTest extends AbstractTestClass<RemoteActivity> {
 
     private void captureAllScreens() {
         // Remote
-        shoot("remote_remote", () -> openRemotePage(1));
-        shoot("remote_now_playing", () -> openRemotePage(0));
+        shoot("remote_remote", () -> openRemoteTab(R.string.remote));
+        shoot("remote_now_playing", () -> openRemoteTab(R.string.now_playing));
         shoot("remote_queue", () -> {
-            openRemotePage(2);
+            openRemoteTab(R.string.playlist);
             waitForView(R.id.playlist_item_title);
         });
         shoot("navigation_drawer", () -> Utils.openDrawer(activityRule));
@@ -293,17 +295,24 @@ public class ScreenshotTest extends AbstractTestClass<RemoteActivity> {
                               VolumeControllerDialogFragmentListener.class.getName())), 500);
         step("wait for volume dialog dismissal", () -> SystemClock.sleep(2500));
 
-        // Remote pages in landscape
+        // Remote tabs in landscape
         step("rotate to landscape", () -> onMain(
                 () -> currentActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE)));
+        // The remote was left on the queue page, so this also checks that the recreated activity's tabs and pager
+        // agree on the restored page
         shoot("remote_remote_landscape", () -> {
             SystemClock.sleep(1000);
-            openRemotePage(1);
+            openRemoteTab(R.string.remote);
+            checkRemotePage(1);
             waitForView(R.id.remote);
         });
-        shoot("remote_now_playing_landscape", () -> openRemotePage(0));
+        shoot("remote_now_playing_landscape", () -> {
+            openRemoteTab(R.string.now_playing);
+            checkRemotePage(0);
+        });
         shoot("remote_queue_landscape", () -> {
-            openRemotePage(2);
+            openRemoteTab(R.string.playlist);
+            checkRemotePage(2);
             waitForView(R.id.playlist_item_title);
         });
         step("restore orientation", () -> onMain(
@@ -390,9 +399,21 @@ public class ScreenshotTest extends AbstractTestClass<RemoteActivity> {
         onMain(() -> BottomSheetBehavior.from(activity.findViewById(R.id.now_playing_panel)).setState(state));
     }
 
-    /** Shows one of the pages of the remote: 0 is now playing, 1 the remote and 2 the queue */
-    private static void openRemotePage(int page) {
-        onMain(() -> ((ViewPager2) currentActivity().findViewById(R.id.pager)).setCurrentItem(page, false));
+    private static void openRemoteTab(int title) {
+        onView(allOf(isDescendantOfA(withId(R.id.remote_tabs)), withText(title))).perform(click());
+    }
+
+    /** Checks that the remote's selected tab and visible page are both the given page */
+    private static void checkRemotePage(int page) {
+        int[] tabAndPage = new int[2];
+        onMain(() -> {
+            Activity activity = currentActivity();
+            tabAndPage[0] = ((TabLayout) activity.findViewById(R.id.remote_tabs)).getSelectedTabPosition();
+            tabAndPage[1] = ((ViewPager2) activity.findViewById(R.id.pager)).getCurrentItem();
+        });
+        if (tabAndPage[0] != page || tabAndPage[1] != page)
+            throw new AssertionError("Expected remote page " + page + ", got tab " + tabAndPage[0] +
+                                     " and page " + tabAndPage[1]);
     }
 
     private static void waitForView(int id) {

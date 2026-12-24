@@ -23,15 +23,19 @@ import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.view.WindowManager;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.widget.Toolbar;
+import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.preference.PreferenceManager;
 import androidx.viewpager2.widget.ViewPager2;
+
+import com.google.android.material.color.MaterialColors;
+import com.google.android.material.tabs.TabLayoutMediator;
 
 import org.xbmc.kore.R;
 import org.xbmc.kore.Settings;
@@ -67,6 +71,10 @@ public class RemoteActivity
     private static final int REMOTE_FRAGMENT_ID = 2;
     private static final int PLAYLIST_FRAGMENT_ID = 3;
 
+    /** Page the remote opens on */
+    private static final int REMOTE_PAGE = 1;
+    private static final String STATE_CURRENT_PAGE = "remote_current_page";
+
     /**
      * Host manager singleton
      */
@@ -80,6 +88,12 @@ public class RemoteActivity
     private NavigationDrawerFragment navigationDrawerFragment;
 
     private ActivityRemoteBinding binding;
+
+    @Override
+    protected boolean handlesWindowInsets() {
+        // Insets are applied to the remote layout in onCreate
+        return true;
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -103,7 +117,17 @@ public class RemoteActivity
         binding = ActivityRemoteBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Protect the top app bar and the content from the top/bottom insets
+        // Set activity to full screen and protect the top app bar and the content from the system bar insets. The
+        // navigation bar stays transparent, as set up by BaseActivity (UIUtils.setupEdgeToEdge)
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.remoteContent, (v, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() |
+                                                    WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(insets.left, 0, insets.right, 0);
+            return windowInsets;
+        });
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.defaultToolbar, (v, windowInsets) -> {
             ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
             mlp.topMargin = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()).top;
@@ -111,12 +135,10 @@ public class RemoteActivity
             return windowInsets;
         });
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.pager, (v, windowInsets) -> {
-            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
-            mlp.bottomMargin = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom;
-            v.setLayoutParams(mlp);
-            return windowInsets;
-        });
+        // The pager extends behind the navigation bar: each page applies the bottom inset itself (the now playing
+        // and queue pages scroll behind it, the remote keeps its buttons above it, with its portrait button bar's
+        // background extended behind it). The navigation drawer pads
+        // its own sheet (NavigationDrawerFragment)
 
         // Set up the drawer.
         navigationDrawerFragment = (NavigationDrawerFragment) getSupportFragmentManager()
@@ -131,21 +153,28 @@ public class RemoteActivity
                 .addTab(PlaylistFragment.class, null, R.string.playlist, PLAYLIST_FRAGMENT_ID);
 
         binding.pager.setAdapter(tabsAdapter);
-        binding.pager.setCurrentItem(1, false);
+        // Open on the remote, or, when recreated, on the page the user was on. ViewPager2 restores its current page
+        // itself, but only after onCreate and without calling onPageSelected, so the TabLayoutMediator below would
+        // keep the tab selected here (the indicator and tab label following the restored page) and a tap on that
+        // tab would then be ignored as a reselection. Selecting the restored page here keeps the three in step
+        int page = (savedInstanceState != null) ?
+                   savedInstanceState.getInt(STATE_CURRENT_PAGE, REMOTE_PAGE) : REMOTE_PAGE;
+        binding.pager.setCurrentItem(page, false);
         binding.pager.setOffscreenPageLimit(2);
-        binding.pager.registerOnPageChangeCallback(defaultOnPageChangeCallback);
-        binding.pagerIndicator.setViewPager(binding.pager);
+        binding.pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageScrolled(int position, float offset, int offsetPixels) {
+                int shift = (int) ((position - 1 + offset) * binding.pager.getWidth() / 4);
+                binding.backgroundImage.scrollTo(shift, 0);
+            }
+        });
+        new TabLayoutMediator(binding.remoteTabs, binding.pager,
+                (tab, position) -> tab.setText(tabsAdapter.getPageTitle(position))).attach();
 
         setupActionBar();
 
         // Periodic Check of Kodi version
         hostManager.checkAndUpdateKodiVersion();
-    }
-
-    @Override
-    protected boolean handlesWindowInsets() {
-        // The app bar and pager apply the insets themselves, see onCreate
-        return true;
     }
 
     @Override
@@ -183,6 +212,12 @@ public class RemoteActivity
         } else {
             getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         }
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (binding != null) outState.putInt(STATE_CURRENT_PAGE, binding.pager.getCurrentItem());
     }
 
     @Override
@@ -293,7 +328,8 @@ public class RemoteActivity
 
 
     private void setupActionBar() {
-        setToolbarTitle(binding.defaultToolbar, NOWPLAYING_FRAGMENT_ID);
+        binding.defaultToolbar.setTitle(hostManager.getHostInfo().getName());
+        setConnectionStatus(R.string.connecting, R.attr.kodiStatusConnecting);
         setSupportActionBar(binding.defaultToolbar);
 
         ActionBar actionBar = getSupportActionBar();
@@ -301,73 +337,19 @@ public class RemoteActivity
         actionBar.setDisplayHomeAsUpEnabled(true);
     }
 
-    private void setToolbarTitle(Toolbar toolbar, int position) {
-        if (toolbar != null) {
-            switch (position) {
-                case 0:
-                    toolbar.setTitle(R.string.now_playing);
-                    break;
-                case 1:
-                    toolbar.setTitle(R.string.remote);
-                    break;
-                case 2:
-                    toolbar.setTitle(R.string.playlist);
-                    break;
-            }
-        }
+    private void setConnectionStatus(int message, int color) {
+        binding.defaultToolbar.setSubtitle(message);
+        binding.defaultToolbar.setSubtitleTextColor(MaterialColors.getColor(binding.defaultToolbar, color));
     }
 
-
-    // Default page change listener, that doesn't scroll images
-    ViewPager2.OnPageChangeCallback defaultOnPageChangeCallback = new ViewPager2.OnPageChangeCallback() {
-        @Override
-        public void onPageSelected(int position) {
-            setToolbarTitle(binding.defaultToolbar, position);
-        }
-    };
-
-    /**
-     * Sets or clear the image background
-     * @param url Image url
-     */
     private void setImageViewBackground(String url) {
-        if (url != null) {
+        if (TextUtils.isEmpty(url)) {
+            binding.backgroundImage.setImageDrawable(null);
+        } else {
             Point displaySize = new Point();
             getWindowManager().getDefaultDisplay().getSize(displaySize);
-
             UIUtils.loadImageIntoImageview(hostManager, url, binding.backgroundImage,
                     displaySize.x, displaySize.y / 2);
-
-            final int pixelsPerPage = displaySize.x / 4;
-
-            binding.backgroundImage.getViewTreeObserver()
-                                   .addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
-                @Override
-                public boolean onPreDraw() {
-                    binding.backgroundImage.getViewTreeObserver().removeOnPreDrawListener(this);
-                    // Position the image
-                    int offsetX =  (binding.pager.getCurrentItem() - 1) * pixelsPerPage;
-                    binding.backgroundImage.scrollTo(offsetX, 0);
-
-                    binding.pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
-                        @Override
-                        public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-                            int offsetX = (int) ((position - 1 + positionOffset) * pixelsPerPage);
-                            binding.backgroundImage.scrollTo(offsetX, 0);
-                        }
-
-                        @Override
-                        public void onPageSelected(int position) {
-                            setToolbarTitle(binding.defaultToolbar, position);
-                        }
-                    });
-
-                    return true;
-                }
-            });
-        } else {
-            binding.backgroundImage.setImageDrawable(null);
-            binding.pager.registerOnPageChangeCallback(defaultOnPageChangeCallback);
         }
     }
 
@@ -382,6 +364,7 @@ public class RemoteActivity
     public void onPlayerPlay(PlayerType.GetActivePlayersReturnType getActivePlayerResult,
                              PlayerType.PropertyValue getPropertiesResult,
                              ListType.ItemsAll getItemResult) {
+        setConnectionStatus(R.string.connected_to_xbmc, R.attr.kodiStatusConnected);
         String imageUrl = (TextUtils.isEmpty(getItemResult.fanart)) ?
                           getItemResult.thumbnail : getItemResult.fanart;
         if ((imageUrl != null) && !imageUrl.equals(lastImageUrl)) {
@@ -398,21 +381,30 @@ public class RemoteActivity
     }
 
     public void onPlayerStop() {
+        setConnectionStatus(R.string.connected_to_xbmc, R.attr.kodiStatusConnected);
+        clearBackground();
+    }
+
+    private void clearBackground() {
         if (lastImageUrl != null) {
             setImageViewBackground(null);
         }
         lastImageUrl = null;
     }
 
-    public void onPlayerNoResultsYet() { }
+    public void onPlayerNoResultsYet() {
+        setConnectionStatus(R.string.connecting, R.attr.kodiStatusConnecting);
+    }
 
     public void onPlayerConnectionError(int errorCode, String description) {
-        onPlayerStop();
+        setConnectionStatus(R.string.not_connected, R.attr.kodiStatusUnavailable);
+        clearBackground();
     }
 
     public void onSystemQuit() {
         UIUtils.showSnackbar(findViewById(android.R.id.content), R.string.xbmc_quit);
-        onPlayerStop();
+        setConnectionStatus(R.string.not_connected, R.attr.kodiStatusUnavailable);
+        clearBackground();
     }
 
     public void onInputRequested(String title, String type, String value) {
@@ -427,6 +419,6 @@ public class RemoteActivity
      * Now playing fragment listener
      */
     public void SwitchToRemotePanel() {
-        binding.pager.setCurrentItem(1);
+        binding.pager.setCurrentItem(REMOTE_PAGE);
     }
 }

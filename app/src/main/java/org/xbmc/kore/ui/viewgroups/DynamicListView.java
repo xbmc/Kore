@@ -28,10 +28,12 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.BitmapDrawable;
 import android.util.AttributeSet;
 import android.util.DisplayMetrics;
 import android.util.SparseBooleanArray;
+import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewTreeObserver;
@@ -40,6 +42,8 @@ import android.widget.AdapterView;
 import android.widget.BaseAdapter;
 import android.widget.ListAdapter;
 import android.widget.ListView;
+
+import com.google.android.material.color.MaterialColors;
 
 import org.xbmc.kore.R;
 import org.xbmc.kore.utils.LogUtils;
@@ -111,6 +115,14 @@ public class DynamicListView extends ListView {
 
     private int hoverLineTickness;
     private int hoverLineColor;
+    // Lifted look of the dragged row: rounded tonal fill behind it and a rounded outline
+    private int hoverFillColor;
+    private float hoverCornerRadius;
+
+    // Optional drag handle in the rows: pressing it starts dragging right away, without the long press
+    private int dragHandleId = View.NO_ID;
+    private boolean dragStartedFromHandle = false;
+    private final Rect dragHandleRect = new Rect();
 
     public interface DynamicListAdapter extends ListAdapter {
 
@@ -154,6 +166,8 @@ public class DynamicListView extends ListView {
         hoverLineTickness = a.getDimensionPixelSize(R.styleable.DynamicListView_hoverLineTickness, LINE_THICKNESS);
         hoverLineColor = a.getColor(R.styleable.DynamicListView_hoverLineColor, Color.BLACK);
         a.recycle();
+        hoverFillColor = MaterialColors.getColor(context, R.attr.colorSurfaceContainerHigh, Color.TRANSPARENT);
+        hoverCornerRadius = context.getResources().getDimension(R.dimen.kore_corner_medium);
     }
 
     // Expose this as it can be useful
@@ -176,6 +190,15 @@ public class DynamicListView extends ListView {
     }
 
     /**
+     * Sets the id of the drag handle view in the rows. Pressing it starts dragging the row immediately.
+     * The handle shouldn't be clickable, so that the touch reaches this list.
+     * @param dragHandleId Id of the drag handle view in the row layout, or {@link View#NO_ID}
+     */
+    public void setDragHandleId(int dragHandleId) {
+        this.dragHandleId = dragHandleId;
+    }
+
+    /**
      * Use this to determine if an item is being repositioned in the list.
      * The data in the adapter must not be updated other then through the
      * callbacks {@link org.xbmc.kore.ui.viewgroups.DynamicListView.DynamicListAdapter#onSwapItems(int, int)}
@@ -194,28 +217,54 @@ public class DynamicListView extends ListView {
     private final AdapterView.OnItemLongClickListener mOnItemLongClickListener =
             new AdapterView.OnItemLongClickListener() {
                 public boolean onItemLongClick(AdapterView<?> arg0, View arg1, int position, long id) {
-                    if (!itemDraggingEnabled)
-                        return false;
-
-                    mTotalOffset = 0;
-
-                    mOriginalPosition = position;
-
-                    int itemNum = position - getFirstVisiblePosition();
-
-                    View selectedView = getChildAt(itemNum);
-                    mMobileItemId = getAdapter().getItemId(position);
-                    mHoverCell = getAndAddHoverView(selectedView);
-                    selectedView.setVisibility(INVISIBLE);
-
-                    mCellIsMobile = true;
-
-                    itemBeingDragged = true;
-
-                    updateNeighborViewsForID(mMobileItemId);
-                    return true;
+                    // Already dragging (started from the drag handle)
+                    if (mCellIsMobile)
+                        return true;
+                    return startDragging(position);
                 }
             };
+
+    /**
+     * Creates the hover cell for the item at the given position and starts dragging it
+     * @return Whether dragging started
+     */
+    private boolean startDragging(int position) {
+        if (!itemDraggingEnabled || mCellIsMobile)
+            return false;
+
+        int itemNum = position - getFirstVisiblePosition();
+        View selectedView = getChildAt(itemNum);
+        if (selectedView == null)
+            return false;
+
+        mTotalOffset = 0;
+
+        mOriginalPosition = position;
+
+        mMobileItemId = getAdapter().getItemId(position);
+        mHoverCell = getAndAddHoverView(selectedView);
+        selectedView.setVisibility(INVISIBLE);
+
+        mCellIsMobile = true;
+
+        itemBeingDragged = true;
+
+        updateNeighborViewsForID(mMobileItemId);
+        return true;
+    }
+
+    /**
+     * Checks if the touch point (in this view's coordinates) is on the drag handle of the item at position
+     */
+    private boolean isOnDragHandle(int position, int x, int y) {
+        View row = getChildAt(position - getFirstVisiblePosition());
+        if (row == null) return false;
+        View handle = row.findViewById(dragHandleId);
+        if (handle == null || handle.getVisibility() != VISIBLE) return false;
+        handle.getDrawingRect(dragHandleRect);
+        offsetDescendantRectToMyCoords(handle, dragHandleRect);
+        return dragHandleRect.contains(x, y);
+    }
 
     /**
      * Creates the hover cell with the appropriate bitmap and of appropriate
@@ -241,29 +290,30 @@ public class DynamicListView extends ListView {
         return drawable;
     }
 
-    /** Draws a black border over the screenshot of the view passed in. */
+    /**
+     * Draws the view passed in over a rounded tonal fill, with a rounded outline, so the dragged row
+     * looks lifted from the list
+     */
     private Bitmap getBitmapWithBorder(View v) {
-        Bitmap bitmap = getBitmapFromView(v);
+        Bitmap bitmap = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888);
         Canvas can = new Canvas(bitmap);
 
-        Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
+        float halfStroke = hoverLineTickness / 2f;
+        RectF rect = new RectF(halfStroke, halfStroke, bitmap.getWidth() - halfStroke, bitmap.getHeight() - halfStroke);
 
-        Paint paint = new Paint();
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hoverLineTickness);
-        paint.setColor(hoverLineColor);
+        Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        fillPaint.setStyle(Paint.Style.FILL);
+        fillPaint.setColor(hoverFillColor);
+        can.drawRoundRect(rect, hoverCornerRadius, hoverCornerRadius, fillPaint);
 
-        can.drawBitmap(bitmap, 0, 0, null);
-        can.drawRect(rect, paint);
+        v.draw(can);
 
-        return bitmap;
-    }
+        Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        strokePaint.setStyle(Paint.Style.STROKE);
+        strokePaint.setStrokeWidth(hoverLineTickness);
+        strokePaint.setColor(hoverLineColor);
+        can.drawRoundRect(rect, hoverCornerRadius, hoverCornerRadius, strokePaint);
 
-    /** Returns a bitmap showing a screenshot of the view passed in. */
-    private Bitmap getBitmapFromView(View v) {
-        Bitmap bitmap = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(bitmap);
-        v.draw(canvas);
         return bitmap;
     }
 
@@ -327,6 +377,19 @@ public class DynamicListView extends ListView {
                 mDownX = (int)event.getX();
                 mDownY = (int)event.getY();
                 mActivePointerId = event.getPointerId(0);
+                if (dragHandleId != View.NO_ID && itemDraggingEnabled && isEnabled() &&
+                    !mCellIsMobile && mHoverCell == null) {
+                    int position = pointToPosition(mDownX, mDownY);
+                    if (position != INVALID_POSITION && isOnDragHandle(position, mDownX, mDownY) &&
+                        startDragging(position)) {
+                        dragStartedFromHandle = true;
+                        performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                        if (getParent() != null) getParent().requestDisallowInterceptTouchEvent(true);
+                        invalidate();
+                        // Don't let the list see this gesture, it would treat it as a click or a scroll
+                        return true;
+                    }
+                }
                 break;
             case MotionEvent.ACTION_MOVE:
                 if (mActivePointerId == INVALID_POINTER_ID) {
@@ -354,9 +417,19 @@ public class DynamicListView extends ListView {
                 break;
             case MotionEvent.ACTION_UP:
                 touchEventsEnded();
+                if (dragStartedFromHandle) {
+                    dragStartedFromHandle = false;
+                    cancelListTouch(event);
+                    return true;
+                }
                 break;
             case MotionEvent.ACTION_CANCEL:
                 touchEventsCancelled();
+                if (dragStartedFromHandle) {
+                    dragStartedFromHandle = false;
+                    cancelListTouch(event);
+                    return true;
+                }
                 break;
             case MotionEvent.ACTION_POINTER_UP:
                 /* If a multitouch event took place and the original touch dictating
@@ -374,7 +447,21 @@ public class DynamicListView extends ListView {
                 break;
         }
 
+        if (dragStartedFromHandle) {
+            // The list never saw the start of this gesture
+            return true;
+        }
         return super.onTouchEvent(event);
+    }
+
+    /**
+     * Resets the list's own touch state (set when it intercepted the down event) without it performing a click
+     */
+    private void cancelListTouch(MotionEvent event) {
+        MotionEvent cancelEvent = MotionEvent.obtain(event);
+        cancelEvent.setAction(MotionEvent.ACTION_CANCEL);
+        super.onTouchEvent(cancelEvent);
+        cancelEvent.recycle();
     }
 
     /**

@@ -26,10 +26,6 @@
 
     <style name="TextAppearance.Kore.Body" parent="TextAppearance.Material3.BodyMedium" />
 
-    <style name="TextAppearance.Kore.NowPlaying.Title" parent="@style/TextAppearance.Material3.TitleMedium" />
-
-    <style name="TextAppearance.Kore.NowPlaying.Details" parent="@style/TextAppearance.Material3.BodyMedium" />
-
     <style name="TextAppearance.Kore.TabLayout" parent="TextAppearance.Material3.TitleSmall" />
 
     <!-- M3 type scale aliases. Use these (or ?attr/textAppearance*) instead of raw textSize values -->
@@ -158,16 +154,6 @@
         <item name="android:paddingEnd">@dimen/small_padding</item>
     </style>
 
-    <style name="Widget.Kore.PagerIndicator">
-        <item name="fillColor">?attr/colorPrimary</item>
-        <item name="strokeColor">?attr/colorPrimary</item>
-        <item name="pageColor">?attr/colorSurfaceVariant</item>
-        <item name="strokeWidth">0dp</item>
-        <item name="radius">3dp</item>
-        <item name="centered">true</item>
-        <item name="circleGapWidth">6dp</item>
-    </style>
-
     <!-- Modern list row: rounded tonal container with ripple. Put rows in a list with
          kore_screen_margin side padding and kore_list_item_spacing between them -->
     <style name="Widget.Kore.ListItem.Container" parent="Widget.Kore">
@@ -223,7 +209,9 @@
     </style>
 
     <style name="Widget.Kore.InfoPanel.Remote" parent="Widget.Kore.InfoPanel">
-        <item name="android:background">@drawable/background_round_alpha</item>
+        <item name="android:background">@drawable/remote_playback_surface</item>
+        <item name="android:backgroundTint">?attr/colorSurfaceContainer</item>
+        <item name="android:elevation">0dp</item>
     </style>
 
     <!-- Now playing bottom sheet. BottomSheetBehavior replaces the background with a MaterialShapeDrawable
@@ -357,19 +345,6 @@
         <item name="android:textAppearance">@style/TextAppearance.Material3.BodyMedium</item>
         <item name="android:paddingTop">@dimen/default_padding</item>
         <item name="android:paddingBottom">@dimen/default_padding</item>
-    </style>
-
-    <style name="Widget.Kore.SeekBar" parent="Widget.Kore">
-        <item name="android:progressTint">?attr/colorOnSurfaceVariant</item>
-        <item name="android:thumbTint">?attr/colorOnSurfaceVariant</item>
-    </style>
-
-    <style name="Widget.Kore.TextView.SeekBar" parent="Widget.Kore.TextView">
-        <item name="android:textAppearance">@style/TextAppearance.Material3.LabelLarge</item>
-        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
-        <item name="android:singleLine">true</item>
-        <item name="android:minEms">2</item>
-        <item name="android:gravity">center</item>
     </style>
 
     <style name="Widget.Kore.TextView.MediaList" parent="Widget.Kore.TextView">

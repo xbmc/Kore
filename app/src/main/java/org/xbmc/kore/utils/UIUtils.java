@@ -20,14 +20,12 @@ import android.animation.AnimatorListenerAdapter;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Vibrator;
@@ -41,7 +39,6 @@ import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.GridLayout;
@@ -62,7 +59,6 @@ import androidx.preference.PreferenceManager;
 
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.elevation.SurfaceColors;
 import com.google.android.material.snackbar.Snackbar;
 
 import org.xbmc.kore.R;
@@ -596,11 +592,6 @@ public class UIUtils {
         }
     }
 
-
-    public static void tintElevatedView(View v) {
-        v.setBackgroundTintList(ColorStateList.valueOf(SurfaceColors.getColorForElevation(v.getContext(), v.getElevation())));
-    }
-
     /**
      * Returns the view color with the alpha component changed.
      * @param v Ciew
@@ -960,48 +951,6 @@ public class UIUtils {
             sb.append(word, 1, word.length());
         }
         return sb.toString();
-    }
-
-    /**
-     * Creates a ViewTreeObserver that fades the imageview and rounds the corners of the layout
-     * @param context Context
-     * @param scrollView Scrollview to get the scroll from
-     * @param artView ImageView to fade
-     * @param infoPanelView Panel to round corners
-     * @return ViewTreeObserver.OnScrollChangedListener
-     */
-    public static ViewTreeObserver.OnScrollChangedListener createInfoPanelScrollChangedListener(
-            Context context,
-            View scrollView,
-            ImageView artView,
-            View infoPanelView) {
-        float pixelsToFade  = 0.7f * context.getResources().getDimension(R.dimen.info_art_height);
-        float finalCornerRadius = context.getResources().getDimension(R.dimen.corner_radius_image_poster);
-
-        return new ViewTreeObserver.OnScrollChangedListener() {
-            private float lastAppliedAlpha = -1, lastAppliedRadius = -1;
-
-            @Override
-            public void onScrollChanged() {
-                if (scrollView == null) return;
-                float scrollY = scrollView.getScrollY();
-
-                float newAlpha = 1 - (scrollY / pixelsToFade);
-                if (lastAppliedAlpha != 0) {
-                    lastAppliedAlpha = newAlpha;
-                    artView.setAlpha(Utils.clamp(newAlpha, 0, 1));
-                    artView.setTranslationY(-0.5f * scrollY);
-                }
-
-                float newRadius = Utils.clamp(0.5f * scrollY, 0, finalCornerRadius);
-                if (lastAppliedRadius <= finalCornerRadius) {
-                    lastAppliedRadius = newRadius;
-                    GradientDrawable panelBackground = (GradientDrawable) infoPanelView.getBackground();
-                    panelBackground.setCornerRadii(new float[]{newRadius, newRadius, newRadius, newRadius,
-                                                               finalCornerRadius, finalCornerRadius, finalCornerRadius, finalCornerRadius});
-                }
-            }
-        };
     }
 
     /**

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Material 3 slider look for SeekBars: rounded colorSecondaryContainer track with a rounded colorPrimary
+    active part. The track height comes from the SeekBar's maxHeight (see Widget.Kore.Playing.SeekBar).
+    The progress grows from the left on purpose: the SeekBar mirrors the whole track for RTL (mirrorForRtl),
+    like the platform's own seekbar track
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/playing_seekbar_track_corner" />
+            <solid android:color="?attr/colorSecondaryContainer" />
+        </shape>
+    </item>
+    <item android:id="@android:id/secondaryProgress">
+        <scale
+            android:scaleGravity="left|center_vertical"
+            android:scaleWidth="100%">
+            <shape android:shape="rectangle">
+                <corners android:radius="@dimen/playing_seekbar_track_corner" />
+                <solid android:color="?attr/colorSecondaryContainer" />
+            </shape>
+        </scale>
+    </item>
+    <item android:id="@android:id/progress">
+        <scale
+            android:scaleGravity="left|center_vertical"
+            android:scaleWidth="100%">
+            <shape android:shape="rectangle">
+                <corners android:radius="@dimen/playing_seekbar_track_corner" />
+                <solid android:color="?attr/colorPrimary" />
+            </shape>
+        </scale>
+    </item>
+</layer-list>

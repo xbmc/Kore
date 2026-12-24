@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Standard (no container) M3 icon button: the press, focus and hover highlights are a 40dp circle centred in the
+    view, so they stay inside a 48dp touch target instead of spreading past it like an unbounded borderless ripple
+-->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item android:id="@android:id/mask"
+        android:width="@dimen/playing_icon_button_container"
+        android:height="@dimen/playing_icon_button_container"
+        android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="@android:color/white" />
+        </shape>
+    </item>
+</ripple>

@@ -24,7 +24,7 @@
         android:id="@+id/sections_button_bar"
         android:layout_width="@dimen/buttonbar_height"
         android:layout_height="match_parent"
-        style="@style/Widget.Kore.BottomPanel"
+        android:background="?attr/colorSurfaceContainerLowest"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -128,6 +128,7 @@
 
         <include
             android:id="@+id/include_info_panel"
+            android:layout_gravity="center"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
@@ -175,6 +176,7 @@
                 android:layout_below="@id/details"
                 android:layout_alignStart="@id/details"
                 android:layout_alignBottom="@+id/poster"
+                app:view_mode="single_movement_buttons"
                 android:orientation="horizontal" />
 
             <!-- Progress bar -->
@@ -200,12 +202,26 @@
 
         </RelativeLayout>
 
-        <org.xbmc.kore.ui.widgets.ControlPad
-            android:id="@+id/remote"
-            style="@style/Widget.Kore.ControlPad"
-            android:layout_width="@dimen/control_pad_size"
-            android:layout_height="@dimen/control_pad_size"
-            android:layout_gravity="center" />
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <!-- Shrinks below control_pad_size when the screen is too short for it -->
+            <org.xbmc.kore.ui.widgets.ControlPad
+                android:id="@+id/remote"
+                style="@style/Widget.Kore.ControlPad"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_margin="@dimen/remote_margin_bottom"
+                app:layout_constraintDimensionRatio="1:1"
+                app:layout_constraintWidth_max="@dimen/control_pad_size"
+                app:layout_constraintHeight_max="@dimen/control_pad_size"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
