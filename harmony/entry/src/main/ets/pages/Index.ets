@@ -229,18 +229,6 @@ struct Index {
   }
 
   @Builder
-  switchRow(label: string, checked: boolean, update: (choice: boolean) => void) {
-    Row({ space: 8 }) {
-      Text(label).fontSize(14).fontColor(SUBTLE).layoutWeight(1)
-      Toggle({ type: ToggleType.Switch, isOn: checked })
-        .selectedColor(ACCENT)
-        .accessibilityText(label)
-        .enabled(!this.busy)
-        .onChange(update)
-    }.width('100%')
-  }
-
-  @Builder
   connectionPanel() {
     Column({ space: 12 }) {
       this.heading('Connect to Kodi')
@@ -257,12 +245,26 @@ struct Index {
       TextInput({ text: this.password, placeholder: 'Password' })
         .type(InputType.Password).showPasswordIcon(false).accessibilityText('Password').maxLength(512)
         .enableAutoFill(false).enabled(!this.busy).onChange((value: string): void => { this.password = value; })
+      // Read state in each Toggle, not as a value passed to a builder, so resets and restores update the UI.
       if (this.address.trim().toLowerCase().startsWith('http://')) {
-        this.switchRow('Allow unencrypted HTTP on a trusted local network', this.allowPlainHttp,
-          (choice: boolean): void => { this.allowPlainHttp = choice; })
+        Row({ space: 8 }) {
+          Text('Allow unencrypted HTTP on a trusted local network')
+            .fontSize(14).fontColor(SUBTLE).layoutWeight(1)
+          Toggle({ type: ToggleType.Switch, isOn: this.allowPlainHttp })
+            .selectedColor(ACCENT)
+            .accessibilityText('Allow unencrypted HTTP on a trusted local network')
+            .enabled(!this.busy)
+            .onChange((choice: boolean): void => { this.allowPlainHttp = choice; })
+        }.width('100%')
       }
-      this.switchRow('Remember address only', this.remember,
-        (choice: boolean): void => { this.remember = choice; })
+      Row({ space: 8 }) {
+        Text('Remember address only').fontSize(14).fontColor(SUBTLE).layoutWeight(1)
+        Toggle({ type: ToggleType.Switch, isOn: this.remember })
+          .selectedColor(ACCENT)
+          .accessibilityText('Remember address only')
+          .enabled(!this.busy)
+          .onChange((choice: boolean): void => { this.remember = choice; })
+      }.width('100%')
       Text('Username and password are kept only for the current session. HTTPS is safer.')
         .fontSize(13).fontColor(SUBTLE)
       Button('Test & connect').width('100%').height(50).backgroundColor(ACCENT).enabled(!this.busy)
@@ -364,7 +366,7 @@ struct Index {
           this.remotePanel()
           this.mediaPanel()
         }
-        Text('No discovery, media downloads or background connections.').fontSize(12).fontColor(SUBTLE)
+        Text('No background polling; commands already started may finish.').fontSize(12).fontColor(SUBTLE)
       }.width('100%').constraintSize({ maxWidth: 490 }).padding(14)
     }.width('100%').height('100%').align(Alignment.Top).backgroundColor(PAPER)
   }
