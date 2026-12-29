@@ -1,0 +1,11 @@
+/.hvigor/
+/.idea/
+/local.properties
+**/build/
+**/oh_modules/
+/oh-package-lock.json5
+*.hap
+*.log
+*.p12
+*.cer
+*.p7b
