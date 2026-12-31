@@ -18,6 +18,8 @@ package org.xbmc.kore.ui.sections.remote;
 import android.content.Intent;
 import android.graphics.Point;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.Menu;
@@ -233,7 +235,8 @@ public class RemoteActivity
         } else if (itemId == R.id.send_text) {
             SendTextDialogFragment dialog =
                     SendTextDialogFragment.newInstance(getString(R.string.send_text));
-            dialog.show(getSupportFragmentManager(), null);
+            // Tagged, so it closes when Kodi's keyboard closes
+            dialog.showReplacing(getSupportFragmentManager());
             return true;
         } else if (itemId == R.id.toggle_fullscreen) {
             GUI.SetFullscreen actionSetFullscreen = new GUI.SetFullscreen();
@@ -285,7 +288,10 @@ public class RemoteActivity
      */
     public void onSendTextFinished(String text, boolean done) {
         Input.SendText action = new Input.SendText(text, done);
-        action.execute(hostManager.getConnection(), null, null);
+        // Show what Kodi answered
+        action.execute(hostManager.getConnection(),
+                       SendTextDialogFragment.reportResult(findViewById(android.R.id.content), text.length()),
+                       new Handler(Looper.getMainLooper()));
     }
 
     public void onSendTextCancel() {
@@ -417,9 +423,18 @@ public class RemoteActivity
     }
 
     public void onInputRequested(String title, String type, String value) {
+        // The dialog starts with Kodi's value and fits the kind of input
         SendTextDialogFragment dialog =
-                SendTextDialogFragment.newInstance(title);
-        dialog.show(getSupportFragmentManager(), null);
+                SendTextDialogFragment.newInstance(title, type, value);
+        dialog.showReplacing(getSupportFragmentManager());
+    }
+
+    @Override
+    public void onInputFinished() {
+        // Kodi's keyboard closed (on the TV, or after our text), close ours if it's still open
+        if (SendTextDialogFragment.dismissIfShown(getSupportFragmentManager())) {
+            UIUtils.showSnackbar(findViewById(android.R.id.content), R.string.send_text_kodi_closed);
+        }
     }
 
     public void onObserverStopObserving() {}

@@ -105,6 +105,9 @@ public class HostConnection {
      */
     public interface InputNotificationsObserver {
         void onInputRequested(Input.OnInputRequested notification);
+
+        /** Kodi's input dialog closed */
+        default void onInputFinished(Input.OnInputFinished notification) {}
     }
 
     public interface ApplicationNotificationsObserver {
@@ -717,7 +720,8 @@ public class HostConnection {
             writer.write(request);
             writer.flush();
         } catch (Exception e) {
-            LogUtils.LOGW(TAG, "Failed to send TCP request: " + request, e);
+            // Not the request itself: it can hold text typed for Kodi, passwords included
+            LogUtils.LOGW(TAG, "Failed to send TCP request", e);
             disconnect();
             throw new ApiException(ApiException.IO_EXCEPTION_WHILE_SENDING_REQUEST, e);
         }
@@ -873,6 +877,14 @@ public class HostConnection {
                     for (final InputNotificationsObserver observer : inputNotificationsObservers.keySet()) {
                         Handler handler = inputNotificationsObservers.get(observer);
                         postOrRunNow(handler, () -> observer.onInputRequested(apiNotification));
+                    }
+                    break;
+                }
+                case Input.OnInputFinished.NOTIFICATION_NAME: {
+                    final Input.OnInputFinished apiNotification = new Input.OnInputFinished(params);
+                    for (final InputNotificationsObserver observer : inputNotificationsObservers.keySet()) {
+                        Handler handler = inputNotificationsObservers.get(observer);
+                        postOrRunNow(handler, () -> observer.onInputFinished(apiNotification));
                     }
                     break;
                 }
