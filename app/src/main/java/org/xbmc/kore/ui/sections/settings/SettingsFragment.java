@@ -293,9 +293,9 @@ public class SettingsFragment extends PreferenceFragmentCompat
                              .putString(Settings.KEY_PREF_SELECTED_LANGUAGE, localeName)
                              .apply();
 
-        // Restart app to apply locale change
-        Intent i = requireContext().getPackageManager().getLaunchIntentForPackage(requireContext().getPackageName() );
-        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        // Restart app to apply locale change. Not with the launcher's intent, that would open the start screen setting
+        Intent i = new Intent(requireContext(), RemoteActivity.class);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         startActivity(i);
     }
 

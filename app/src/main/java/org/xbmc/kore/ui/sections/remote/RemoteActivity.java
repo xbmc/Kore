@@ -69,6 +69,11 @@ public class RemoteActivity
     private static final int REMOTE_FRAGMENT_ID = 2;
     private static final int PLAYLIST_FRAGMENT_ID = 3;
 
+    // Positions of the pages in the pager
+    static final int PAGE_NOW_PLAYING = 0;
+    static final int PAGE_REMOTE = 1;
+    static final int PAGE_PLAYLIST = 2;
+
     /**
      * Host manager singleton
      */
@@ -138,7 +143,8 @@ public class RemoteActivity
                 .addTab(PlaylistFragment.class, null, R.string.playlist, PLAYLIST_FRAGMENT_ID);
 
         binding.pager.setAdapter(tabsAdapter);
-        binding.pager.setCurrentItem(1, false);
+        // The remote pad, or what the start screen setting asks for
+        binding.pager.setCurrentItem(StartScreen.remotePage(this, savedInstanceState), false);
         binding.pager.setOffscreenPageLimit(2);
         binding.pager.registerOnPageChangeCallback(defaultOnPageChangeCallback);
         binding.pagerIndicator.setViewPager(binding.pager);
@@ -147,6 +153,9 @@ public class RemoteActivity
 
         // Periodic Check of Kodi version
         hostManager.checkAndUpdateKodiVersion();
+
+        // Start screen setting (Files, Movies...), opened on top of the remote
+        StartScreen.openSection(this, savedInstanceState);
     }
 
     @Override
@@ -294,7 +303,7 @@ public class RemoteActivity
 
 
     private void setupActionBar() {
-        setToolbarTitle(binding.defaultToolbar, NOWPLAYING_FRAGMENT_ID);
+        setToolbarTitle(binding.defaultToolbar, binding.pager.getCurrentItem());
         setSupportActionBar(binding.defaultToolbar);
 
         ActionBar actionBar = getSupportActionBar();
