@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only row of a grouped preference category: tonal container with a ripple clipped to its shape -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item>
+        <shape android:shape="rectangle">
+            <corners
+                android:topLeftRadius="@dimen/settings_row_corner_outer"
+                android:topRightRadius="@dimen/settings_row_corner_outer"
+                android:bottomLeftRadius="@dimen/settings_row_corner_outer"
+                android:bottomRightRadius="@dimen/settings_row_corner_outer" />
+            <solid android:color="?attr/colorSurfaceContainerLow" />
+        </shape>
+    </item>
+</ripple>

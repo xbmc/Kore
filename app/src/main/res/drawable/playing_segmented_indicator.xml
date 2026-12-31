@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Selected segment pill of the queue's playlist type segmented control (tinted by tabIndicatorColor) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/kore_corner_extra_large" />
+    <solid android:color="?attr/colorSecondaryContainer" />
+</shape>

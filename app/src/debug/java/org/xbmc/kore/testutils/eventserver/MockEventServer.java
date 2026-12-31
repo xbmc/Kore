@@ -28,7 +28,7 @@ public class MockEventServer extends Thread {
 
     private int listenPort = 9997;
     private boolean keepRunning;
-    private EventPacket packet;
+    private volatile EventPacket packet;
     private DatagramSocket datagramSocket;
 
     public MockEventServer() {

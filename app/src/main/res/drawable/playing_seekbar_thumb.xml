@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Material 3 slider handle: a slim vertical colorPrimary bar. The transparent outer item makes the drawable
+    wider than the bar, so that with android:splitTrack the track is cut around the handle, leaving a gap
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="@dimen/playing_seekbar_thumb_touch_width"
+        android:height="@dimen/playing_seekbar_thumb_height">
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+    <item
+        android:width="@dimen/playing_seekbar_thumb_width"
+        android:height="@dimen/playing_seekbar_thumb_height"
+        android:gravity="center">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/playing_seekbar_thumb_corner" />
+            <solid android:color="?attr/colorPrimary" />
+        </shape>
+    </item>
+</layer-list>

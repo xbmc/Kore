@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Phones in landscape: a shorter Now playing artwork, so the player card below it stays on the first screen.
+    Tablets use values-sw600dp, which takes precedence over this.
+-->
+<resources>
+    <dimen name="playing_hero_art_height">140dp</dimen>
+</resources>

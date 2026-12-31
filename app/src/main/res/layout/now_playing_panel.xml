@@ -13,110 +13,145 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 -->
+<!--
+    Mini player (bottom sheet, see Widget.Kore.BottomPanel in activity_generic_media.xml).
+    collapsed_view must stay the first child and exactly @dimen/now_playing_panel_heigth tall: that's the sheet's
+    peek height and NowPlayingPanel uses its height to offset the content above the sheet.
+-->
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/collapsed_view"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_height="@dimen/now_playing_panel_heigth">
 
-        <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/poster"
-            android:layout_width="@dimen/now_playing_panel_art_width"
-            android:layout_height="@dimen/now_playing_panel_art_heigth"
+        <!-- Slim progress along the top edge, inside the flat part of the sheet's rounded top -->
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/playing_panel_progress"
+            style="@style/Widget.Kore.Playing.PanelProgress"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/playing_panel_progress_inset"
+            android:layout_marginEnd="@dimen/playing_panel_progress_inset"
+            android:layout_marginTop="@dimen/playing_panel_progress_margin_top"
+            android:importantForAccessibility="no"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:contentDescription="@string/poster"
-            android:scaleType="centerCrop"
-            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Kore.Image.NowPlayingArt" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- Not shown: the slim progress bar takes the drag handle's place on the sheet's top edge -->
         <ImageView
             android:id="@+id/drag_handle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="7dp"
-            android:layout_marginBottom="4dp"
             android:src="@drawable/ic_bottom_sheet_drag_handle"
+            android:importantForAccessibility="no"
+            android:visibility="gone"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:tint="?attr/colorOnSurfaceVariant"
-            android:alpha="0.4" />
+            app:tint="?attr/colorOnSurfaceVariant" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/poster"
+            android:layout_width="@dimen/playing_panel_thumbnail_size"
+            android:layout_height="@dimen/playing_panel_thumbnail_size"
+            android:layout_marginStart="@dimen/kore_screen_margin"
+            android:contentDescription="@string/poster"
+            android:scaleType="centerCrop"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/playing_panel_progress"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Kore.Playing.Thumbnail" />
 
         <TextView
             android:id="@+id/title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/kore_spacing_m"
+            android:layout_marginEnd="@dimen/kore_spacing_xs"
+            android:gravity="start"
+            android:textAlignment="viewStart"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:textAppearance="@style/TextAppearance.Kore.ListTitle"
             app:layout_constraintStart_toEndOf="@id/poster"
             app:layout_constraintEnd_toStartOf="@id/volume_muted_indicator"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintTop_toTopOf="@id/poster"
             app:layout_constraintBottom_toTopOf="@+id/details"
-            app:layout_constraintVertical_chainStyle="packed"
-            android:layout_marginStart="@dimen/small_padding"
-            android:layout_marginEnd="@dimen/small_padding"
-            android:gravity="center_horizontal"
-            android:ellipsize="marquee"
-            android:fadingEdge="horizontal"
-            android:singleLine="true"
-            android:textAppearance="@style/TextAppearance.Kore.NowPlaying.Title" />
+            app:layout_constraintVertical_chainStyle="packed" />
 
         <TextView
             android:id="@+id/details"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:gravity="start"
+            android:textAlignment="viewStart"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:textAppearance="@style/TextAppearance.Kore.ListSubtitle"
             app:layout_constraintStart_toStartOf="@id/title"
             app:layout_constraintEnd_toEndOf="@id/title"
             app:layout_constraintTop_toBottomOf="@id/title"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_marginStart="@dimen/small_padding"
-            android:layout_marginEnd="@dimen/small_padding"
-            android:gravity="center_horizontal"
-            android:ellipsize="marquee"
-            android:fadingEdge="horizontal"
-            android:singleLine="true"
-            android:textAppearance="@style/TextAppearance.Kore.NowPlaying.Details" />
+            app:layout_constraintBottom_toBottomOf="@id/poster" />
 
         <org.xbmc.kore.ui.widgets.HighlightButton
             android:id="@+id/volume_muted_indicator"
-            style="@style/Widget.Kore.Button.Borderless"
-            android:layout_width="@dimen/default_icon_size"
-            android:layout_height="@dimen/default_icon_size"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/play"
+            style="@style/Widget.Kore.Playing.IconButton"
+            android:layout_width="@dimen/kore_icon_button_size"
+            android:layout_height="@dimen/kore_icon_button_size"
             android:contentDescription="@string/volume_mute"
             android:src="@drawable/ic_round_volume_off_24"
-            android:visibility="gone" />
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="@id/poster"
+            app:layout_constraintBottom_toBottomOf="@id/poster"
+            app:layout_constraintEnd_toStartOf="@id/play" />
 
         <ImageButton
             android:id="@+id/play"
-            style="@style/Widget.Kore.Button.Borderless"
-            android:layout_width="@dimen/default_icon_size"
-            android:layout_height="@dimen/default_icon_size"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
+            style="@style/Widget.Kore.Playing.IconButton.Tonal"
+            android:layout_width="@dimen/kore_icon_button_size"
+            android:layout_height="@dimen/kore_icon_button_size"
             android:contentDescription="@string/play"
-            android:src="@drawable/ic_round_play_arrow_24" />
+            android:src="@drawable/ic_round_play_arrow_24"
+            app:layout_constraintTop_toTopOf="@id/poster"
+            app:layout_constraintBottom_toBottomOf="@id/poster"
+            app:layout_constraintEnd_toStartOf="@id/playing_panel_next" />
+
+        <ImageButton
+            android:id="@+id/playing_panel_next"
+            style="@style/Widget.Kore.Playing.IconButton"
+            android:layout_width="@dimen/kore_icon_button_size"
+            android:layout_height="@dimen/kore_icon_button_size"
+            android:layout_marginEnd="@dimen/kore_spacing_s"
+            android:contentDescription="@string/next"
+            android:src="@drawable/ic_round_skip_next_24"
+            app:layout_constraintTop_toTopOf="@id/poster"
+            app:layout_constraintBottom_toBottomOf="@id/poster"
+            app:layout_constraintEnd_toEndOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Progress bar -->
+    <!-- Expanded: same player controls as the Now playing tab -->
+    <!-- Progress slider -->
     <org.xbmc.kore.ui.widgets.MediaProgressIndicator
         android:id="@+id/progress_info"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/buttonbar_height"
+        android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingLeft="@dimen/default_padding"
-        android:paddingRight="@dimen/default_padding" />
+        android:paddingTop="@dimen/kore_spacing_m"
+        android:paddingBottom="@dimen/kore_spacing_xs"
+        android:paddingStart="@dimen/kore_screen_margin"
+        android:paddingEnd="@dimen/kore_screen_margin" />
 
     <!-- Media playback control buttons -->
     <org.xbmc.kore.ui.widgets.MediaPlaybackBar
         android:id="@+id/media_playback_bar"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/buttonbar_height"
+        android:layout_height="@dimen/playing_transport_height"
         android:orientation="horizontal"
+        android:paddingStart="@dimen/kore_spacing_s"
+        android:paddingEnd="@dimen/kore_spacing_s"
         app:view_mode="full" />
 
     <!-- Media action buttons -->
@@ -124,5 +159,8 @@
         android:id="@+id/media_actions_bar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/buttonbar_height"
+        android:layout_marginBottom="@dimen/kore_spacing_s"
+        android:paddingStart="@dimen/kore_spacing_s"
+        android:paddingEnd="@dimen/kore_spacing_s"
         android:orientation="horizontal" />
 </merge>

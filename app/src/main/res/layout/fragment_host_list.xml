@@ -23,35 +23,50 @@
 
     <LinearLayout
         android:id="@android:id/empty"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_gravity="center"
+        android:gravity="center"
+        android:paddingStart="@dimen/hosts_wizard_margin"
+        android:paddingEnd="@dimen/hosts_wizard_margin"
+        android:paddingBottom="@dimen/hosts_list_padding_bottom"
         android:visibility="gone"
         android:orientation="vertical">
+
+        <ImageView
+            style="@style/Widget.Kore.EmptyState.Icon"
+            android:layout_marginBottom="@dimen/kore_spacing_xl"
+            android:src="@drawable/ic_round_devices_24"
+            android:contentDescription="@null"/>
+
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            style="@style/Widget.Kore.TextView.WizardTitle"
-            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/Widget.Kore.EmptyState.Title"
             android:text="@string/no_xbmc_configured" />
 
     </LinearLayout>
 
+    <!-- Scrolls behind the navigation bar: the bottom inset is added to the padding in code -->
     <GridView
         android:id="@+id/list"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        style="@style/Widget.Kore.Grid.Host"/>
+        android:paddingStart="@dimen/kore_screen_margin"
+        android:paddingEnd="@dimen/kore_screen_margin"
+        android:paddingTop="@dimen/kore_spacing_s"
+        android:paddingBottom="@dimen/hosts_list_padding_bottom"
+        style="@style/Widget.Kore.Hosts.Grid"/>
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fab_add_host"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/default_padding"
+        android:layout_margin="@dimen/kore_screen_margin"
         android:layout_gravity="bottom|end"
         android:contentDescription="@string/add_xbmc"
         android:text="@string/add_xbmc"
-        app:icon="@drawable/ic_round_add_24"/>
+        app:icon="@drawable/ic_round_add_24"
+        style="@style/Widget.Material3.ExtendedFloatingActionButton.Icon.Primary"/>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One paragraph of wizard instructions, shown in a rounded tonal card. Filled in by HostsWizardUi -->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    style="@style/Widget.Kore.Hosts.WizardStepCard">
+
+    <TextView
+        android:id="@+id/hosts_wizard_step_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/Widget.Kore.Hosts.WizardStepText"/>
+</com.google.android.material.card.MaterialCardView>

@@ -23,8 +23,6 @@ import android.os.Handler;
 import androidx.preference.PreferenceManager;
 
 import android.os.Looper;
-import android.text.Html;
-import android.text.method.LinkMovementMethod;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -72,8 +70,9 @@ public class AddHostFragmentFinish extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        binding.doneMessage.setText(Html.fromHtml(getString(R.string.wizard_done_message)));
-        binding.doneMessage.setMovementMethod(LinkMovementMethod.getInstance());
+        HostsWizardUi.applyWindowInsets(binding.getRoot(), binding.hostsWizardScroll);
+        HostsWizardUi.setMessage(binding.doneMessage, binding.hostsWizardSteps,
+                                 getString(R.string.wizard_done_message));
 
         // Finish button
         binding.includeWizardButtonBar.next.setText(R.string.finish);

@@ -45,8 +45,7 @@ import static org.xbmc.kore.testhelpers.EspressoTestUtils.selectListItemPressBac
 public class MoviesActivityTests extends AbstractTestClass<MoviesActivity> {
 
     @Rule
-    public ActivityTestRule<MoviesActivity> mActivityRule = new ActivityTestRule<>(
-            MoviesActivity.class);
+    public ActivityTestRule<MoviesActivity> mActivityRule = new ActivityTestRule<>(MoviesActivity.class, false, false);
 
     @Override
     protected ActivityTestRule<MoviesActivity> getActivityTestRule() {

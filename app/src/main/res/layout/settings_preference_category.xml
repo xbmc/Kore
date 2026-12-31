@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings category header: M3 section header above the category's grouped rows -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/kore_list_item_padding_horizontal"
+    android:paddingEnd="@dimen/kore_list_item_padding_horizontal"
+    android:paddingTop="@dimen/kore_section_header_padding_top"
+    android:paddingBottom="@dimen/kore_section_header_padding_bottom"
+    android:background="@android:color/transparent">
+
+    <TextView
+        android:id="@android:id/title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAlignment="viewStart"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textAppearance="@style/TextAppearance.Kore.SectionHeader" />
+
+    <TextView
+        android:id="@android:id/summary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAlignment="viewStart"
+        android:visibility="gone"
+        android:textAppearance="@style/TextAppearance.Kore.ListSubtitle" />
+
+</LinearLayout>

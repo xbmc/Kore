@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Styles for the "playing" area: Now playing tab, Queue tab, the now playing bottom panel (mini player)
+    and the volume UI. Builds on the Kore foundation styles in styles.xml.
+-->
+<resources>
+
+    <!-- Text appearances -->
+    <!-- Elapsed / total time next to the progress slider. Tabular figures so the labels don't jitter -->
+    <style name="TextAppearance.Kore.Playing.Time" parent="TextAppearance.Kore.Label.Medium">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <style name="TextAppearance.Kore.Playing.Rating" parent="TextAppearance.Kore.Headline">
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <!-- Slider styled SeekBar (Material 3 slider look: thick rounded track, slim handle with a gap).
+         Stays a SeekBar so seeking behaviour (and the tests) are unchanged -->
+    <style name="Widget.Kore.Playing.SeekBar" parent="Widget.AppCompat.SeekBar">
+        <item name="android:progressDrawable">@drawable/playing_seekbar_track</item>
+        <item name="android:thumb">@drawable/playing_seekbar_thumb</item>
+        <item name="android:thumbOffset">@dimen/playing_seekbar_thumb_offset</item>
+        <item name="android:splitTrack">true</item>
+        <item name="android:mirrorForRtl">true</item>
+        <item name="android:minHeight">@dimen/playing_seekbar_track_height</item>
+        <item name="android:maxHeight">@dimen/playing_seekbar_track_height</item>
+        <item name="android:paddingStart">@dimen/playing_seekbar_thumb_offset</item>
+        <item name="android:paddingEnd">@dimen/playing_seekbar_thumb_offset</item>
+        <item name="android:background">@null</item>
+    </style>
+
+    <!-- Compact variant for the volume level, which also sits in the remote's 48dp actions bar -->
+    <style name="Widget.Kore.Playing.SeekBar.Volume">
+        <item name="android:thumb">@drawable/playing_volume_thumb</item>
+        <item name="android:minHeight">@dimen/playing_volume_track_height</item>
+        <item name="android:maxHeight">@dimen/playing_volume_track_height</item>
+    </style>
+
+    <style name="Widget.Kore.Playing.TextView.Time" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Playing.Time</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:minEms">2</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="Widget.Kore.Playing.TextView.VolumeLevel" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Label.Medium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <!-- Standard M3 icon button look for ImageButtons (48dp touch target, circular ripple) -->
+    <style name="Widget.Kore.Playing.IconButton" parent="Widget.Kore.Button.Borderless">
+        <item name="android:minWidth">@dimen/kore_icon_button_size</item>
+        <item name="android:minHeight">@dimen/kore_icon_button_size</item>
+        <item name="android:scaleType">center</item>
+    </style>
+
+    <!-- Standard icon button whose highlights stay inside the view, for tight containers such as the volume
+         dialog, where an unbounded ripple (e.g. the focus highlight when opened with the volume keys) would spill out -->
+    <style name="Widget.Kore.Playing.IconButton.Contained">
+        <item name="android:background">@drawable/playing_button_standard_background</item>
+    </style>
+
+    <!-- Tonal M3 icon button look for ImageButtons: 40dp colorSecondaryContainer circle -->
+    <style name="Widget.Kore.Playing.IconButton.Tonal">
+        <item name="android:background">@drawable/playing_button_tonal_background</item>
+        <item name="android:tint">?attr/colorOnSecondaryContainer</item>
+    </style>
+
+    <!-- Now playing -->
+    <style name="Widget.Kore.Playing.Card" parent="Widget.Kore">
+        <item name="android:background">@drawable/playing_surface_container</item>
+        <item name="android:padding">@dimen/kore_card_padding</item>
+    </style>
+
+    <style name="Widget.Kore.Playing.Title" parent="Widget.Kore.TextView.MediaTitle">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Headline</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">@dimen/kore_spacing_xs</item>
+    </style>
+
+    <style name="Widget.Kore.Playing.Subtitle" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body.Large</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:maxLines">2</item>
+    </style>
+
+    <style name="Widget.Kore.Playing.TextView.Meta" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body.Small</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.Kore.Playing.TextView.Plot" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.Kore.Playing.HeroArt" parent="ShapeAppearanceOverlay.Kore.Image">
+        <item name="cornerSize">@dimen/playing_hero_art_corner</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.Kore.Playing.Thumbnail" parent="ShapeAppearanceOverlay.Kore.Image">
+        <item name="cornerSize">@dimen/playing_panel_thumbnail_corner</item>
+    </style>
+
+    <!-- Mini player -->
+    <style name="Widget.Kore.Playing.PanelProgress" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="trackThickness">@dimen/playing_panel_progress_thickness</item>
+        <item name="trackCornerRadius">@dimen/playing_seekbar_thumb_corner</item>
+        <item name="indicatorColor">?attr/colorPrimary</item>
+        <item name="trackColor">?attr/colorSecondaryContainer</item>
+        <item name="trackStopIndicatorSize">0dp</item>
+    </style>
+
+    <!-- Queue -->
+    <!-- Playlist type switcher as an M3 segmented control: tonal pill track with a colorSecondaryContainer
+         pill on the selected segment -->
+    <style name="Widget.Kore.Playing.SegmentedTabs" parent="Widget.Kore.TabLayout">
+        <item name="android:background">@drawable/playing_segmented_background</item>
+        <item name="android:padding">@dimen/playing_queue_segmented_padding</item>
+        <item name="tabIndicator">@drawable/playing_segmented_indicator</item>
+        <item name="tabIndicatorColor">?attr/colorSecondaryContainer</item>
+        <item name="tabIndicatorGravity">stretch</item>
+        <item name="tabIndicatorFullWidth">true</item>
+        <item name="tabIconTint">@color/playing_segmented_content</item>
+        <item name="tabTextColor">@color/playing_segmented_content</item>
+        <item name="tabTextAppearance">@style/TextAppearance.Kore.Label</item>
+        <item name="tabInlineLabel">true</item>
+        <item name="tabUnboundedRipple">true</item>
+        <item name="tabMode">fixed</item>
+        <item name="tabGravity">fill</item>
+        <item name="tabMinWidth">0dp</item>
+        <item name="tabPaddingStart">@dimen/kore_spacing_s</item>
+        <item name="tabPaddingEnd">@dimen/kore_spacing_s</item>
+    </style>
+
+    <style name="Widget.Kore.Playing.QueueItem" parent="Widget.Kore">
+        <item name="android:background">@drawable/playing_queue_item_background</item>
+        <item name="android:minHeight">@dimen/playing_queue_item_min_height</item>
+        <item name="android:paddingTop">@dimen/playing_queue_item_padding_vertical</item>
+        <item name="android:paddingBottom">@dimen/playing_queue_item_padding_vertical</item>
+        <item name="android:paddingStart">@dimen/playing_queue_item_padding_start</item>
+        <item name="android:paddingEnd">@dimen/playing_queue_item_padding_end</item>
+    </style>
+
+    <style name="Widget.Kore.Playing.QueueItem.Title" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.ListTitle</item>
+        <item name="android:textColor">@color/playing_queue_item_title</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <style name="Widget.Kore.Playing.QueueItem.Subtitle" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.ListSubtitle</item>
+        <item name="android:textColor">@color/playing_queue_item_secondary</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <style name="Widget.Kore.Playing.QueueItem.Duration" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Label.Medium</item>
+        <item name="android:textColor">@color/playing_queue_item_secondary</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <style name="Widget.Kore.Playing.QueueItem.IconButton" parent="Widget.Kore.Playing.IconButton">
+        <item name="android:tint">@color/playing_queue_item_secondary</item>
+        <item name="android:focusable">false</item>
+    </style>
+
+    <!-- Volume dialog: M3 dialog container (extra large corners, colorSurfaceContainerHigh) -->
+    <style name="ThemeOverlay.Kore.Playing.VolumeDialog" parent="ThemeOverlay.Material3.Dialog">
+        <item name="android:windowBackground">@drawable/playing_volume_dialog_background</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+</resources>

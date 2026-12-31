@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Copyright 2015 Synced Synapse. All rights reserved.
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
+<!--
+    Styles for the media browsing lists (fragment_media_list and the item_* rows).
+    Rows are rounded tonal containers (Widget.Kore.ListItem.Container look) laid out on a grid, separated by
+    gutters made of the rows' own margins, so they work the same in single and multi column mode and when a row
+    is inflated outside a RecyclerView (info screens).
+-->
+<resources>
+
+    <!-- The list (GridRecyclerView). Bottom inset padding is added in AbstractListFragment -->
+    <style name="Widget.Kore.List" parent="Widget.Kore.Grid.Media">
+        <item name="android:paddingStart">@dimen/list_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/list_padding_horizontal</item>
+        <item name="android:paddingTop">@dimen/list_padding_top</item>
+        <item name="android:paddingBottom">@dimen/list_padding_bottom</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:scrollbarStyle">outsideOverlay</item>
+    </style>
+
+    <!-- A list row: rounded tonal container with ripple, roomy padding, gutter margins -->
+    <style name="Widget.Kore.List.Item" parent="Widget.Kore">
+        <item name="android:background">@drawable/background_kore_container</item>
+        <item name="android:minHeight">@dimen/kore_list_item_min_height</item>
+        <item name="android:padding">@dimen/list_item_padding</item>
+        <item name="android:layout_marginStart">@dimen/list_item_margin_horizontal</item>
+        <item name="android:layout_marginEnd">@dimen/list_item_margin_horizontal</item>
+        <item name="android:layout_marginTop">@dimen/list_item_margin_vertical</item>
+        <item name="android:layout_marginBottom">@dimen/list_item_margin_vertical</item>
+    </style>
+
+    <!-- Text only row (no artwork), e.g. PVR channel groups -->
+    <style name="Widget.Kore.List.Item.Text" parent="Widget.Kore.List.Item">
+        <item name="android:paddingStart">@dimen/list_item_padding_text</item>
+        <item name="android:paddingEnd">@dimen/list_item_padding_text</item>
+    </style>
+
+    <!-- Day / section header inside a list, aligned with the rows' content -->
+    <style name="Widget.Kore.List.SectionHeader" parent="Widget.Kore.TextView.SectionHeader">
+        <item name="android:paddingStart">@dimen/list_item_padding</item>
+        <item name="android:paddingEnd">@dimen/list_item_padding</item>
+        <item name="android:paddingTop">@dimen/kore_spacing_l</item>
+        <item name="android:paddingBottom">@dimen/kore_section_header_padding_bottom</item>
+        <item name="android:layout_marginStart">@dimen/list_item_margin_horizontal</item>
+        <item name="android:layout_marginEnd">@dimen/list_item_margin_horizontal</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+
+    <!-- Row texts -->
+    <style name="Widget.Kore.List.Title" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.ListTitle</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+
+    <style name="Widget.Kore.List.Subtitle" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.ListSubtitle</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+
+    <!-- Trailing / secondary metadata (year, runtime, duration...), label style -->
+    <style name="Widget.Kore.List.Meta" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Label.Medium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+
+    <!-- Leading track number of a song row -->
+    <style name="Widget.Kore.List.TrackNumber" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Title.Medium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:gravity">center</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <!-- Start time of a broadcast in the PVR guide -->
+    <style name="Widget.Kore.List.Time" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Title.Medium</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:gravity">start</item>
+    </style>
+
+    <!-- 48dp overflow icon button. An ImageView (not a MaterialButton) because the Java code casts it to ImageView -->
+    <style name="Widget.Kore.List.Overflow" parent="Widget.Kore.Button.Borderless">
+        <item name="android:layout_width">@dimen/kore_icon_button_size</item>
+        <item name="android:layout_height">@dimen/kore_icon_button_size</item>
+        <item name="android:padding">@dimen/default_icon_padding</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:src">?attr/iconOverflow</item>
+        <item name="android:contentDescription">@string/action_options</item>
+    </style>
+
+    <!-- Small trailing status icon (watched, disabled) -->
+    <style name="Widget.Kore.List.StatusIcon" parent="Widget.Kore">
+        <item name="android:layout_width">@dimen/list_item_trailing_icon_size</item>
+        <item name="android:layout_height">@dimen/list_item_trailing_icon_size</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- TV show watched progress: thin rounded track, progress tinted from code (in progress / finished) -->
+    <style name="Widget.Kore.List.Progress" parent="android:Widget.Material.ProgressBar.Horizontal">
+        <item name="android:indeterminate">false</item>
+        <item name="android:progressDrawable">@drawable/list_progress_horizontal</item>
+        <item name="android:minHeight">@dimen/list_item_progress_height</item>
+        <item name="android:maxHeight">@dimen/list_item_progress_height</item>
+    </style>
+
+</resources>

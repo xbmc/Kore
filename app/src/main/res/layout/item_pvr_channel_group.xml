@@ -14,18 +14,17 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 -->
-
+<!-- PVR channel group row: text only tonal row -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.Kore.List.Item.Text"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    style="@style/Widget.Kore.ListItem"
     android:gravity="center_vertical"
     android:orientation="horizontal">
 
     <TextView
         android:id="@+id/title"
-        style="@style/Widget.Kore.TextView.MediaList.Title"
+        style="@style/Widget.Kore.List.Title"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/default_padding" />
+        android:layout_height="wrap_content"/>
 </LinearLayout>

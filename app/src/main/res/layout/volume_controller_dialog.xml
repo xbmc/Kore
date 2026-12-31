@@ -1,29 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<RelativeLayout
+<!--
+    Volume dialog: M3 dialog container (see ThemeOverlay.Kore.Playing.VolumeDialog) with the mute toggle,
+    volume down / up step buttons and the level slider with its value in label type
+-->
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingTop="@dimen/default_padding"
-    android:paddingBottom="@dimen/default_padding"
-    android:paddingStart="@dimen/small_padding"
-    android:paddingEnd="@dimen/small_padding"
-    android:background="?attr/colorSurface"
-    android:minWidth="200dp">
+    android:minWidth="@dimen/playing_volume_dialog_min_width"
+    android:paddingTop="@dimen/kore_spacing_l"
+    android:paddingBottom="@dimen/kore_spacing_l"
+    android:paddingStart="@dimen/kore_spacing_s"
+    android:paddingEnd="@dimen/kore_spacing_s"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
 
     <org.xbmc.kore.ui.widgets.HighlightButton
         android:id="@+id/vcd_volume_mute"
-        style="@style/Widget.Kore.Button.Borderless"
-        android:layout_width="@dimen/default_icon_size"
-        android:layout_height="@dimen/default_icon_size"
+        style="@style/Widget.Kore.Playing.IconButton.Contained"
+        android:layout_width="@dimen/kore_icon_button_size"
+        android:layout_height="@dimen/kore_icon_button_size"
         android:contentDescription="@string/volume_mute"
         android:src="@drawable/ic_round_volume_off_24"/>
 
+    <ImageButton
+        android:id="@+id/playing_volume_down"
+        style="@style/Widget.Kore.Playing.IconButton.Contained"
+        android:layout_width="@dimen/kore_icon_button_size"
+        android:layout_height="@dimen/kore_icon_button_size"
+        android:contentDescription="@string/volume_down"
+        android:src="@drawable/ic_round_volume_down_24"/>
+
     <org.xbmc.kore.ui.widgets.VolumeLevelIndicator
         android:id="@+id/vcd_volume_level_indicator"
-        android:layout_width="fill_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_toEndOf="@id/vcd_volume_mute"
-        android:orientation="vertical">
-    </org.xbmc.kore.ui.widgets.VolumeLevelIndicator>
-</RelativeLayout>
+        android:layout_weight="1"
+        android:orientation="vertical" />
+
+    <ImageButton
+        android:id="@+id/playing_volume_up"
+        style="@style/Widget.Kore.Playing.IconButton.Contained"
+        android:layout_width="@dimen/kore_icon_button_size"
+        android:layout_height="@dimen/kore_icon_button_size"
+        android:contentDescription="@string/volume_up"
+        android:src="@drawable/ic_round_volume_up_24"/>
+</LinearLayout>

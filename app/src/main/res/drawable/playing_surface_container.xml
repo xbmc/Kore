@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tonal container for the Now playing cards, same shape and tone as the remote tab's media card -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/playing_card_corner" />
+    <solid android:color="?attr/colorSurfaceContainer" />
+</shape>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep the wizard text column at a readable width on tablets -->
+    <dimen name="hosts_wizard_margin">64dp</dimen>
+</resources>

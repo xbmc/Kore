@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Styles for the host setup wizard and the host manager (area: hosts).
+    Built on the shared Kore foundation styles in styles.xml.
+-->
+<resources>
+
+    <!-- Wizard pages -->
+
+    <!-- Scrolling content column of a wizard page. The top system bar inset is added in code -->
+    <style name="Widget.Kore.Hosts.WizardContent" parent="Widget.Kore">
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">@dimen/hosts_wizard_margin</item>
+        <item name="android:paddingEnd">@dimen/hosts_wizard_margin</item>
+        <item name="android:paddingTop">@dimen/kore_spacing_xl</item>
+        <item name="android:paddingBottom">@dimen/kore_spacing_xl</item>
+    </style>
+
+    <!-- Tonal icon badge above the page headline -->
+    <style name="Widget.Kore.Hosts.WizardIcon" parent="Widget.Kore">
+        <item name="android:layout_marginBottom">@dimen/kore_spacing_xl</item>
+        <item name="android:padding">@dimen/hosts_wizard_icon_padding</item>
+        <item name="android:background">@drawable/hosts_wizard_icon_background</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">?attr/colorOnSecondaryContainer</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <!-- Rounded artwork banner on the welcome page (same corners as the other cards) -->
+    <style name="Widget.Kore.Hosts.WizardHero" parent="Widget.Kore.Card.Accent" />
+
+    <style name="Widget.Kore.Hosts.WizardHeadline" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Headline.Medium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:layout_marginBottom">@dimen/kore_spacing_m</item>
+    </style>
+
+    <!-- Lead paragraph under the headline -->
+    <style name="Widget.Kore.Hosts.WizardLead" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body.Large</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorLink">?attr/colorPrimary</item>
+    </style>
+
+    <!-- Instruction step card and its text -->
+    <style name="Widget.Kore.Hosts.WizardStepCard" parent="Widget.Kore.Card.Tonal">
+        <item name="android:layout_marginTop">@dimen/kore_card_spacing</item>
+    </style>
+
+    <style name="Widget.Kore.Hosts.WizardStepText" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body.Large</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textColorLink">?attr/colorPrimary</item>
+        <item name="android:padding">@dimen/kore_card_padding</item>
+    </style>
+
+    <!-- Closing note under the step cards -->
+    <style name="Widget.Kore.Hosts.WizardNote" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorLink">?attr/colorPrimary</item>
+        <item name="android:layout_marginTop">@dimen/kore_spacing_l</item>
+    </style>
+
+    <!-- Section header between groups of fields (aligned with the fields, so no side padding) -->
+    <style name="Widget.Kore.Hosts.SectionHeader" parent="Widget.Kore.TextView.SectionHeader">
+        <item name="android:singleLine">false</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+    </style>
+
+    <!-- Group of related advanced settings -->
+    <style name="Widget.Kore.Hosts.SettingsCard" parent="Widget.Kore.Card.Tonal">
+        <item name="android:layout_marginTop">@dimen/kore_card_spacing</item>
+    </style>
+
+    <style name="Widget.Kore.Hosts.SettingsCardContent" parent="Widget.Kore">
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">@dimen/kore_card_padding</item>
+        <item name="android:paddingEnd">@dimen/kore_card_padding</item>
+        <item name="android:paddingTop">@dimen/kore_spacing_xs</item>
+        <item name="android:paddingBottom">@dimen/kore_card_padding</item>
+    </style>
+
+    <style name="Widget.Kore.Hosts.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="android:minHeight">@dimen/kore_icon_button_size</item>
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Body.Large</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- Outlined text field -->
+    <style name="Widget.Kore.Hosts.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_marginTop">@dimen/kore_spacing_s</item>
+        <item name="shapeAppearance">?attr/shapeAppearanceCornerSmall</item>
+    </style>
+
+    <!-- Bottom action area -->
+    <style name="Widget.Kore.Hosts.WizardButtonBar" parent="Widget.Kore">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/hosts_wizard_margin</item>
+        <item name="android:paddingEnd">@dimen/hosts_wizard_margin</item>
+        <item name="android:paddingTop">@dimen/kore_spacing_m</item>
+        <item name="android:paddingBottom">@dimen/kore_spacing_l</item>
+    </style>
+
+    <!-- Host lists (host manager and zeroconf results) -->
+
+    <style name="Widget.Kore.Hosts.Grid" parent="Widget.Kore.Grid">
+        <item name="android:listSelector">@android:color/transparent</item>
+        <item name="android:drawSelectorOnTop">false</item>
+        <item name="android:horizontalSpacing">@dimen/kore_card_spacing</item>
+        <item name="android:verticalSpacing">@dimen/kore_list_item_spacing</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:scrollbarStyle">outsideOverlay</item>
+        <item name="android:fastScrollEnabled">true</item>
+    </style>
+
+    <!-- Host row: rounded tonal container; activated marks the current host -->
+    <style name="Widget.Kore.Hosts.ListItem" parent="Widget.Kore.ListItem.Container">
+        <item name="android:background">@drawable/hosts_item_background</item>
+        <item name="android:minHeight">@dimen/hosts_item_min_height</item>
+        <item name="android:paddingEnd">@dimen/kore_spacing_xs</item>
+    </style>
+
+    <style name="Widget.Kore.Hosts.StatusIcon" parent="Widget.Kore">
+        <item name="android:padding">@dimen/hosts_status_icon_padding</item>
+        <item name="android:background">@drawable/hosts_status_icon_background</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <style name="Widget.Kore.Hosts.ItemTitle" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.ListTitle</item>
+        <item name="android:textColor">@color/hosts_item_title</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <style name="Widget.Kore.Hosts.ItemSubtitle" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.ListSubtitle</item>
+        <item name="android:textColor">@color/hosts_item_subtitle</item>
+        <item name="android:maxLines">2</item>
+    </style>
+
+    <style name="Widget.Kore.Hosts.ItemStatus" parent="Widget.Kore.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Kore.Label.Medium</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:layout_marginTop">@dimen/kore_spacing_xxs</item>
+    </style>
+
+
+</resources>

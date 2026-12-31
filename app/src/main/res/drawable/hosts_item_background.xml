@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Host row background: rounded tonal container (colorSurfaceContainer) with a bounded ripple.
+    The current host is marked with View.setActivated(true), which switches to colorSecondaryContainer.
+-->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item>
+        <selector>
+            <item android:state_activated="true">
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/kore_corner_medium" />
+                    <solid android:color="?attr/colorSecondaryContainer" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/kore_corner_medium" />
+                    <solid android:color="?attr/colorSurfaceContainerLow" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

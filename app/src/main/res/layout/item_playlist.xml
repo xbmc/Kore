@@ -15,19 +15,22 @@
    limitations under the License.
 -->
 
+<!--
+    Queue row. The rounded colorSecondaryContainer highlight of the currently playing item comes from the
+    activated state set by the ListView on its checked item (see playing_queue_item_background).
+    Long press the row, or press and drag the handle, to reorder.
+-->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/container"
+    style="@style/Widget.Kore.Playing.QueueItem"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    style="@style/Widget.Kore.ListItem"
-    android:elevation="2dp"
-    android:background="@drawable/background_playlist">
+    android:layout_height="wrap_content">
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/art"
-        android:layout_width="@dimen/playlist_art_width"
-        android:layout_height="@dimen/playlist_art_heigth"
+        android:layout_width="@dimen/playing_queue_art_size"
+        android:layout_height="@dimen/playing_queue_art_size"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -35,46 +38,64 @@
         android:scaleType="centerCrop"
         app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Kore.Image.List"/>
 
-    <ImageView
-        android:id="@+id/list_context_menu"
-        style="@style/Widget.Kore.Button.Borderless"
-        android:layout_width="@dimen/default_icon_size"
-        android:layout_height="@dimen/default_icon_size"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:contentDescription="@string/action_options"
-        android:padding="@dimen/default_icon_padding"
-        android:src="?attr/iconOverflow" />
-
     <TextView
         android:id="@+id/playlist_item_title"
-        style="@style/Widget.Kore.TextView.MediaList.Title"
+        style="@style/Widget.Kore.Playing.QueueItem.Title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/kore_list_item_padding_horizontal"
+        android:textAlignment="viewStart"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/details"
         app:layout_constraintStart_toEndOf="@id/art"
-        app:layout_constraintEnd_toStartOf="@id/list_context_menu"
+        app:layout_constraintEnd_toStartOf="@id/playing_queue_drag_handle"
         app:layout_constraintVertical_chainStyle="packed" />
 
     <TextView
         android:id="@+id/details"
-        style="@style/Widget.Kore.TextView.MediaList.Details"
+        style="@style/Widget.Kore.Playing.QueueItem.Subtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:textAlignment="viewStart"
         app:layout_constraintTop_toBottomOf="@id/playlist_item_title"
         app:layout_constraintBottom_toTopOf="@+id/duration"
-        app:layout_constraintStart_toEndOf="@id/art"
-        app:layout_constraintEnd_toStartOf="@id/list_context_menu" />
+        app:layout_constraintStart_toStartOf="@id/playlist_item_title"
+        app:layout_constraintEnd_toEndOf="@id/playlist_item_title" />
 
     <TextView
         android:id="@+id/duration"
-        style="@style/Widget.Kore.TextView.MediaList.Details"
+        style="@style/Widget.Kore.Playing.QueueItem.Duration"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/kore_spacing_xxs"
+        android:textAlignment="viewStart"
         app:layout_constraintTop_toBottomOf="@+id/details"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toEndOf="@id/art"
+        app:layout_constraintStart_toStartOf="@id/playlist_item_title"
+        app:layout_constraintEnd_toEndOf="@id/playlist_item_title" />
+
+    <!-- Drag handle: not clickable, touches go to the list, which starts dragging the row (DynamicListView) -->
+    <ImageView
+        android:id="@+id/playing_queue_drag_handle"
+        style="@style/Widget.Kore.Playing.QueueItem.IconButton"
+        android:layout_width="@dimen/kore_icon_button_size"
+        android:layout_height="@dimen/kore_icon_button_size"
+        android:background="@null"
+        android:clickable="false"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_round_drag_handle_24"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/list_context_menu" />
+
+    <ImageView
+        android:id="@+id/list_context_menu"
+        style="@style/Widget.Kore.Playing.QueueItem.IconButton"
+        android:layout_width="@dimen/kore_icon_button_size"
+        android:layout_height="@dimen/kore_icon_button_size"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:contentDescription="@string/action_options"
+        android:src="?attr/iconOverflow" />
 </androidx.constraintlayout.widget.ConstraintLayout>

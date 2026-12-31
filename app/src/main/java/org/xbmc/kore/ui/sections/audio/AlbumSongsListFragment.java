@@ -16,6 +16,7 @@
 package org.xbmc.kore.ui.sections.audio;
 
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 
 import android.content.Context;
 import android.database.Cursor;
@@ -76,6 +77,8 @@ public class AlbumSongsListFragment
 
     private ArrayList<FileDownloadHelper.SongInfo> songInfoList;
 
+    private TextView sectionHeader;
+
     /**
      * Use this to display all songs for a specific album
      * @param albumId Album id
@@ -106,6 +109,12 @@ public class AlbumSongsListFragment
         linearLayout.setOrientation(LinearLayout.VERTICAL);
         ViewGroup.LayoutParams lp = new ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT);
         linearLayout.setLayoutParams(lp);
+
+        // Section header, as on the other info sections (cast, albums). Shown once there are songs
+        sectionHeader = new TextView(requireContext(), null, 0, R.style.Widget_Kore_Info_SectionHeader);
+        sectionHeader.setText(R.string.songs);
+        sectionHeader.setVisibility(View.GONE);
+        linearLayout.addView(sectionHeader, new LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
         return linearLayout;
     }
 
@@ -146,6 +155,7 @@ public class AlbumSongsListFragment
         songInfoList = new ArrayList<>(cursor.getCount());
         LinearLayout listView = (LinearLayout) getView();
         if (listView == null) return;
+        if (sectionHeader != null) sectionHeader.setVisibility(View.VISIBLE);
         do {
             View songView = LayoutInflater.from(getActivity())
                                           .inflate(R.layout.item_music_song, listView, false);

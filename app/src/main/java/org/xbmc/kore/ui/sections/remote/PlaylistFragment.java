@@ -15,8 +15,6 @@
  */
 package org.xbmc.kore.ui.sections.remote;
 
-import android.content.res.ColorStateList;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -35,8 +33,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-
-import com.google.android.material.color.MaterialColors;
 
 import org.xbmc.kore.R;
 import org.xbmc.kore.databinding.FragmentPlaylistBinding;
@@ -135,6 +131,10 @@ public class PlaylistFragment extends Fragment
 
         playListAdapter = new PlayListAdapter();
         binding.playlist.setAdapter(playListAdapter);
+        // Pressing and dragging a row's handle reorders it right away (long press anywhere on the row still works)
+        binding.playlist.setDragHandleId(R.id.playing_queue_drag_handle);
+        // Let the list scroll behind the navigation bar, if it is laid out behind it
+        NowPlayingFragment.padForNavigationBarOverlap(binding.playlist);
 
         // When clicking on an item, play it
         binding.playlist.setOnItemClickListener((parent, v, position, id) -> {
@@ -311,11 +311,11 @@ public class PlaylistFragment extends Fragment
 
         switchToPanel(R.id.info_panel);
         if (hostInfo != null) {
-            binding.includeInfoPanel.infoTitle.setText(R.string.not_connected);
-            binding.includeInfoPanel.infoMessage.setText(String.format(getString(R.string.connecting_to), hostInfo.getName(), hostInfo.getAddress()));
+            binding.infoTitle.setText(R.string.not_connected);
+            binding.infoMessage.setText(String.format(getString(R.string.connecting_to), hostInfo.getName(), hostInfo.getAddress()));
         } else {
-            binding.includeInfoPanel.infoTitle.setText(R.string.no_xbmc_configured);
-            binding.includeInfoPanel.infoMessage.setText(null);
+            binding.infoTitle.setText(R.string.no_xbmc_configured);
+            binding.infoMessage.setText(null);
         }
     }
 
@@ -327,11 +327,11 @@ public class PlaylistFragment extends Fragment
         switchToPanel(R.id.info_panel);
         HostInfo hostInfo = hostManager.getHostInfo();
         if (hostInfo != null) {
-            binding.includeInfoPanel.infoTitle.setText(R.string.connecting);
+            binding.infoTitle.setText(R.string.connecting);
         } else {
-            binding.includeInfoPanel.infoTitle.setText(R.string.no_xbmc_configured);
+            binding.infoTitle.setText(R.string.no_xbmc_configured);
         }
-        binding.includeInfoPanel.infoMessage.setText(null);
+        binding.infoMessage.setText(null);
     }
 
     @Override
@@ -366,9 +366,18 @@ public class PlaylistFragment extends Fragment
         updatePlaylists(playlists);
 
         if ((playerState == PLAYER_STATE.PLAYING) &&
-            (hostManager.getConnection().getProtocol() == HostConnection.PROTOCOL_TCP))
-            // if item is currently playing displaying is already handled by onPlayerPlay callback
+            (hostManager.getConnection().getProtocol() == HostConnection.PROTOCOL_TCP)) {
+            // If an item is playing, onPlayerPlay displays the playlist. But when the fragment is (re)created,
+            // onPlayerPlay may have been called before the playlists were known, showing an empty queue, and is not
+            // called again until the player changes. So display the playlist now if it isn't shown yet
+            if (binding.playlist.getVisibility() != View.VISIBLE) {
+                displayPlaylist();
+                PlaylistHolder playlistHolder = this.playlists.get(lastGetActivePlayerResult.type);
+                if (playlistHolder != null && isPlaying(playlistHolder.getPlaylistResult))
+                    highlightCurrentlyPlayingItem();
+            }
             return;
+        }
 
         // BUG: When playing movies playlist stops, audio tab gets selected when it contains a playlist.
         // We might want a separate var to check if something has already played and turn off automatic
@@ -457,10 +466,12 @@ public class PlaylistFragment extends Fragment
      */
     private void switchToPanel(int panelResId) {
         if (panelResId == R.id.info_panel) {
-            binding.includeInfoPanel.infoPanel.setVisibility(View.VISIBLE);
+            binding.playingQueueMessage.setVisibility(View.VISIBLE);
+            // The empty state icon is only shown for an empty queue, see displayEmptyPlaylistMessage
+            binding.playingQueueEmptyIcon.setVisibility(View.GONE);
             binding.playlist.setVisibility(View.GONE);
         } else if (panelResId == R.id.playlist) {
-            binding.includeInfoPanel.infoPanel.setVisibility(View.GONE);
+            binding.playingQueueMessage.setVisibility(View.GONE);
             binding.playlist.setVisibility(View.VISIBLE);
         }
     }
@@ -471,8 +482,9 @@ public class PlaylistFragment extends Fragment
     private void displayEmptyPlaylistMessage() {
         HostInfo hostInfo = hostManager.getHostInfo();
         switchToPanel(R.id.info_panel);
-        binding.includeInfoPanel.infoTitle.setText(R.string.playlist_empty);
-        binding.includeInfoPanel.infoMessage.setText(String.format(getString(R.string.connected_to), hostInfo.getName()));
+        binding.playingQueueEmptyIcon.setVisibility(View.VISIBLE);
+        binding.infoTitle.setText(R.string.playlist_empty);
+        binding.infoMessage.setText(String.format(getString(R.string.connected_to), hostInfo.getName()));
     }
 
     /**
@@ -510,19 +522,14 @@ public class PlaylistFragment extends Fragment
          */
         List<ListType.ItemsAll> playlistItems;
         int artWidth, artHeight;
-        int selectedRowColor;
-        ColorStateList selectedRowColorStateList;
-        Drawable backgroundDrawable;
 
         public PlayListAdapter(List<ListType.ItemsAll> playlistItems) {
             super();
             this.playlistItems = playlistItems;
 
-            selectedRowColor = MaterialColors.getColor(requireContext(), R.attr.colorSurfaceVariant, null);
-            selectedRowColorStateList = ColorStateList.valueOf(selectedRowColor);
-            backgroundDrawable = getResources().getDrawable(R.drawable.background_playlist, null);
-            artWidth = getResources().getDimensionPixelSize(R.dimen.playlist_art_width);
-            artHeight = getResources().getDimensionPixelSize(R.dimen.playlist_art_heigth);
+            // The currently playing (checked) row highlight comes from the row background's activated state
+            artWidth = getResources().getDimensionPixelSize(R.dimen.playing_queue_art_size);
+            artHeight = artWidth;
         }
 
         public PlayListAdapter() {
@@ -640,6 +647,7 @@ public class PlaylistFragment extends Fragment
                 viewHolder.details = convertView.findViewById(R.id.details);
                 viewHolder.contextMenu = convertView.findViewById(R.id.list_context_menu);
                 viewHolder.duration = convertView.findViewById(R.id.duration);
+                viewHolder.dragHandle = convertView.findViewById(R.id.playing_queue_drag_handle);
                 viewHolder.container = convertView.findViewById(R.id.container);
 
                 convertView.setTag(viewHolder);
@@ -699,13 +707,6 @@ public class PlaylistFragment extends Fragment
             viewHolder.duration.setText((duration > 0) ? UIUtils.formatTime(duration) : "");
             viewHolder.position = position;
 
-            if (position == binding.playlist.getCheckedItemPosition()) {
-                viewHolder.container.setBackground(backgroundDrawable);
-                viewHolder.container.setBackgroundTintList(selectedRowColorStateList);
-            } else {
-                viewHolder.container.setBackground(null);
-            }
-
             UIUtils.loadImageWithCharacterAvatar(getActivity(), hostManager,
                                                  artUrl, title,
                                                  viewHolder.art, artWidth, artHeight);
@@ -715,8 +716,11 @@ public class PlaylistFragment extends Fragment
                 viewHolder.contextMenu.setVisibility(View.VISIBLE);
                 viewHolder.contextMenu.setTag(position);
                 viewHolder.contextMenu.setOnClickListener(playlistItemMenuClickListener);
+                viewHolder.dragHandle.setVisibility(View.VISIBLE);
             } else {
                 viewHolder.contextMenu.setVisibility(View.INVISIBLE);
+                // Picture playlists can't be reordered
+                viewHolder.dragHandle.setVisibility(View.INVISIBLE);
             }
 
             return convertView;
@@ -764,6 +768,7 @@ public class PlaylistFragment extends Fragment
             TextView details;
             ImageView contextMenu;
             TextView duration;
+            ImageView dragHandle;
             View container;
             int position;
         }

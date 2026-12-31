@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tablet overrides for the "playing" area -->
+<resources>
+    <dimen name="playing_hero_art_height">320dp</dimen>
+</resources>

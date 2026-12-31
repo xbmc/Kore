@@ -15,31 +15,34 @@
    limitations under the License.
 -->
 
-<RelativeLayout
+<!-- Wizard bottom action area: secondary text button at the start, filled primary button at the end.
+     Sits on the surface; the navigation bar / IME inset is added to the page root in code -->
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/wizard_button_bar"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="@dimen/default_padding"
-    android:paddingEnd="@dimen/default_padding"
-    android:paddingTop="@dimen/default_padding"
-    android:paddingBottom="@dimen/default_padding">
+    style="@style/Widget.Kore.Hosts.WizardButtonBar">
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/previous"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentStart="true"
         android:text="@string/previous"
-        style="@style/Widget.Material3.Button.TonalButton"/>
+        style="@style/Widget.Kore.Button.Text"/>
 
-    <Button
+    <Space
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/next"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
         android:text="@string/next"
         app:icon="@drawable/ic_round_navigate_next_24"
-        style="@style/Widget.Material3.Button.Icon"/>
-</RelativeLayout>
+        app:iconGravity="textEnd"
+        style="@style/Widget.Kore.Button.Filled"/>
+</LinearLayout>

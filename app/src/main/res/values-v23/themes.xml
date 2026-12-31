@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.Kore.Default.LightBase" parent="Theme.Material3.Light.NoActionBar">
-        <!-- Set status bar color only on v23, given that light style was only available from then on -->
-        <item name="android:statusBarColor">@android:color/transparent</item>
+    <style name="Theme.Kore.Default.LightBase" parent="Theme.Kore.Base.Light">
+        <!-- Dark status bar icons over the light, edge-to-edge status bar (available from v23) -->
         <item name="android:windowLightStatusBar">true</item>
     </style>
 

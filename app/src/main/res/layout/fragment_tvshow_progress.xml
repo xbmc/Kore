@@ -15,19 +15,19 @@
    limitations under the License.
 -->
 
+<!-- TV show info sections: next episodes, seasons and cast, each under a section header. The rows are the
+     shared media list items, which bring their own rounded containers and margins -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/media_panel_group"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/default_padding"
     android:orientation="vertical">
 
     <TextView
         android:id="@+id/next_episode_title"
+        style="@style/Widget.Kore.Info.SectionHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        style="@style/Widget.Kore.TextView.SectionTitle"
         android:text="@string/tvshow_next_episode"/>
 
     <GridLayout
@@ -37,19 +37,11 @@
         android:columnCount="@integer/info_grid_view_columns"
         android:orientation="horizontal"/>
 
-    <com.google.android.material.divider.MaterialDivider
-        android:id="@+id/next_episode_divider"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/small_padding"
-        app:dividerInsetStart="12dp"
-        app:dividerInsetEnd="12dp"/>
-
     <TextView
         android:id="@+id/seasons_title"
+        style="@style/Widget.Kore.Info.SectionHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        style="@style/Widget.Kore.TextView.SectionTitle"
         android:text="@string/tvshow_seasons"/>
 
     <GridLayout
@@ -58,14 +50,6 @@
         android:layout_height="wrap_content"
         android:columnCount="@integer/info_grid_view_columns"
         android:orientation="horizontal"/>
-
-    <com.google.android.material.divider.MaterialDivider
-        android:id="@+id/seasons_divider"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/small_padding"
-        app:dividerInsetStart="@dimen/default_padding"
-        app:dividerInsetEnd="@dimen/default_padding"/>
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/cast_fragment"

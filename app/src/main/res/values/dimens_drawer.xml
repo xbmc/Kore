@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navigation drawer (M3 modal navigation drawer) dimensions -->
+<resources>
+    <!-- Sheet: large rounded end corners (top-end and bottom-end) -->
+    <dimen name="drawer_sheet_corner">@dimen/kore_corner_medium</dimen>
+    <dimen name="drawer_sheet_padding_bottom">@dimen/kore_spacing_m</dimen>
+
+    <!-- Items: 56dp pills inset 12dp from the sheet edges, so icons sit 28dp from the edge -->
+    <dimen name="drawer_item_height">56dp</dimen>
+    <dimen name="drawer_item_inset_horizontal">12dp</dimen>
+    <dimen name="drawer_item_corner">28dp</dimen>
+    <dimen name="drawer_item_icon_size">24dp</dimen>
+    <dimen name="drawer_item_icon_margin_start">16dp</dimen>
+    <dimen name="drawer_item_label_margin_start">12dp</dimen>
+    <dimen name="drawer_item_label_margin_end">24dp</dimen>
+
+    <!-- Group separators: spacing, plus an outlineVariant rule inset 28dp between groups -->
+    <dimen name="drawer_divider_spacing">@dimen/kore_spacing_s</dimen>
+    <dimen name="drawer_divider_inset">28dp</dimen>
+    <dimen name="drawer_divider_thickness">1dp</dimen>
+
+    <!-- Host header: tonal rounded block at the top of the sheet -->
+    <dimen name="drawer_header_margin_top">@dimen/kore_spacing_m</dimen>
+    <dimen name="drawer_header_margin_bottom">@dimen/kore_spacing_xs</dimen>
+    <dimen name="drawer_header_corner">@dimen/kore_corner_extra_large</dimen>
+    <dimen name="drawer_header_min_height">88dp</dimen>
+    <dimen name="drawer_header_padding">@dimen/kore_spacing_l</dimen>
+    <dimen name="drawer_header_padding_end">@dimen/kore_spacing_m</dimen>
+    <dimen name="drawer_header_icon_container_size">48dp</dimen>
+    <dimen name="drawer_header_icon_padding">12dp</dimen>
+    <dimen name="drawer_header_status_indicator_size">8dp</dimen>
+</resources>

@@ -19,80 +19,81 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- Nothing playing / connection messages -->
     <include
         android:id="@+id/include_info_panel"
-        layout="@layout/info_panel" />
-
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/art"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/info_art_height"
-        android:layout_marginLeft="@dimen/info_panel_horiz_margin"
-        android:layout_marginRight="@dimen/info_panel_horiz_margin"
-        android:contentDescription="@string/thumbnail"
-        android:layout_marginTop="@dimen/remote_viewpager_height"
-        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Kore.Image.MediaArt"/>
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        layout="@layout/info_panel" />
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/media_panel"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/playing_page_padding_bottom"
+        android:scrollbarStyle="outsideOverlay">
 
         <!-- Media playing information -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/info_panel_horiz_margin"
-            android:layout_marginRight="@dimen/info_panel_horiz_margin"
-            android:layout_marginTop="@dimen/remote_viewpager_height"
-            android:clipChildren="false"
+            android:paddingStart="@dimen/playing_page_margin_horizontal"
+            android:paddingEnd="@dimen/playing_page_margin_horizontal"
+            android:paddingTop="@dimen/playing_page_margin_top"
             android:orientation="vertical">
 
+            <!-- Large rounded artwork (fanart, or the poster when there's no fanart). Shown by NowPlayingFragment
+                 once it has loaded, so there's no empty box when there's no art -->
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/art"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/playing_hero_art_height"
+                android:visibility="gone"
+                android:layout_marginBottom="@dimen/playing_card_spacing"
+                android:background="?attr/colorSurfaceContainerHigh"
+                android:contentDescription="@string/thumbnail"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Kore.Playing.HeroArt"/>
+
+            <!-- Player card: poster, title, progress slider and transport controls -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/media_panel_group"
-                style="@style/Widget.Kore.InfoPanel"
+                style="@style/Widget.Kore.Playing.Card"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/info_title_margin_top">
-
-                <androidx.constraintlayout.widget.Guideline
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/poster_bottom_guideline"
-                    android:orientation="horizontal"
-                    app:layout_constraintGuide_begin="@dimen/info_poster_bottom_guideline"/>
+                android:layout_height="wrap_content">
 
                 <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/poster"
                     android:layout_width="@dimen/info_poster_width"
                     android:layout_height="@dimen/info_poster_height"
-                    android:layout_marginStart="@dimen/small_padding"
                     android:contentDescription="@string/poster"
-                    android:elevation="@dimen/kore_elevation_level2"
                     android:scaleType="centerCrop"
-                    app:layout_constraintBottom_toBottomOf="@id/poster_bottom_guideline"
                     app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
                     app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Kore.Image.Poster" />
 
                 <TextView
                     android:id="@+id/media_title"
-                    style="@style/Widget.Kore.TextView.MediaTitle"
+                    style="@style/Widget.Kore.Playing.Title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/default_padding"
-                    android:layout_marginEnd="@dimen/small_padding"
+                    android:layout_marginStart="@dimen/kore_spacing_l"
                     android:gravity="start"
+                    android:textAlignment="viewStart"
+                    app:layout_goneMarginStart="0dp"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintStart_toEndOf="@id/poster"
                     app:layout_constraintEnd_toEndOf="parent"/>
 
                 <TextView
                     android:id="@+id/media_undertitle"
-                    style="@style/Widget.Kore.TextView.MediaDetails"
+                    style="@style/Widget.Kore.Playing.Subtitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:paddingTop="0dp"
                     android:gravity="start"
+                    android:textAlignment="viewStart"
                     app:layout_constraintEnd_toEndOf="@id/media_title"
                     app:layout_constraintStart_toStartOf="@id/media_title"
                     app:layout_constraintTop_toBottomOf="@id/media_title" />
@@ -104,103 +105,122 @@
                     app:barrierDirection="bottom"
                     app:constraint_referenced_ids="poster,media_undertitle" />
 
-                <!-- Progress bar -->
+                <!-- Progress slider -->
                 <org.xbmc.kore.ui.widgets.MediaProgressIndicator
                     android:id="@+id/progress_info"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/kore_spacing_l"
                     android:orientation="horizontal"
-                    android:paddingLeft="@dimen/small_padding"
-                    android:paddingTop="@dimen/small_padding"
-                    android:paddingBottom="@dimen/small_padding"
-                    android:paddingRight="@dimen/small_padding"
                     app:layout_constraintTop_toBottomOf="@id/barrier_poster"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"/>
 
-                <!-- Media playback control buttons -->
+                <!-- Media playback control buttons: large filled play/pause between standard icon buttons -->
                 <org.xbmc.kore.ui.widgets.MediaPlaybackBar
                     android:id="@+id/media_playback_bar"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/buttonbar_height"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/playing_transport_height"
+                    android:layout_marginTop="@dimen/kore_spacing_xs"
                     android:orientation="horizontal"
                     app:layout_constraintTop_toBottomOf="@id/progress_info"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:view_mode="full" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Details card: rating, year, genres and plot -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/playing_details_card"
+                style="@style/Widget.Kore.Playing.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/playing_card_spacing">
 
                 <TextView
                     android:id="@+id/rating"
-                    style="@style/Widget.Kore.TextView.MediaRating"
+                    style="@style/Widget.Kore.TextView"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/default_padding"
-                    android:paddingTop="@dimen/default_padding"
-                    android:paddingBottom="@dimen/default_padding"
+                    android:singleLine="true"
+                    android:textAppearance="@style/TextAppearance.Kore.Playing.Rating"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/media_playback_bar"/>
+                    app:layout_constraintTop_toTopOf="parent"/>
 
                 <TextView
                     android:id="@+id/rating_votes"
-                    style="@style/Widget.Kore.TextView.MediaSmallDetails"
+                    style="@style/Widget.Kore.Playing.TextView.Meta"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/small_padding"
-                    android:paddingTop="@dimen/default_padding"
+                    android:layout_marginStart="@dimen/kore_spacing_s"
                     app:layout_constraintBaseline_toBaselineOf="@id/rating"
                     app:layout_constraintStart_toEndOf="@id/rating"/>
 
                 <TextView
                     android:id="@+id/year"
-                    style="@style/Widget.Kore.TextView.MediaSmallDetails"
+                    style="@style/Widget.Kore.Playing.TextView.Meta"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/default_padding"
-                    android:paddingTop="@dimen/default_padding"
+                    android:layout_marginStart="@dimen/kore_spacing_l"
+                    android:gravity="end"
+                    android:textAlignment="viewEnd"
+                    app:layout_goneMarginStart="0dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/rating_votes"
-                    app:layout_constraintTop_toTopOf="@id/rating"
-                    android:gravity="end"/>
+                    app:layout_constraintTop_toTopOf="parent"/>
 
                 <TextView
                     android:id="@+id/genres"
-                    style="@style/Widget.Kore.TextView.MediaSmallDetails"
+                    style="@style/Widget.Kore.Playing.TextView.Meta"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/default_padding"
-                    android:paddingBottom="@dimen/default_padding"
+                    android:gravity="end"
+                    android:textAlignment="viewEnd"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/rating_votes"
-                    app:layout_constraintTop_toBottomOf="@id/year"
-                    android:gravity="end"/>
+                    app:layout_constraintStart_toStartOf="@id/year"
+                    app:layout_constraintTop_toBottomOf="@id/year"/>
 
                 <androidx.constraintlayout.widget.Barrier
                     android:id="@+id/barrier"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     app:barrierDirection="bottom"
+                    app:barrierAllowsGoneWidgets="false"
                     app:constraint_referenced_ids="rating,genres" />
 
                 <TextView
                     android:id="@+id/media_description"
-                    style="@style/Widget.Kore.TextView.MediaInfo"
-                    android:layout_width="match_parent"
+                    style="@style/Widget.Kore.Playing.TextView.Plot"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    app:layout_constraintTop_toBottomOf="@id/barrier"
-                    android:paddingLeft="@dimen/default_padding"
-                    android:paddingRight="@dimen/default_padding" />
+                    android:layout_marginTop="@dimen/kore_spacing_m"
+                    app:layout_goneMarginTop="0dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/barrier" />
             </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Cast -->
+            <TextView
+                android:id="@+id/playing_cast_header"
+                style="@style/Widget.Kore.TextView.SectionHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/kore_spacing_xs"
+                android:paddingEnd="@dimen/kore_spacing_xs"
+                android:text="@string/cast"
+                android:visibility="gone" />
 
             <GridLayout
                 android:id="@+id/cast_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/default_padding"
                 android:columnCount="@integer/cast_grid_view_columns"
                 android:orientation="horizontal"
-                android:useDefaultMargins="true" />
+                android:useDefaultMargins="true"
+                android:visibility="gone" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
-    <!--<include layout="@layout/bottom_media_bar"/>-->
 
 </FrameLayout>

@@ -17,49 +17,76 @@
 
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <RelativeLayout
+    <!-- Header, messages and search progress. Fills the page while searching or when nothing was found,
+         and wraps its content above the list when hosts were found (see AddHostFragmentZeroconf).
+         Scrolls behind the status bar: the top inset is added as padding in code -->
+    <ScrollView
+        android:id="@+id/hosts_wizard_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:clipToPadding="false">
 
-        <include layout="@layout/wizard_title"/>
-
-        <TextView
-            android:id="@+id/search_host_title"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/wizard_title"
-            style="@style/Widget.Kore.TextView.WizardTitle"
-            android:text="@string/searching"/>
-
-        <TextView
-            android:id="@+id/search_host_message"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/search_host_title"
-            style="@style/Widget.Kore.TextView.WizardMessage"/>
+            style="@style/Widget.Kore.Hosts.WizardContent">
 
-        <GridView
-            android:id="@+id/list"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/search_host_message"
-            style="@style/Widget.Kore.Grid.Host"/>
+            <ImageView
+                android:layout_width="@dimen/hosts_wizard_icon_size"
+                android:layout_height="@dimen/hosts_wizard_icon_size"
+                android:src="@drawable/ic_round_search_24"
+                style="@style/Widget.Kore.Hosts.WizardIcon"
+                android:contentDescription="@null"/>
 
-        <ProgressBar
-            android:id="@+id/progress_bar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            style="@style/Widget.Material3.CircularProgressIndicator.Medium"
-            android:indeterminate="true"
-            android:layout_below="@id/search_host_message">
-        </ProgressBar>
+            <TextView
+                android:id="@+id/search_host_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Widget.Kore.Hosts.WizardHeadline"
+                android:text="@string/searching"/>
 
-    </RelativeLayout>
+            <TextView
+                android:id="@+id/search_host_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Widget.Kore.Hosts.WizardLead"/>
+
+            <LinearLayout
+                android:id="@+id/hosts_wizard_steps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/kore_spacing_s"
+                android:orientation="vertical"/>
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progress_bar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/hosts_wizard_progress_margin"
+                android:layout_marginBottom="@dimen/hosts_wizard_progress_margin"
+                android:indeterminate="true"
+                app:indicatorSize="@dimen/hosts_wizard_progress_size"
+                app:trackColor="?attr/colorSecondaryContainer"/>
+        </LinearLayout>
+    </ScrollView>
+
+    <GridView
+        android:id="@+id/list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="@dimen/hosts_wizard_margin"
+        android:paddingEnd="@dimen/hosts_wizard_margin"
+        android:paddingBottom="@dimen/kore_spacing_s"
+        android:visibility="gone"
+        style="@style/Widget.Kore.Hosts.Grid"/>
 
     <include
         android:id="@+id/include_wizard_button_bar"

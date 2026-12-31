@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Content of a settings row (leading icon, title, summary, trailing widget), shared by the
+    settings_preference_{single,top,middle,bottom} row layouts. The ids are the ones androidx.preference binds.
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <FrameLayout
+        android:id="@+id/icon_frame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="@dimen/settings_row_icon_size"
+        android:layout_marginEnd="@dimen/kore_spacing_l">
+
+        <ImageView
+            android:id="@android:id/icon"
+            android:layout_width="@dimen/settings_row_icon_size"
+            android:layout_height="@dimen/settings_row_icon_size"
+            android:layout_gravity="center"
+            android:scaleType="fitCenter"
+            app:tint="?attr/colorOnSurfaceVariant"
+            android:importantForAccessibility="no"
+            tools:ignore="ContentDescription" />
+
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@android:id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAlignment="viewStart"
+            android:ellipsize="end"
+            android:textAppearance="@style/TextAppearance.Kore.ListTitle"
+            android:textColor="?android:attr/textColorPrimary" />
+
+        <TextView
+            android:id="@android:id/summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/kore_spacing_xxs"
+            android:textAlignment="viewStart"
+            android:maxLines="10"
+            android:ellipsize="end"
+            android:textAppearance="@style/TextAppearance.Kore.ListSubtitle"
+            android:textColor="?android:attr/textColorSecondary" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@android:id/widget_frame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/kore_spacing_l"
+        android:gravity="center"
+        android:orientation="vertical" />
+
+</merge>

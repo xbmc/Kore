@@ -165,7 +165,8 @@ public class PlaylistsBar extends TabLayout {
     }
 
     private void setStyle(Context context) {
-        highlightColor = MaterialColors.getColor(context, R.attr.colorTertiary, Color.WHITE);
+        // The segment of the playlist that is playing gets a colorPrimary icon
+        highlightColor = MaterialColors.getColor(context, R.attr.colorPrimary, Color.WHITE);
     }
 
     private class TabState {
@@ -176,10 +177,10 @@ public class PlaylistsBar extends TabLayout {
 
         public void setEnabled(boolean enabled) {
             this.enabled = enabled;
-            if(enabled) {
-                icon.setAlpha(255);
-            } else {
-                icon.setAlpha(127);
+            // Dim the whole segment (icon and label) when there's no playlist of this type
+            Tab tab = getTabAt(position);
+            if (tab != null) tab.view.setAlpha(enabled ? 1f : 0.5f);
+            if (!enabled) {
                 setPlaying(false);
             }
         }

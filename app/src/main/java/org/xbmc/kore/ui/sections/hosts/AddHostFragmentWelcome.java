@@ -17,8 +17,6 @@ package org.xbmc.kore.ui.sections.hosts;
 
 import android.content.Context;
 import android.os.Bundle;
-import android.text.Html;
-import android.text.method.LinkMovementMethod;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -56,8 +54,9 @@ public class AddHostFragmentWelcome extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        binding.addHostMessage.setText(Html.fromHtml(getString(R.string.wizard_welcome_message)));
-        binding.addHostMessage.setMovementMethod(LinkMovementMethod.getInstance());
+        HostsWizardUi.applyWindowInsets(binding.getRoot(), binding.hostsWizardScroll);
+        HostsWizardUi.setMessage(binding.addHostMessage, binding.hostsWizardSteps,
+                                 getString(R.string.wizard_welcome_message));
 
         // Next button
         binding.includeWizardButtonBar.next.setText(R.string.next);

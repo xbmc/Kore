@@ -17,6 +17,7 @@
 
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -25,177 +26,271 @@
     android:orientation="vertical"
     tools:ignore="Autofill" >
 
+    <!-- Scrolls behind the status bar: the top inset is added as padding in code, and the page root is
+         padded by the navigation bar or keyboard, whichever is taller -->
     <ScrollView
+        android:id="@+id/hosts_wizard_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+        android:layout_weight="1"
+        android:clipToPadding="false">
 
-            <include layout="@layout/wizard_title"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.Kore.Hosts.WizardContent">
+
+            <ImageView
+                android:layout_width="@dimen/hosts_wizard_icon_size"
+                android:layout_height="@dimen/hosts_wizard_icon_size"
+                android:src="@drawable/ic_round_devices_24"
+                style="@style/Widget.Kore.Hosts.WizardIcon"
+                android:contentDescription="@null"/>
 
             <TextView
                 android:id="@android:id/title"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/wizard_title"
-                style="@style/Widget.Kore.TextView.WizardTitle"
+                android:layout_height="wrap_content"
+                style="@style/Widget.Kore.Hosts.WizardHeadline"
                 android:text="@string/wizard_manual_configuration" />
 
             <TextView
                 android:id="@android:id/message"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@android:id/title"
-                style="@style/Widget.Kore.TextView.WizardMessage"
+                android:layout_marginBottom="@dimen/kore_spacing_s"
+                style="@style/Widget.Kore.Hosts.WizardLead"
                 android:text="@string/wizard_manual_configuration_message"/>
 
-            <EditText
-                android:id="@+id/kodi_name"
-                style="@style/Widget.Kore.TextView.Edit"
+            <!-- Basic configuration -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/kodi_name_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@android:id/message"
-                android:layout_marginTop="8dp"
-                android:layout_marginLeft="32dp"
-                android:layout_marginRight="32dp"
+                android:hint="@string/wizard_xbmc_name"
+                style="@style/Widget.Kore.Hosts.TextInputLayout">
 
-                android:inputType="textNoSuggestions"
-                android:hint="@string/wizard_xbmc_name"/>
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/kodi_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapWords|textNoSuggestions"
+                    android:imeOptions="actionNext"/>
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <EditText
-                android:id="@+id/kodi_http_port"
-                style="@style/Widget.Kore.TextView.Edit"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/kodi_name"
-                android:layout_alignEnd="@id/kodi_name"
-
-                android:inputType="number"
-                android:ems="4"
-                android:hint="@string/wizard_xbmc_port"/>
-
-            <EditText
-                android:id="@+id/kodi_ip_address"
-                style="@style/Widget.Kore.TextView.Edit"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignTop="@id/kodi_http_port"
-                android:layout_alignStart="@id/kodi_name"
-                android:layout_toStartOf="@id/kodi_http_port"
-
-                android:inputType="textNoSuggestions"
-                android:hint="@string/wizard_xbmc_ip"/>
-
-            <EditText
-                android:id="@+id/kodi_username"
-                style="@style/Widget.Kore.TextView.Edit"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/kodi_ip_address"
-                android:layout_alignStart="@id/kodi_name"
-                android:layout_alignEnd="@id/kodi_name"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
 
-                android:inputType="textNoSuggestions"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/kodi_ip_address_layout"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="@dimen/kore_spacing_s"
+                    android:hint="@string/wizard_xbmc_ip"
+                    style="@style/Widget.Kore.Hosts.TextInputLayout">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/kodi_ip_address"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textUri|textNoSuggestions"
+                        android:imeOptions="actionNext"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/kodi_http_port_layout"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.45"
+                    android:hint="@string/wizard_xbmc_port"
+                    style="@style/Widget.Kore.Hosts.TextInputLayout">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/kodi_http_port"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:imeOptions="actionNext"/>
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/kodi_username_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:hint="@string/wizard_xbmc_username"
-                android:autofillHints="username" />
+                style="@style/Widget.Kore.Hosts.TextInputLayout">
 
-            <EditText
-                android:id="@+id/kodi_password"
-                style="@style/Widget.Kore.TextView.Edit"
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/kodi_username"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text|textNoSuggestions"
+                    android:imeOptions="actionNext"
+                    android:autofillHints="username" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/kodi_password_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/kodi_username"
-                android:layout_alignStart="@id/kodi_name"
-                android:layout_alignEnd="@id/kodi_name"
-
-                android:inputType="textPassword"
                 android:hint="@string/wizard_xbmc_password"
-                android:autofillHints="password" />
+                app:endIconMode="password_toggle"
+                style="@style/Widget.Kore.Hosts.TextInputLayout">
 
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/kodi_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPassword"
+                    android:imeOptions="actionNext"
+                    android:autofillHints="password" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Advanced configuration -->
             <TextView
                 android:id="@android:id/text1"
                 android:layout_height="wrap_content"
                 android:layout_width="match_parent"
-                android:layout_below="@+id/kodi_password"
-                android:layout_marginTop="16dp"
-                style="@style/Widget.Kore.TextView.WizardMessage"
+                style="@style/Widget.Kore.Hosts.SectionHeader"
                 android:text="@string/wizard_manual_configuration_message_advanced"/>
 
-            <EditText
-                android:id="@+id/kodi_tcp_port"
-                style="@style/Widget.Kore.TextView.Edit"
-                android:layout_width="wrap_content"
+            <!-- TCP -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@android:id/text1"
-                android:layout_marginTop="8dp"
-                android:layout_alignEnd="@id/kodi_name"
-                android:inputType="number"
-                android:ems="7"
-                android:hint="@string/wizard_xbmc_tcp_port"/>
+                style="@style/Widget.Kore.Hosts.SettingsCard">
 
-            <CheckBox
-                android:id="@+id/kodi_use_tcp"
-                android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.Kore.Hosts.SettingsCardContent">
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/kodi_use_tcp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/wizard_xbmc_use_tcp"
+                        style="@style/Widget.Kore.Hosts.Switch"/>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/kodi_tcp_port_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/wizard_xbmc_tcp_port"
+                        style="@style/Widget.Kore.Hosts.TextInputLayout">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/kodi_tcp_port"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:imeOptions="actionNext"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- EventServer -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignTop="@+id/kodi_tcp_port"
-                android:layout_alignStart="@id/kodi_name"
-                android:layout_toStartOf="@id/kodi_tcp_port"
-                android:text="@string/wizard_xbmc_use_tcp"/>
+                style="@style/Widget.Kore.Hosts.SettingsCard">
 
-            <EditText
-                android:id="@+id/kodi_event_server_port"
-                style="@style/Widget.Kore.TextView.Edit"
-                android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.Kore.Hosts.SettingsCardContent">
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/kodi_use_event_server"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/wizard_xbmc_use_event_server"
+                        style="@style/Widget.Kore.Hosts.Switch"/>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/kodi_event_server_port_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/wizard_xbmc_event_server_port"
+                        style="@style/Widget.Kore.Hosts.TextInputLayout">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/kodi_event_server_port"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:imeOptions="actionNext"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Wake on LAN and sharing -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/kodi_tcp_port"
-                android:layout_alignStart="@id/kodi_tcp_port"
-                android:layout_alignEnd="@id/kodi_tcp_port"
-                android:inputType="number"
-                android:ems="7"
-                android:hint="@string/wizard_xbmc_event_server_port"/>
+                style="@style/Widget.Kore.Hosts.SettingsCard">
 
-            <CheckBox
-                android:id="@+id/kodi_use_event_server"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignTop="@+id/kodi_event_server_port"
-                android:layout_alignStart="@id/kodi_name"
-                android:layout_toStartOf="@id/kodi_event_server_port"
-                android:text="@string/wizard_xbmc_use_event_server"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.Kore.Hosts.SettingsCardContent">
 
-            <EditText
-                android:id="@+id/kodi_wol_port"
-                style="@style/Widget.Kore.TextView.Edit"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/kodi_event_server_port"
-                android:layout_alignStart="@id/kodi_event_server_port"
-                android:layout_alignEnd="@id/kodi_event_server_port"
-                android:inputType="number"
-                android:hint="@string/wizard_xbmc_wol_port"/>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
 
-            <EditText
-                android:id="@+id/kodi_mac_address"
-                style="@style/Widget.Kore.TextView.Edit"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignTop="@+id/kodi_wol_port"
-                android:layout_alignStart="@id/kodi_name"
-                android:layout_toStartOf="@id/kodi_wol_port"
-                android:inputType="text"
-                android:hint="@string/wizard_xbmc_mac_address"/>
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/kodi_mac_address_layout"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="@dimen/kore_spacing_s"
+                            android:hint="@string/wizard_xbmc_mac_address"
+                            style="@style/Widget.Kore.Hosts.TextInputLayout">
 
-            <CheckBox
-                android:id="@+id/kodi_direct_share"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/kodi_mac_address"
-                android:layout_alignStart="@id/kodi_mac_address"
-                android:text="@string/wizard_xbmc_direct_share"/>
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/kodi_mac_address"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="text|textNoSuggestions"
+                                android:imeOptions="actionNext"/>
+                        </com.google.android.material.textfield.TextInputLayout>
 
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/kodi_wol_port_layout"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.6"
+                            android:hint="@string/wizard_xbmc_wol_port"
+                            style="@style/Widget.Kore.Hosts.TextInputLayout">
 
-        </RelativeLayout>
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/kodi_wol_port"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="number"
+                                android:imeOptions="actionDone"/>
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/kodi_direct_share"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/kore_spacing_s"
+                        android:text="@string/wizard_xbmc_direct_share"
+                        style="@style/Widget.Kore.Hosts.Switch"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
     </ScrollView>
 
     <include

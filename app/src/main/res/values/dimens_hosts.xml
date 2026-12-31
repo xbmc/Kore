@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dimensions for the host setup wizard and host manager (area: hosts) -->
+<resources>
+    <!-- Side margin of the wizard pages and their bottom action area -->
+    <dimen name="hosts_wizard_margin">24dp</dimen>
+    <!-- Icon badge shown above the wizard headline -->
+    <dimen name="hosts_wizard_icon_size">64dp</dimen>
+    <dimen name="hosts_wizard_icon_padding">18dp</dimen>
+    <!-- Space around the zeroconf search progress indicator -->
+    <dimen name="hosts_wizard_progress_margin">32dp</dimen>
+    <dimen name="hosts_wizard_progress_size">48dp</dimen>
+
+    <!-- Host rows -->
+    <dimen name="hosts_item_min_height">80dp</dimen>
+    <dimen name="hosts_status_icon_size">40dp</dimen>
+    <dimen name="hosts_status_icon_padding">8dp</dimen>
+    <!-- Bottom padding of the host list, so the last row can scroll clear of the add host FAB -->
+    <dimen name="hosts_list_padding_bottom">96dp</dimen>
+</resources>

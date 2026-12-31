@@ -53,6 +53,26 @@ public class MediaProgressIndicator extends LinearLayout {
     private int progressIncrement;
     private int activePlayerId;
 
+    /**
+     * Listener notified whenever the displayed progress or duration changes, e.g. to mirror it in a compact
+     * progress indicator
+     */
+    public interface OnProgressChangedListener {
+        void onProgressChanged(int progress, int maxProgress);
+    }
+
+    private OnProgressChangedListener onProgressChangedListener;
+
+    public void setOnProgressChangedListener(OnProgressChangedListener listener) {
+        this.onProgressChangedListener = listener;
+        if (listener != null) listener.onProgressChanged(progress, maxProgress);
+    }
+
+    private void notifyProgressChanged() {
+        if (onProgressChangedListener != null)
+            onProgressChangedListener.onProgressChanged(progress, maxProgress);
+    }
+
     public MediaProgressIndicator(Context context) {
         super(context);
         initializeView(context);
@@ -81,6 +101,7 @@ public class MediaProgressIndicator extends LinearLayout {
                 if (fromUser) {
                     progress = newProgress;
                     binding.mpiProgress.setText(UIUtils.formatTime(progress));
+                    notifyProgressChanged();
                 }
             }
 
@@ -164,12 +185,14 @@ public class MediaProgressIndicator extends LinearLayout {
         this.progress = progress;
         binding.mpiSeekBar.setProgress(progress);
         binding.mpiProgress.setText(UIUtils.formatTime(progress));
+        notifyProgressChanged();
     }
 
     private void setMaxProgress(int maxProgress) {
         this.maxProgress = maxProgress;
         binding.mpiSeekBar.setMax(maxProgress);
         binding.mpiDuration.setText(UIUtils.formatTime(maxProgress));
+        notifyProgressChanged();
     }
 
     private void setSpeed(int speed) {

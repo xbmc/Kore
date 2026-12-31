@@ -30,6 +30,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
@@ -72,7 +73,8 @@ public class PVRChannelEPGListFragment
         BoadcastsAdapter adapter = (BoadcastsAdapter) getAdapter();
         EPGListRow row = adapter.getItem(position);
         Context context = getContext();
-        if (row == null || context == null) {
+        // Day headers have no broadcast details
+        if (row == null || row.rowType != EPGListRow.TYPE_BROADCAST || context == null) {
             return;
         }
         new MaterialAlertDialogBuilder(context)
@@ -115,6 +117,22 @@ public class PVRChannelEPGListFragment
         super.onViewCreated(view, savedInstanceState);
         setHasOptionsMenu(true);
         setSupportsSearch(true);
+
+        // Day headers are section headers spanning all columns in multi column mode
+        RecyclerView.LayoutManager layoutManager = binding.list.getLayoutManager();
+        if (layoutManager instanceof GridLayoutManager) {
+            final GridLayoutManager gridLayoutManager = (GridLayoutManager) layoutManager;
+            gridLayoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
+                @Override
+                public int getSpanSize(int position) {
+                    RecyclerView.Adapter<?> adapter = getAdapter();
+                    return (adapter != null && position < adapter.getItemCount() &&
+                            adapter.getItemViewType(position) == EPGListRow.TYPE_DAY) ?
+                           gridLayoutManager.getSpanCount() : 1;
+                }
+            });
+        }
+
         browseEPG();
     }
 

@@ -82,5 +82,5 @@
         android:layout_height="match_parent"
         style="@style/Widget.Kore.Button.Borderless"
         android:src="@drawable/ic_round_more_vert_24"
-        android:contentDescription="@string/subtitles"/>
+        android:contentDescription="@string/action_options"/>
 </merge>

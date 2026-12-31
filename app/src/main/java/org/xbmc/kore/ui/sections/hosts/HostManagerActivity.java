@@ -20,12 +20,14 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
 import org.xbmc.kore.R;
 import org.xbmc.kore.ui.BaseActivity;
 import org.xbmc.kore.ui.generic.NavigationDrawerFragment;
 import org.xbmc.kore.utils.LogUtils;
+import org.xbmc.kore.utils.UIUtils;
 
 /**
  * Activity that presents the list of registered hosts, allowing the user to change, edit or
@@ -47,6 +49,22 @@ public class HostManagerActivity extends BaseActivity {
 
         // Action bar
         setupToolbar();
+        applyWindowInsets();
+    }
+
+    /**
+     * The host list scrolls behind the navigation bar (see {@link HostListFragment}), so window insets are
+     * applied here instead of through the default handling, which would pad the whole content
+     */
+    @Override
+    protected boolean handlesWindowInsets() {
+        return true;
+    }
+
+    private void applyWindowInsets() {
+        final int systemInsetTypes = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
+        UIUtils.applyInsetsAsPadding(findViewById(R.id.default_toolbar), systemInsetTypes, true, true, true, false);
+        // The navigation drawer draws its own sheet and pads it for the system bars (NavigationDrawerFragment)
     }
 
     private void setupToolbar() {

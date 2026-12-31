@@ -205,12 +205,10 @@ public class TVShowProgressFragment
     private void displayNextEpisodeList(Cursor cursor) {
         TextView nextEpisodeTitle = requireActivity().findViewById(R.id.next_episode_title);
         GridLayout nextEpisodeList = requireActivity().findViewById(R.id.next_episode_list);
-        View nextEpisodeDivider = requireActivity().findViewById(R.id.next_episode_divider);
 
         if (cursor.moveToFirst()) {
             nextEpisodeTitle.setVisibility(View.VISIBLE);
             nextEpisodeList.setVisibility(View.VISIBLE);
-            nextEpisodeDivider.setVisibility(View.VISIBLE);
 
             HostManager hostManager = HostManager.getInstance(requireContext());
 
@@ -277,7 +275,6 @@ public class TVShowProgressFragment
             // No episodes, hide views
             nextEpisodeTitle.setVisibility(View.GONE);
             nextEpisodeList.setVisibility(View.GONE);
-            nextEpisodeDivider.setVisibility(View.GONE);
         }
     }
 
@@ -289,12 +286,10 @@ public class TVShowProgressFragment
     private void displaySeasonList(Cursor cursor) {
         TextView seasonsListTitle = requireActivity().findViewById(R.id.seasons_title);
         GridLayout seasonsList = requireActivity().findViewById(R.id.seasons_list);
-        View seasonsDivider = requireActivity().findViewById(R.id.seasons_divider);
 
         if (cursor.moveToFirst()) {
             seasonsListTitle.setVisibility(View.VISIBLE);
             seasonsList.setVisibility(View.VISIBLE);
-            seasonsDivider.setVisibility(View.VISIBLE);
 
             HostManager hostManager = HostManager.getInstance(requireContext());
 
@@ -347,7 +342,6 @@ public class TVShowProgressFragment
             // No seasons, hide views
             seasonsListTitle.setVisibility(View.GONE);
             seasonsList.setVisibility(View.GONE);
-            seasonsDivider.setVisibility(View.GONE);
         }
     }
 

@@ -15,6 +15,7 @@
    limitations under the License.
 -->
 
+<!-- Artist info section: albums under a section header. The rows are the shared media list items -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -23,9 +24,9 @@
 
     <TextView
         android:id="@+id/albums_title"
+        style="@style/Widget.Kore.Info.SectionHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        style="@style/Widget.Kore.TextView.SectionTitle"
         android:text="@string/albums"/>
 
     <GridLayout

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Copyright 2026 Kore contributors. All rights reserved.
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
+<!-- Media detail (info) screens -->
+<resources>
+    <!-- Hero: full bleed fanart, with a scrim fading into the surface over its lower part -->
+    <dimen name="info_hero_art_height">240dp</dimen>
+    <dimen name="info_hero_scrim_height">160dp</dimen>
+    <!-- How much of the poster overlaps the bottom of the art. The content panel starts at
+         info_hero_art_height - info_hero_poster_overlap -->
+    <dimen name="info_hero_poster_overlap">72dp</dimen>
+    <dimen name="info_hero_content_top">168dp</dimen>
+    <!-- Title starts below the art: info_hero_poster_overlap + kore_spacing_m -->
+    <dimen name="info_hero_title_top">84dp</dimen>
+    <!-- Without art the hero is collapsed: the poster and title start this far below the app bar -->
+    <dimen name="info_no_hero_content_top">@dimen/kore_spacing_s</dimen>
+
+    <!-- Poster sizes (portrait 2:3 and square) -->
+    <dimen name="info_hero_poster_width">112dp</dimen>
+    <dimen name="info_hero_poster_height">168dp</dimen>
+    <dimen name="info_hero_poster_square_size">112dp</dimen>
+
+    <!-- Art fades out over this much scroll -->
+    <dimen name="info_hero_fade_distance">168dp</dimen>
+
+    <!-- Rating pill -->
+    <dimen name="info_rating_icon_size">18dp</dimen>
+    <dimen name="info_rating_padding_horizontal">12dp</dimen>
+    <dimen name="info_rating_height">32dp</dimen>
+
+    <!-- Actions row -->
+    <dimen name="info_action_spacing">8dp</dimen>
+    <dimen name="info_action_play_height">48dp</dimen>
+    <dimen name="info_action_play_padding_horizontal">16dp</dimen>
+
+    <!-- Sections below the hero. Rows from the media lists add their own list_item_margin_horizontal, so the
+         section container uses kore_screen_margin - list_item_margin_horizontal, and headers add it back -->
+    <dimen name="info_section_margin_horizontal">12dp</dimen>
+    <dimen name="info_section_header_inset">@dimen/list_item_margin_horizontal</dimen>
+
+    <!-- Cast tiles -->
+    <dimen name="info_cast_tile_margin">@dimen/list_item_margin_horizontal</dimen>
+    <dimen name="info_cast_tile_spacing">8dp</dimen>
+    <dimen name="info_cast_text_padding">8dp</dimen>
+
+    <!-- Space at the end of the scrolling content (the play action is inline, so there's no FAB to clear;
+         the collapsed now playing panel is cleared by the activity). AbstractInfoFragment adds the navigation
+         bar inset on top of it -->
+    <dimen name="info_content_padding_bottom">@dimen/kore_spacing_xl</dimen>
+</resources>

@@ -14,42 +14,56 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 -->
-
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- PVR recording row: rounded art, title, channel / details and duration -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Kore.List.Item"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    style="@style/Widget.Kore.ListItem">
+    android:layout_height="wrap_content">
 
-    <ImageView
+    <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/art"
         android:layout_width="@dimen/recordinglist_art_width"
         android:layout_height="@dimen/recordinglist_art_heigth"
-        android:layout_alignParentStart="true"
         android:contentDescription="@string/poster"
-        android:scaleType="centerCrop" />
+        android:scaleType="centerCrop"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Kore.Image.List"/>
 
     <TextView
         android:id="@+id/title"
-        style="@style/Widget.Kore.TextView.MediaList.Title"
-        android:layout_width="match_parent"
+        style="@style/Widget.Kore.List.Title"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_alignTop="@id/art"
-        android:layout_toEndOf="@id/art" />
+        android:layout_marginStart="@dimen/list_item_text_margin"
+        android:layout_marginEnd="@dimen/kore_spacing_xs"
+        app:layout_constraintStart_toEndOf="@id/art"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/details"
+        app:layout_constraintVertical_chainStyle="packed"/>
 
     <TextView
         android:id="@+id/details"
-        style="@style/Widget.Kore.TextView.MediaList.Details"
-        android:layout_width="match_parent"
+        style="@style/Widget.Kore.List.Subtitle"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_below="@id/title"
-        android:layout_alignStart="@id/title" />
+        android:layout_marginTop="@dimen/list_item_line_spacing"
+        app:layout_constraintStart_toStartOf="@id/title"
+        app:layout_constraintEnd_toEndOf="@id/title"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintBottom_toTopOf="@id/duration"/>
 
     <TextView
         android:id="@+id/duration"
-        style="@style/Widget.Kore.TextView.MediaList.Info"
-        android:layout_width="wrap_content"
+        style="@style/Widget.Kore.List.Meta"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_below="@id/details"
-        android:layout_alignStart="@id/title"
-        android:layout_alignParentBottom="true" />
-</RelativeLayout>
+        android:layout_marginTop="@dimen/list_item_meta_spacing"
+        app:layout_constraintStart_toStartOf="@id/title"
+        app:layout_constraintEnd_toEndOf="@id/title"
+        app:layout_constraintTop_toBottomOf="@id/details"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

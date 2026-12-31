@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M3 dialog container for the volume dialog: extra large corners, colorSurfaceContainerHigh -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="@dimen/playing_volume_dialog_inset"
+    android:insetRight="@dimen/playing_volume_dialog_inset"
+    android:insetTop="@dimen/playing_volume_dialog_inset"
+    android:insetBottom="@dimen/playing_volume_dialog_inset">
+    <shape android:shape="rectangle">
+        <corners android:radius="@dimen/kore_corner_extra_large" />
+        <solid android:color="?attr/colorSurfaceContainerHigh" />
+    </shape>
+</inset>

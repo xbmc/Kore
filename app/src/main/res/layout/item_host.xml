@@ -15,57 +15,61 @@
    limitations under the License.
 -->
 
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Host row (host manager and zeroconf results): rounded tonal container. The current host is marked
+     with setActivated(true), which switches the row to the accent (secondary container) colours.
+     Descendants can't take focus, so the row stays clickable inside the GridView -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    style="@style/Widget.Kore.ListItem"
-    android:padding="@dimen/default_padding">
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:descendantFocusability="blocksDescendants"
+    style="@style/Widget.Kore.Hosts.ListItem">
 
     <ImageView
         android:id="@+id/status_indicator"
-        android:layout_width="@dimen/default_icon_size"
-        android:layout_height="@dimen/default_icon_size"
-        android:layout_alignParentStart="true"
-        android:layout_centerVertical="true"
-        android:padding="@dimen/default_icon_padding"
+        android:layout_width="@dimen/hosts_status_icon_size"
+        android:layout_height="@dimen/hosts_status_icon_size"
         android:src="@drawable/ic_round_devices_24"
-        android:contentDescription="@string/app_name" />
+        style="@style/Widget.Kore.Hosts.StatusIcon"
+        android:importantForAccessibility="no"
+        android:contentDescription="@null" />
 
-    <ImageView
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="@dimen/kore_list_item_padding_horizontal"
+        android:layout_marginEnd="@dimen/kore_spacing_m"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/host_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.Kore.Hosts.ItemTitle"/>
+
+        <TextView
+            android:id="@+id/host_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.Kore.Hosts.ItemSubtitle" />
+
+        <TextView
+            android:id="@+id/host_connection_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.Kore.Hosts.ItemStatus" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/list_context_menu"
-        style="@style/Widget.Kore.Button.Borderless"
-        android:layout_width="@dimen/default_icon_size"
-        android:layout_height="@dimen/default_icon_size"
-        android:layout_alignParentEnd="true"
-        android:layout_centerVertical="true"
+        android:layout_width="@dimen/kore_icon_button_size"
+        android:layout_height="@dimen/kore_icon_button_size"
+        android:focusable="false"
         android:contentDescription="@string/action_options"
-        android:padding="@dimen/default_icon_padding"
-        android:src="?attr/iconOverflow" />
+        app:icon="?attr/iconOverflow"
+        style="@style/Widget.Kore.Button.Icon" />
 
-    <TextView
-        android:id="@+id/host_name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:layout_toStartOf="@id/list_context_menu"
-        android:layout_toEndOf="@id/status_indicator"
-        android:layout_alignWithParentIfMissing="true"
-        style="@style/Widget.Kore.TextView.MediaList.Title"/>
-
-    <TextView
-        android:id="@+id/host_info"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/host_name"
-        android:layout_alignStart="@+id/host_name"
-        style="@style/Widget.Kore.TextView.MediaList.Details" />
-
-    <TextView
-        android:id="@+id/host_connection_status"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/host_info"
-        android:layout_alignStart="@+id/host_name"
-        style="@style/Widget.Kore.TextView.MediaList.Details" />
-
-</RelativeLayout>
+</LinearLayout>

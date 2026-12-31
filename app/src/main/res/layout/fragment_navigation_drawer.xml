@@ -15,14 +15,10 @@
    limitations under the License.
 -->
 
+<!-- M3 modal navigation drawer sheet. Draws its own colorSurfaceContainerLow background with rounded end
+     corners; NavigationDrawerFragment pads it for the system bars (the activities leave the drawer container alone) -->
 <ListView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.Kore.Drawer.Sheet"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:choiceMode="singleChoice"
-    android:background="?attr/colorSurface"
-    android:divider="@android:color/transparent"
-    android:dividerHeight="0dp"
-    android:listSelector="?attr/selectableItemBackground"
-    android:drawSelectorOnTop="true"/>
-
+    android:layout_height="match_parent" />
