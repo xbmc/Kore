@@ -125,6 +125,7 @@
         <item>@string/favourites</item>
         <item>@string/files</item>
         <item>@string/local_files</item>
+        <item>@string/weather</item>
         <item>@string/addons</item>
     </string-array>
 
@@ -138,6 +139,7 @@
         <item>9</item>
         <item>6</item>
         <item>10</item>
+        <item>11</item>
         <item>7</item>
     </string-array>
 

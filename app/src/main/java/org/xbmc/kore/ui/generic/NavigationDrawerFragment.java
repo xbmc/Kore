@@ -59,6 +59,7 @@ import org.xbmc.kore.ui.sections.settings.SettingsActivity;
 import org.xbmc.kore.ui.sections.video.MoviesActivity;
 import org.xbmc.kore.ui.sections.video.PVRActivity;
 import org.xbmc.kore.ui.sections.video.TVShowsActivity;
+import org.xbmc.kore.ui.sections.weather.WeatherActivity;
 import org.xbmc.kore.utils.LogUtils;
 
 import java.util.ArrayList;
@@ -91,7 +92,8 @@ public class NavigationDrawerFragment extends Fragment {
             ACTIVITY_ADDONS = 7,
             ACTIVITY_SETTINGS = 8,
             ACTIVITY_FAVOURITES = 9,
-            ACTIVITY_LOCAL_FILES = 10;
+            ACTIVITY_LOCAL_FILES = 10,
+            ACTIVITY_WEATHER = 11;
 
 
     // The current selected item id (based on the activity)
@@ -180,6 +182,9 @@ public class NavigationDrawerFragment extends Fragment {
             items.add(new DrawerItem(DrawerItem.TYPE_NORMAL_ITEM, ACTIVITY_LOCAL_FILES,
                     getString(R.string.local_files), R.drawable.ic_round_snippet_folder_24));
 
+        if (addNewItem(hostId, ACTIVITY_WEATHER) || shownItems.contains(String.valueOf(ACTIVITY_WEATHER)))
+            items.add(new DrawerItem(DrawerItem.TYPE_NORMAL_ITEM, ACTIVITY_WEATHER,
+                    getString(R.string.weather), R.drawable.ic_round_wb_sunny_24));
         if (shownItems.contains(String.valueOf(ACTIVITY_ADDONS)))
             items.add(new DrawerItem(DrawerItem.TYPE_NORMAL_ITEM, ACTIVITY_ADDONS,
                                      getString(R.string.addons), R.drawable.ic_round_extension_24));
@@ -336,6 +341,8 @@ public class NavigationDrawerFragment extends Fragment {
             return ACTIVITY_ADDONS;
         else if (activity instanceof SettingsActivity)
             return ACTIVITY_SETTINGS;
+        else if (activity instanceof WeatherActivity)
+            return ACTIVITY_WEATHER;
 
         return -1;
     }
@@ -345,7 +352,7 @@ public class NavigationDrawerFragment extends Fragment {
      */
     private static final SparseArray<Class> activityItemIdMap;
     static {
-        activityItemIdMap = new SparseArray<>(11);
+        activityItemIdMap = new SparseArray<>(12);
         activityItemIdMap.put(ACTIVITY_HOSTS, HostManagerActivity.class);
         activityItemIdMap.put(ACTIVITY_REMOTE, RemoteActivity.class);
         activityItemIdMap.put(ACTIVITY_MOVIES, MoviesActivity.class);
@@ -358,6 +365,7 @@ public class NavigationDrawerFragment extends Fragment {
         activityItemIdMap.put(ACTIVITY_PVR, PVRActivity.class);
         activityItemIdMap.put(ACTIVITY_ADDONS, AddonsActivity.class);
         activityItemIdMap.put(ACTIVITY_SETTINGS, SettingsActivity.class);
+        activityItemIdMap.put(ACTIVITY_WEATHER, WeatherActivity.class);
 
     }
 
