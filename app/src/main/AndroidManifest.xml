@@ -192,6 +192,7 @@
         <activity android:name=".ui.sections.video.MoviesActivity" />
         <activity android:name=".ui.sections.video.TVShowsActivity" />
         <activity android:name=".ui.sections.audio.MusicActivity" />
+        <activity android:name=".ui.sections.musicvideos.MusicVideosActivity" />
         <activity android:name=".ui.sections.addon.AddonsActivity" />
         <activity android:name=".ui.sections.settings.SettingsActivity" />
         <activity android:name=".ui.sections.file.FileActivity" />

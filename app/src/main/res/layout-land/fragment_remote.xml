@@ -64,6 +64,17 @@
             android:contentDescription="@string/music"
             android:src="@drawable/ic_round_headphones_24" />
 
+        <!-- Opens Kodi's music videos -->
+        <ImageButton
+            android:id="@+id/section_music_videos"
+            style="@style/Widget.Kore.Button.Borderless"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:contentDescription="@string/section_music_videos"
+            android:src="@drawable/ic_music_video_24"
+            android:visibility="gone" />
+
         <ImageButton
             android:id="@+id/pvr"
             style="@style/Widget.Kore.Button.Borderless"
