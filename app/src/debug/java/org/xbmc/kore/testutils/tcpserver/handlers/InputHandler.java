@@ -33,8 +33,13 @@ public class InputHandler extends ConnectionHandler {
     private static final String ACTION = "action";
     private static final String PARAMS_NODE = "params";
 
-    private String action;
-    private String methodName;
+    private volatile String action;
+    private volatile String methodName;
+
+    public void reset() {
+        action = null;
+        methodName = null;
+    }
 
     @Override
     public String[] getType() {
@@ -52,8 +57,6 @@ public class InputHandler extends ConnectionHandler {
     public ArrayList<JsonResponse> createResponse(String method, ObjectNode jsonRequest) {
         ArrayList<JsonResponse> jsonResponses = new ArrayList<>();
 
-        methodName = method;
-
         switch (method) {
             case Input.ExecuteAction.METHOD_NAME:
                 action = jsonRequest.get(PARAMS_NODE).get(ACTION).asText();
@@ -68,6 +71,7 @@ public class InputHandler extends ConnectionHandler {
             default:
                 LogUtils.LOGD(TAG, "method: " + method + ", not implemented");
         }
+        methodName = method;
         return jsonResponses;
     }
 

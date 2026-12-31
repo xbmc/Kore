@@ -71,7 +71,7 @@ public class SlideUpPanelTests extends AbstractTestClass<MusicActivity> {
 
     @Rule
     public ActivityTestRule<MusicActivity> musicActivityActivityTestRule =
-            new ActivityTestRule<>(MusicActivity.class);
+            new ActivityTestRule<>(MusicActivity.class, false, false);
 
     @Override
     protected ActivityTestRule<MusicActivity> getActivityTestRule() {
@@ -265,7 +265,7 @@ public class SlideUpPanelTests extends AbstractTestClass<MusicActivity> {
     public void keepCollapsedOnRotate() {
         rotateDevice(getActivity());
 
-        waitForPanelState(BottomSheetBehavior.STATE_COLLAPSED;
+        waitForPanelState(BottomSheetBehavior.STATE_COLLAPSED);
     }
 
     /**
