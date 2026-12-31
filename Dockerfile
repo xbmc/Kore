@@ -11,7 +11,7 @@ RUN apt-get update && \
 
 # Install Gradle
 # https://services.gradle.org/distributions/
-ARG GRADLE_VERSION=8.4
+ARG GRADLE_VERSION=8.11.1
 ARG GRADLE_DIST=bin
 RUN cd /opt && \
     wget -q https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-${GRADLE_DIST}.zip && \
@@ -29,8 +29,8 @@ RUN mkdir -p ${ANDROID_SDK_ROOT}/tools && \
     rm /commandlinetools*linux*.zip
 
 # Install Android build-tools (should match version in ./app/build.gradle)
-ARG ANDROID_BUILD_TOOLS_VERSION=32.0.0
-RUN yes Y | /opt/android/sdk/cmdline-tools/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} --install "build-tools;${ANDROID_BUILD_TOOLS_VERSION}"
+ARG ANDROID_BUILD_TOOLS_VERSION=35.0.0
+RUN yes Y | /opt/android/sdk/cmdline-tools/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} --install "build-tools;${ANDROID_BUILD_TOOLS_VERSION}" "platforms;android-36" "platform-tools"
 RUN yes Y | /opt/android/sdk/cmdline-tools/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} --licenses
 
 # Set the environment variables
