@@ -21,6 +21,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.IBinder;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.Gravity;
 
@@ -66,9 +67,11 @@ public class Utils {
             }
         });
         DrawerLayout drawerLayout = (DrawerLayout) activityTestRule.getActivity().findViewById(R.id.drawer_layout);
-        while(true) {
-            if (drawerLayout.isDrawerOpen(Gravity.LEFT))
-                return;
+        long deadline = SystemClock.uptimeMillis() + 5000;
+        while (!drawerLayout.isDrawerOpen(Gravity.LEFT)) {
+            if (SystemClock.uptimeMillis() > deadline)
+                throw new AssertionError("Navigation drawer did not open");
+            SystemClock.sleep(50);
         }
     }
 

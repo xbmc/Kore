@@ -30,7 +30,6 @@ import androidx.test.espresso.ViewAction;
 import androidx.test.espresso.ViewInteraction;
 import androidx.test.espresso.contrib.RecyclerViewActions;
 
-import com.sothree.slidinguppanel.SlidingUpPanelLayout;
 
 import org.hamcrest.Matcher;
 import org.xbmc.kore.R;
@@ -81,7 +80,8 @@ public class EspressoTestUtils {
      */
     public static void clickMenuItem(Activity activity, String name, int resourceId) {
         try {
-            onView(withId(resourceId)).perform(click());
+            // An expanded SearchView takes the id of its menu item, while the (hidden) menu item view keeps it too
+            onView(allOf(withId(resourceId), isDisplayed())).perform(click());
         } catch (NoMatchingViewException e) {
             openActionBarOverflowOrOptionsMenu(activity);
             //Use onData as item might not be visible in the View without scrolling

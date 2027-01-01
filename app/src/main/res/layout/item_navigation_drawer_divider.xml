@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spacing between drawer groups, with a subtle outlineVariant rule (hidden from code right after the
+     host header, where only the spacing is wanted) -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/drawer_divider_inset"
+    android:paddingEnd="@dimen/drawer_divider_inset"
+    android:paddingTop="@dimen/drawer_divider_spacing"
+    android:paddingBottom="@dimen/drawer_divider_spacing"
+    android:importantForAccessibility="noHideDescendants">
+
+    <View
+        android:id="@+id/drawer_divider_line"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/drawer_divider_thickness"
+        android:background="?attr/colorOutlineVariant" />
+</FrameLayout>

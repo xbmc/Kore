@@ -26,6 +26,9 @@ Run these commands from the checkout with a phone connected over ADB.
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+The debug build appears as **Kore Debug** (`org.xbmc.kore.debug`). It has its own
+settings and media database, so you can keep the regular Kore installation.
+
 ## Testing
 
 1. Make sure you are able to build Kore as described in the previous section.

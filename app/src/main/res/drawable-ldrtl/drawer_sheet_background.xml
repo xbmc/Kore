@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navigation drawer sheet, RTL: rounded end corners are on the left side -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/colorSurfaceContainerLow" />
+    <corners
+        android:topLeftRadius="@dimen/drawer_sheet_corner"
+        android:bottomLeftRadius="@dimen/drawer_sheet_corner"
+        android:topRightRadius="0dp"
+        android:bottomRightRadius="0dp" />
+</shape>

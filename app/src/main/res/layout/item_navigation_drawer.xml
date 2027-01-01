@@ -15,33 +15,35 @@
    limitations under the License.
 -->
 
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- M3 NavigationDrawerItem: 56dp pill inset 12dp from the sheet edges. The pill background and the
+     icon/label colours are bound in NavigationDrawerFragment.DrawerItemAdapter (selected vs unselected) -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Kore.Drawer.Item"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/navigation_drawer_item_height"
-    android:orientation="horizontal"
-    tools:ignore="UseCompoundDrawables">
+    android:layout_height="@dimen/drawer_item_height">
 
-    <ImageView
-        android:id="@+id/drawer_item_icon"
-        android:layout_width="@dimen/small_icon_size"
-        android:layout_height="@dimen/small_icon_size"
-        android:layout_marginLeft="@dimen/default_padding"
-        android:layout_marginRight="@dimen/default_padding"
-        android:layout_gravity="center_vertical"
-        android:src="@mipmap/ic_launcher"
-        app:tint="?attr/colorOnSurfaceVariant"
-        tools:ignore="ContentDescription" />
+    <LinearLayout
+        android:id="@+id/drawer_item_indicator"
+        style="@style/Widget.Kore.Drawer.Item.Indicator"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:ignore="UseCompoundDrawables">
 
-    <TextView
-        android:id="@+id/drawer_item_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/default_padding"
-        android:layout_gravity="center_vertical"
-        android:textAppearance="@style/TextAppearance.Kore.NavDrawerItem"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        tools:text="@string/app_name" />
+        <ImageView
+            android:id="@+id/drawer_item_icon"
+            style="@style/Widget.Kore.Drawer.Item.Icon"
+            android:layout_width="@dimen/drawer_item_icon_size"
+            android:layout_height="@dimen/drawer_item_icon_size"
+            tools:src="@drawable/ic_round_gamepad_24"
+            tools:ignore="ContentDescription" />
 
-</LinearLayout>
+        <TextView
+            android:id="@+id/drawer_item_title"
+            style="@style/Widget.Kore.Drawer.Item.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            tools:text="@string/remote" />
+    </LinearLayout>
+</FrameLayout>

@@ -38,8 +38,7 @@ public class RestoreSearchQueryListFragmentTest extends AbstractTestClass<Movies
     private final int COMPLETE_LIST_SIZE = 300;
 
     @Rule
-    public ActivityTestRule<MoviesActivity> mActivityRule = new ActivityTestRule<>(
-            MoviesActivity.class);
+    public ActivityTestRule<MoviesActivity> mActivityRule = new ActivityTestRule<>(MoviesActivity.class, false, false);
 
     @Override
     protected ActivityTestRule<MoviesActivity> getActivityTestRule() {
