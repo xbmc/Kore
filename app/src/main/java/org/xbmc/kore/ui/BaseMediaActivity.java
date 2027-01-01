@@ -24,6 +24,7 @@ import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -121,6 +122,8 @@ public abstract class BaseMediaActivity
             updateActionBar(actionBarTitle, naviconIsArrow);
         }
 
+        keepFragmentsClearOfNavigationBar();
+
         Fragment fragment = getSupportFragmentManager().findFragmentById(R.id.fragment_container);
         if (fragment == null) {
             fragment = createFragment();
@@ -134,6 +137,26 @@ public abstract class BaseMediaActivity
 
         hostManager = HostManager.getInstance(this);
         hostConnectionObserver = hostManager.getHostConnectionObserver();
+    }
+
+    /**
+     * fragment_container leaves the bottom system bar inset to the hosted fragment (see
+     * UIUtils.applyDefaultWindowInsets). Lists and detail screens (and tabs fragments, whose pages are lists or detail
+     * screens) apply it to their scrolling view, so they scroll behind the navigation bar. Any other fragment hosted
+     * there gets it as bottom padding on its root view, which keeps it clear of the navigation bar.
+     */
+    private void keepFragmentsClearOfNavigationBar() {
+        getSupportFragmentManager().registerFragmentLifecycleCallbacks(new FragmentManager.FragmentLifecycleCallbacks() {
+            @Override
+            public void onFragmentViewCreated(@NonNull FragmentManager fm, @NonNull Fragment f, @NonNull View v,
+                                              @Nullable Bundle savedInstanceState) {
+                if (f.getId() != R.id.fragment_container ||
+                    f instanceof AbstractListFragment ||
+                    f instanceof AbstractInfoFragment ||
+                    f instanceof AbstractTabsFragment) return;
+                UIUtils.applyBottomSystemBarInsetAsPadding(v);
+            }
+        }, false);
     }
 
     @Override
