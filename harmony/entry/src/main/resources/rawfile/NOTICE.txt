@@ -1,0 +1,9 @@
+Kore Remote — unofficial HarmonyOS preview
+
+Based on the behaviors of Kore, the Kodi/XBMC remote for Android.
+Kore copyright 2022 XBMC Foundation.
+Kore Android JSON-RPC method references copyright 2015 Synced Synapse.
+Upstream: https://github.com/xbmc/Kore
+
+The native preview is distributed under the Apache License, Version 2.0.
+See LICENSE.txt. It is not endorsed by the Kodi project or XBMC Foundation.

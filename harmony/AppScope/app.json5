@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "org.community.koreharmony.preview",
+    "vendor": "Unofficial community preview",
+    "versionCode": 100,
+    "versionName": "0.1.0",
+    "icon": "$media:remote_icon",
+    "label": "$string:app_name"
+  }
+}

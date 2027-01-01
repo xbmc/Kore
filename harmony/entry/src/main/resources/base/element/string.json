@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Unofficial Kodi JSON-RPC remote"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Kodi remote control"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Kore Remote (Preview)"
+    }
+  ]
+}
