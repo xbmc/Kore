@@ -28,6 +28,7 @@ import org.xbmc.kore.jsonrpc.notification.Player.NotificationsData;
 import org.xbmc.kore.jsonrpc.notification.Playlist;
 import org.xbmc.kore.jsonrpc.notification.System;
 import org.xbmc.kore.jsonrpc.type.ApplicationType;
+import org.xbmc.kore.jsonrpc.type.GlobalType;
 import org.xbmc.kore.jsonrpc.type.ListType;
 import org.xbmc.kore.jsonrpc.type.PlayerType;
 import org.xbmc.kore.utils.LogUtils;
@@ -991,7 +992,25 @@ public class HostConnectionObserver
         return (hostState.lastGetPropertiesResult == null) ||
                (hostState.lastGetPropertiesResult.speed != getPropertiesResult.speed) ||
                (hostState.lastGetPropertiesResult.shuffled != getPropertiesResult.shuffled) ||
-               (!hostState.lastGetPropertiesResult.repeat.equals(getPropertiesResult.repeat));
+               (!hostState.lastGetPropertiesResult.repeat.equals(getPropertiesResult.repeat)) ||
+               totalTimeChanged(hostState.lastGetPropertiesResult.totaltime, getPropertiesResult.totaltime);
+    }
+
+    /**
+     * Total time changes of up to this many seconds are ignored. Some streams report a duration that
+     * drifts slightly between polls, and each reported change redraws every player observer.
+     */
+    private static final int TOTALTIME_CHANGE_TOLERANCE_SECONDS = 2;
+
+    /**
+     * Checks whether the total time of the playing item changed enough to notify observers.
+     * A total time becoming known (or unknown) counts as a change.
+     */
+    static boolean totalTimeChanged(GlobalType.Time previous, GlobalType.Time current) {
+        if (previous == null || current == null) {
+            return previous != current;
+        }
+        return Math.abs(previous.toSeconds() - current.toSeconds()) > TOTALTIME_CHANGE_TOLERANCE_SECONDS;
     }
 
     private boolean getItemResultChanged(ListType.ItemsAll getItemResult) {
